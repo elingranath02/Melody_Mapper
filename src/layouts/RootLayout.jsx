@@ -11,6 +11,7 @@ function RootLayout() {
 					<NavLink to="/howtoplay">How To Play</NavLink>
 					<NavLink to="/signin">Sign In</NavLink>
 					<NavLink to="/signup">Sign Up</NavLink>
+					<NavLink to="/map">Map</NavLink>
 				</nav>
 			</header>
 

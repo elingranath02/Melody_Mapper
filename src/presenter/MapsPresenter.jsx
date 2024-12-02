@@ -1,18 +1,24 @@
-import { useState } from "react";
-import {
-    APIProvider,
-    Map,
-    AdvancedMarker,
-    Pin,
-    InfoWindow
-} from "@vis.gl/react-google-maps";
-import { PROXY_KEY } from "../googleApiConfig";
+import React from "react";
+import { Map, APIProvider } from "@vis.gl/react-google-maps";
 
-export function map(){
-    return (<APIProvider apiKey = {PROXY_KEY}>
-        <div style={{height: "100vh"}}>
-            <Map zoom={9} center={position}></Map>
+function changedCameraACB(event){
+    console.log(
+        "Camera changed:",
+        event.detail.center,
+        "Zoom:",
+        event.detail.zoom)
+};
+
+function MapsPresenter(){
+    return <APIProvider apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8" onLoad={() => console.log('Maps API has loaded.')}>
+        <div style={{height:"500px", width:"80%"}}>
+            <Map defaultZoom={13}
+            defaultCenter={ { lat: 59.334591, lng: 18.063240 } }
+            mapId='3ce52881d2e202b2'
+            onCameraChanged={changedCameraACB}>
+            </Map>
         </div>
-    </APIProvider>);
+    </APIProvider>
+};
 
-}
+export default MapsPresenter;
