@@ -5,6 +5,9 @@ import {
 	RouterProvider,
 } from "react-router-dom";
 
+import React, { useEffect, useState } from "react";
+
+
 // Presenters
 import HomePresenter from "./presenter/HomePresenter";
 import AboutPresenter from "./presenter/AboutPresenter";
@@ -13,6 +16,7 @@ import SignUpPresenter from "./presenter/SignUpPresenter";
 import LeaderboardPresenter from "./presenter/LeaderboardPresenter";
 import HowToPlayPresenter from "./presenter/HowToPlayPresenter";
 import SpotifyTestPres from "./presenter/SpotifyTestPres"; 
+
 
 // Layout
 import RootLayout from "./layouts/RootLayout";
@@ -33,7 +37,7 @@ const router = createBrowserRouter(
 );
 
 function App() {
-	return <RouterProvider router={router} />;
+	return  <RouterProvider router={router}/>
 }
 
 export default App;

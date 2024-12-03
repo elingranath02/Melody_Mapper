@@ -1,22 +1,94 @@
-function SpotifyTestPres() {
+import React, { useEffect, useState } from "react";
+import SpotifyWebApi from "spotify-web-api-js"
+
+
+const spotifyApi = new SpotifyWebApi();
 
     const CLIENT_ID = '61130afdbb17477ab3b2647cec75e48f';
-    const REDIRECT_URI = 'http://localhost:8080/'
-    const AUTH_ENDPOINT = 'https://accounts.spotify.com/authorize?'
-    const RESPONSE_TYPE = 'access_token'
+    const REDIRECT_URI = 'http://localhost:8080/spotify';
+    const AUTH_ENDPOINT = 'https://accounts.spotify.com/authorize';
+    const RESPONSE_TYPE = 'token';
+    const SCOPE = 'user-read-playback-state user-modify-playback-state app-remote-control streaming';
+  
 
+  function SpotifyTestPres() {
 
+   const getTokenFromUrl = ( ) => {
+        return window.location.hash
+            .substring(1)
+            .split("&")
+            .reduce((initial,item) => {
+            let parts = item.split("=")
+            initial[parts[0]] = decodeURIComponent(parts[1])
+            return initial;
+        }, {});
+    }; 
 
+        const [spotifyToken, setSpotifyToken] = useState("");
+        const [nowPlaying,setNowPlaying] = useState({});
+        const [loggedIn, setLoggedIn] = useState(false)
+    
+        useEffect(() =>  {
+            console.log("This is what we derived from the url: ", getTokenFromUrl())
+            const spotifyToken = getTokenFromUrl().access_token;
+            window.location.hash= "";
+            console.log("This is the spotify token", spotifyToken)
+    
+            if (spotifyToken){
+                setSpotifyToken(spotifyToken);
+                spotifyApi.setAccessToken(spotifyToken)
+                spotifyApi.getMe().then((user) => {
+                    console.log(user)
+                })
+                setLoggedIn(true)
+            }
+        });
+    
+        const getNowPlaying = () => {
+            spotifyApi.play
+            spotifyApi.getMyCurrentPlaybackState().then((response) => {
+                console.log(response);
+                setNowPlaying({
+                    name: response.item.name,
+                    albumArt: response.item.album.images[0].url,
+                })
+            })
+        }
 
-    return (
-    <div>
-        <h1>Spotify</h1>
-        <a href= {`${AUTH_ENDPOINT}&client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type = ${RESPONSE_TYPE}`}>
-            Login to play</a>
-    </div>
-    )
+	    return (
+            <div>
+                <h1>Spotify</h1>
+                {!loggedIn && (
+                    <a href={`${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${(REDIRECT_URI)}&response_type=${RESPONSE_TYPE}&scope=${(SCOPE)}`}>
+                        Login to Spotify
+                    </a>
+                )}
+                {loggedIn && (
+                    <div>
+                        <button onClick={getNowPlaying}>Check Now Playing</button>
+                        {nowPlaying && (
+                            <div>
+                                <h2>Now Playing: {nowPlaying.name}</h2>
+                                <img src={nowPlaying.albumArt} alt="Album Art" />
+                            </div>
+                        )}
+                    </div>
+                )}
+            </div>
+        );
+    }
 
-}
     
 export default SpotifyTestPres;
+
+
+export function searchSpotifyTracks(searchParams) {
+    return fetch('https://api.spotify.com/v1/me', {
+    headers: {
+        Authorization: 'Bearer' + accessToken
+    } 
+    }).then(response => response.json());
     
+}
+
+
