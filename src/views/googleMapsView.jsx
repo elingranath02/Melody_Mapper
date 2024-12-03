@@ -20,6 +20,12 @@ function MapsPresenter(){
             </Map>
         </div>
     </APIProvider>
-};*/
+};
+*/
+
+
+function MapsPresenter() {
+	return <div>Maps commented out</div>;
+}
 
 export default MapsPresenter;
