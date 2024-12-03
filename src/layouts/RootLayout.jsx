@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from "react-router-dom";
 
 function RootLayout() {
+
   return (
     <div>
       <header className="my-3 mx-6">
@@ -19,6 +20,7 @@ function RootLayout() {
           </div>
         </nav>
       </header>
+
 
       <main>
         <Outlet />
