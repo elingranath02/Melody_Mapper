@@ -19,6 +19,7 @@
 		"@radix-ui/react-slot": "^1.1.0",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
+		"@vis.gl/react-google-maps": "^1.4.2",
 		"firebase": "^9.17.1",
 		"lucide-react": "^0.464.0",
 		"mobx": "^6.8.0",

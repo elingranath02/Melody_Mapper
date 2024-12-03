@@ -1,5 +1,7 @@
+import { HomeView } from "../views/homeView.jsx";
+
 function HomePresenter() {
-	return <div>HomePresenter</div>;
+	return <HomeView/>;
 }
 
 export default HomePresenter;

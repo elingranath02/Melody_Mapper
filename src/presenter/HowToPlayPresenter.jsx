@@ -1,5 +1,7 @@
+import { HowToPlayView } from "../views/howToPlayView";
+
 function HowToPlayPresenter() {
-	return <div>HowToPlayPresenter</div>;
+  return <HowToPlayView />;
 }
 
 export default HowToPlayPresenter;
