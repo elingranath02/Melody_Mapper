@@ -6,12 +6,12 @@ import {
 } from "react-router-dom";
 
 // Presenters
-import HomePresenter from "./presenter/HomePresenter";
-import AboutPresenter from "./presenter/AboutPresenter";
+import HomePresenter from "./presenter/homePresenter";
+import AboutPresenter from "./presenter/aboutPresenter";
 import SignInPresenter from "./presenter/SignInPresenter";
 import SignUpPresenter from "./presenter/SignUpPresenter";
-import LeaderboardPresenter from "./presenter/LeaderboardPresenter";
-import HowToPlayPresenter from "./presenter/HowToPlayPresenter";
+import LeaderboardPresenter from "./presenter/leaderboardPresenter";
+import HowToPlayPresenter from "./presenter/howToPlayPresenter";
 
 // Layout
 import RootLayout from "./layouts/RootLayout";

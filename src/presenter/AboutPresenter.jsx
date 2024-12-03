@@ -1,5 +1,7 @@
+import { AboutView } from "../views/aboutView";
+
 function AboutPresenter() {
-	return <div>AboutPresenter</div>;
+	return <AboutView/>;
 }
 
 export default AboutPresenter;
