@@ -12,6 +12,7 @@ import SignInPresenter from "./presenter/SignInPresenter";
 import SignUpPresenter from "./presenter/SignUpPresenter";
 import LeaderboardPresenter from "./presenter/LeaderboardPresenter";
 import HowToPlayPresenter from "./presenter/HowToPlayPresenter";
+import SpotifyTestPres from "./presenter/SpotifyTestPres"; 
 
 // Layout
 import RootLayout from "./layouts/RootLayout";
@@ -26,6 +27,7 @@ const router = createBrowserRouter(
 			<Route path="signup" element={<SignUpPresenter />} />
 			<Route path="leaderboard" element={<LeaderboardPresenter />} />
 			<Route path="howtoplay" element={<HowToPlayPresenter />} />
+			<Route path = "Spotify" element = {<SpotifyTestPres/>} />
 		</Route>
 	)
 );
