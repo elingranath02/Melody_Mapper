@@ -1,5 +1,7 @@
+import { SignUpView } from "../views/signUpView";
+
 function SignUpPresenter() {
-	return <div>SignUpPresenter</div>;
+	return <SignUpView />;
 }
 
 export default SignUpPresenter;
