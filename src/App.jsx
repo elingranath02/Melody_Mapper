@@ -12,7 +12,7 @@ import SignInPresenter from "./presenter/SignInPresenter";
 import SignUpPresenter from "./presenter/SignUpPresenter";
 import LeaderboardPresenter from "./presenter/LeaderboardPresenter";
 import HowToPlayPresenter from "./presenter/HowToPlayPresenter";
-import MapsPresenter from "./presenter/mapsPresenter";
+import MapsPresenter from "./views/googleMapsView";
 
 // Layout
 import RootLayout from "./layouts/RootLayout";

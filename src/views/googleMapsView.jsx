@@ -9,6 +9,7 @@ function changedCameraACB(event){
         event.detail.zoom)
 };
 
+/*
 function MapsPresenter(){
     return <APIProvider apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8" onLoad={() => console.log('Maps API has loaded.')}>
         <div style={{height:"500px", width:"80%"}}>
@@ -19,6 +20,6 @@ function MapsPresenter(){
             </Map>
         </div>
     </APIProvider>
-};
+};*/
 
 export default MapsPresenter;
