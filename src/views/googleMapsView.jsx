@@ -1,25 +1,51 @@
-import React from "react";
-import { Map, APIProvider } from "@vis.gl/react-google-maps";
+import  React from "react";
+import { useState } from "react";
+import { Map, APIProvider, AdvancedMarker, Pin } from "@vis.gl/react-google-maps";
 
-function changedCameraACB(event){
-    console.log(
-        "Camera changed:",
-        event.detail.center,
-        "Zoom:",
-        event.detail.zoom)
-};
+export function GoogleMapsView({onLogPosition}){
+    const startPos = { lat: 59.334591, lng: 18.063240 };
+    const [markerPosition, setMarkerPosition] = useState(startPos);
+    
+    return (<APIProvider /*apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"*/ onLoad={loadedACB}>
+            <div style={{height:"500px", width:"80%"}}>
+                <Map
+                defaultZoom={13}
+                defaultCenter={ startPos }
+                mapId='3ce52881d2e202b2'
+                onCameraChanged={changedCameraACB}>
+                    <AdvancedMarker
+                    position={markerPosition}
+                    draggable={true}
+                    onDragEnd={dragEndACB}>
+                        <Pin
+                        /*background={'#0f9d58'}
+                        borderColor={'#006425'}
+                        glyphColor={'#60d98f'}*/>
+                        </Pin>
+                    </AdvancedMarker>
+                </Map>
+            </div><button onClick={logPositionACB}>End</button>
+        </APIProvider>);
 
-/*
-function MapsPresenter(){
-    return <APIProvider apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8" onLoad={() => console.log('Maps API has loaded.')}>
-        <div style={{height:"500px", width:"80%"}}>
-            <Map defaultZoom={13}
-            defaultCenter={ { lat: 59.334591, lng: 18.063240 } }
-            mapId='3ce52881d2e202b2'
-            onCameraChanged={changedCameraACB}>
-            </Map>
-        </div>
-    </APIProvider>
-};*/
 
-export default MapsPresenter;
+    function loadedACB(){
+        console.log("Map was loaded");
+    }
+
+    function changedCameraACB(event){
+        console.log(
+            "Camera changed:",
+            event.detail.center,
+            "Zoom:",
+            event.detail.zoom)
+    };
+
+    function dragEndACB(event){
+        const newPos = event.latLng.toJSON();
+        setMarkerPosition(newPos);
+    }
+
+    function logPositionACB(event){
+        return onLogPosition(markerPosition)
+    }
+}
