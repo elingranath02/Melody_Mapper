@@ -45,7 +45,6 @@ const spotifyApi = new SpotifyWebApi();
         });
     
         const getNowPlaying = () => {
-            spotifyApi.play
             spotifyApi.getMyCurrentPlaybackState().then((response) => {
                 console.log(response);
                 setNowPlaying({
