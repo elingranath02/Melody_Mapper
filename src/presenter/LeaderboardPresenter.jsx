@@ -1,5 +1,8 @@
+import { LeaderboardView } from "../views/leaderboardView";
+
+
 function LeaderboardPresenter() {
-	return <div>LeaderboardPresenter</div>;
+	return <LeaderboardView/>;
 }
 
 export default LeaderboardPresenter;
