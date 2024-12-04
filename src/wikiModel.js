@@ -47,6 +47,7 @@ const wikiModel = {
         await resolveWikiPromise(searchLongAndLat(this.currentBirthPlaceNameId), this.searchLongAndLatPromiseState);
         console.log("fourth fetch done!", this.searchLongAndLatPromiseState.data);
         this.currentLongAndLat = this.searchLongAndLatPromiseState.data;
+        console.log("current Long and Lat:", this.currentLongAndLat.long, this.currentLongAndLat.lat);
         this.addToPlacesCoordinates(this.currentLongAndLat);
     },
 

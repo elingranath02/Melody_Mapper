@@ -86,7 +86,6 @@ export const artistsList = [
     { name: "Papa Wemba", spotifyId: "spotify:artist:4hH25i9tGe9wKhuWnYZ5Lp" },  // Kongo-Kinshasa
     { name: "Dua Lipa", spotifyId: "spotify:artist:6M2wZ9GZGrQXH1QYk3K1e2" },  // Kosovo
     { name: "Severina", spotifyId: "spotify:artist:0SzFkm5zo9Y9VBrp6hgdNc" },  // Kroatien
-    { name: "Buena Vista Social Club", spotifyId: "spotify:artist:5zA4EG29JkUrzINvFXdOdE" },  // Kuba
     { name: "Nawal El Kuwaitia", spotifyId: "spotify:artist:7gnw1sTLFgA04Je8oRjsaG" },  // Kuwait
     { name: "Alexandra Bounxouei", spotifyId: "spotify:artist:3bYgtRtob3eLg1Kk8gQpXy" },  // Laos
     { name: "Bhudaza", spotifyId: "spotify:artist:3MYxzC8v5g5OslVBr0HHbq" },  // Lesotho
@@ -116,7 +115,6 @@ export const artistsList = [
     { name: "Sergej Ćetković", spotifyId: "spotify:artist:7fd1OkOgiCA5gcuZY8zpmM" },  // Montenegro
     { name: "Phyu Phyu Kyaw Thein", spotifyId: "spotify:artist:6ul8y8yz7tnbGGEwPtdXZ1" },  // Myanmar
     { name: "Gazza", spotifyId: "spotify:artist:4DbSbnW9uwmu1WAwhIM4Q3" },  // Namibia
-    { name: "Yaren Band", spotifyId: "spotify:artist:3u4T6r4HXMhF6tFyykgm0u" },  // Nauru
     { name: "Martin Garrix", spotifyId: "spotify:artist:2X2BdS3yjjcZPy45EymBaD" },  // Nederländerna
     { name: "Narayan Gopal", spotifyId: "spotify:artist:0z8sjoHzGjpOAnYkZmTzpk" },  // Nepal
     { name: "Carlos Mejía Godoy", spotifyId: "spotify:artist:4UItk5XmrE7YfOzo9kUicF" },  // Nicaragua

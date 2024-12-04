@@ -1,6 +1,7 @@
 import { React } from "react";
 import { GoogleMapsView } from "../views/googleMapsView";
 import { observer } from "mobx-react-lite";
+import { calculateDistanceWithHaversine } from "@/haversineFormula";
 
 const GamePresenter = observer(
 
@@ -25,7 +26,9 @@ function GamePresenterRender(props){
         console.log("Player longitude:", position.lng);
 
         if(props.wikiModel.currentLongAndLat){
-            console.log("real long and lat was:", props.wikiModel.currentLongAndLat);
+            console.log("real long and lat was:", props.wikiModel.currentLongAndLat.long, props.wikiModel.currentLongAndLat.lat);
+            const distance = calculateDistanceWithHaversine(position,props.wikiModel.currentLongAndLat);
+            console.log("distance:", distance);
         }
 
         if(!props.wikiModel.searchParams){
