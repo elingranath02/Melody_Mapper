@@ -2,7 +2,7 @@ import  React from "react";
 import { useState } from "react";
 import { Map, APIProvider, AdvancedMarker, Pin } from "@vis.gl/react-google-maps";
 
-export function GoogleMapsView({onLogPosition}){
+export function GoogleMapsView(props){
     const startPos = { lat: 59.334591, lng: 18.063240 };
     const [markerPosition, setMarkerPosition] = useState(startPos);
     
@@ -30,6 +30,7 @@ export function GoogleMapsView({onLogPosition}){
 
     function loadedACB(){
         console.log("Map was loaded");
+        return props.onSearchArtist()
     }
 
     function changedCameraACB(event){
@@ -46,6 +47,6 @@ export function GoogleMapsView({onLogPosition}){
     }
 
     function logPositionACB(event){
-        return onLogPosition(markerPosition)
+        return props.onLogPosition(markerPosition)
     }
 }
