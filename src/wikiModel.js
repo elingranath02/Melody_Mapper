@@ -2,7 +2,7 @@ import { searchArtistId, searchBirthPlaceId, searchBirthPlaceName, searchLongAnd
 import { resolveWikiPromise } from "./resolveWikiPromise";
 
 const wikiModel = {
-    artists: ["Zara Larsson", "Prince"],
+    artists: ["Zara Larsson", "Prince", "Nina Rossell"],
     placesNames: [],
     placesCoordinates: [],
     currentArtistName: null,
