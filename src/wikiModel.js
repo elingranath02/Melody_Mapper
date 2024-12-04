@@ -2,16 +2,18 @@ import { searchArtistId, searchBirthPlaceId, searchBirthPlaceName, searchLongAnd
 import { resolveWikiPromise } from "./resolveWikiPromise";
 
 const wikiModel = {
-    artists: ["Zara Larsson", "Prince", "Nina Rossell"],
+    artists: {},
+    searchParams: {},
+    spotifyIds: {},
     placesNames: [],
     placesCoordinates: [],
     currentArtistName: null,
+    currentArtistSpotifyId: null,
     currentArtistId: null,
     currentBirthPlaceId: null,
     currentBirthPlaceName: null,
     currentBirthPlaceNameId: null,
     currentLongAndLat: null,
-    currentSearchParam: {},
     searchArtistIdPromiseState: {},
     searchBirthPlaceIdPromiseState: {},
     searchBirthPlaceNamePromiseState: {},
@@ -25,34 +27,27 @@ const wikiModel = {
         this.placesCoordinates = [...this.placesCoordinates, longAndLat];
     },
 
-    doSearch(artistName){
-        this.currentArtistName = artistName;
-        resolveWikiPromise(searchArtistId(artistName),this.searchArtistIdPromiseState);
-
-        if (this.searchArtistIdPromiseState.data){
-            this.currentArtistId = this.searchArtistIdPromiseState.data;
-
-            resolveWikiPromise(searchBirthPlaceId(this.currentArtistId), this.searchBirthPlaceIdPromiseState);
-
-            if(this.searchBirthPlaceIdPromiseState.data){
-                this.currentBirthPlaceId = this.searchBirthPlaceIdPromiseState.data;
-
-                resolveWikiPromise(searchBirthPlaceName(this.currentBirthPlaceId), this.searchBirthPlaceNamePromiseState);
-
-                if(this.searchBirthPlaceNamePromiseState.data){
-                    this.currentBirthPlaceNameId = this.searchBirthPlaceNamePromiseState.data.id;
-                    this.currentBirthPlaceName = this.searchBirthPlaceNamePromiseState.data.name;
-                    addToPlacesNames(this.currentBirthPlaceName);
-
-                    resolveWikiPromise(searchLongAndLat(this.currentBirthPlaceNameId), this.searchLongAndLatPromiseState);
-
-                    if(this.searchLongAndLatPromiseState.data){
-                        this.currentLongAndLat = this.searchLongAndLatPromiseState.data;
-                        addToPlacesCoordinates(this.currentLongAndLat);
-                    }
-                }
-            }
-        }
+    async doSearch() {
+        await resolveWikiPromise(searchArtistId(this.currentArtistName), this.searchArtistIdPromiseState);
+        console.log("first fetch done!", this.searchArtistIdPromiseState.data);
+        this.currentArtistId = this.searchArtistIdPromiseState.data;
+        console.log("currentArtistId:", this.currentArtistId);
+    
+        await resolveWikiPromise(searchBirthPlaceId(this.currentArtistId), this.searchBirthPlaceIdPromiseState);
+        console.log("second fetch done!", this.searchBirthPlaceIdPromiseState.data);
+        this.currentBirthPlaceId = this.searchBirthPlaceIdPromiseState.data;
+    
+        await resolveWikiPromise(searchBirthPlaceName(this.currentBirthPlaceId), this.searchBirthPlaceNamePromiseState);
+        console.log("third fetch done!", this.searchBirthPlaceNamePromiseState.data);
+        this.currentBirthPlaceNameId = this.searchBirthPlaceNamePromiseState.data.id;
+        this.currentBirthPlaceName = this.searchBirthPlaceNamePromiseState.data.name;
+        this.addToPlacesNames(this.currentBirthPlaceName);
+        console.log("added:", this.currentBirthPlaceName, "to places names");
+    
+        await resolveWikiPromise(searchLongAndLat(this.currentBirthPlaceNameId), this.searchLongAndLatPromiseState);
+        console.log("fourth fetch done!", this.searchLongAndLatPromiseState.data);
+        this.currentLongAndLat = this.searchLongAndLatPromiseState.data;
+        this.addToPlacesCoordinates(this.currentLongAndLat);
     },
 
 };

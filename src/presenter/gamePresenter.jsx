@@ -1,31 +1,52 @@
 import { React } from "react";
 import { GoogleMapsView } from "../views/googleMapsView";
+import { observer } from "mobx-react-lite";
 
-function GamePresenter(props){
+const GamePresenter = observer(
 
-    return <div>{conditionsForShowingMap(props.wikiModel.artists)}</div>
+function GamePresenterRender(props){
 
-    function conditionsForShowingMap(param){
+    return <div>{conditionsForShowingMap()}</div>
 
-        if(!param){
-            return <div>not started</div>
+    function conditionsForShowingMap(){
+
+        if(!props.wikiModel.searchParams){
+            return <img src="https://i.gifer.com/ZC9Y.gif" />
         }
 
-        else if(param){
+        else if(props.wikiModel.searchParams){
             return <GoogleMapsView onSearchArtist={searchForCoordinatesACB} onLogPosition={calculateScoreACB}></GoogleMapsView>
         }
 
     }
 
     function calculateScoreACB(position){
-        console.log("Latitude:", position.lat);
-        console.log("Longitude:", position.lng);
+        console.log("Player latitude:", position.lat);
+        console.log("Player longitude:", position.lng);
+
+        if(props.wikiModel.currentLongAndLat){
+            console.log("real long and lat was:", props.wikiModel.currentLongAndLat);
+        }
+
+        if(!props.wikiModel.searchParams){
+            console.log("game is over")
+        } else {
+            props.wikiModel.currentArtistName = props.wikiModel.searchParams[0];
+            console.log("new current artist");
+            props.wikiModel.searchParams.shift();
+            console.log("removed that artist from searchparams");
+        }
     }
 
     function searchForCoordinatesACB(){
-        props.wikiModel.doSearch(props.wikiModel.currentSearchParam);
+        console.log("searching for currentName");
+        if (props.wikiModel.currentArtistName){
+            console.log("search for artist:", props.wikiModel.currentArtistName);
+            props.wikiModel.doSearch();
+        }
     }
 
 }
+);
 
 export default GamePresenter;

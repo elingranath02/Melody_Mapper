@@ -1,7 +1,54 @@
 import { HomeView } from "../views/homeView.jsx";
+import { artistsList } from "@/artists.js";
+import { observer } from "mobx-react-lite";
 
-function HomePresenter() {
-	return <HomeView/>;
+const HomePresenter = observer(
+
+function HomePresenterRender(props) {
+	return <HomeView onStartGame={shuffleArtistsACB}/>;
+
+	function shuffleArtistsACB(){
+		console.log("starting to shuffle");
+
+		const indexes = new Set();
+		while (indexes.size < 5){
+			const randomIndex = Math.floor(Math.random() * artistsList.length);
+			indexes.add(randomIndex);
+			console.log(randomIndex);
+		}
+		console.log(indexes);
+		const arrayIndexes = Array.from(indexes);
+		console.log("array:", arrayIndexes);
+
+		const artists = arrayIndexes.map(onlyNamesCB);
+
+		console.log("artists:", artists);
+
+		props.wikiModel.artists = arrayIndexes.map(onlyNamesCB);
+		props.wikiModel.searchParams = props.wikiModel.artists;
+		props.wikiModel.spotifyIds = Array.from(indexes).map(onlyIdsCB);
+
+		props.wikiModel.currentArtistName = props.wikiModel.artists[0];
+		console.log("added:", props.wikiModel.currentArtistName, "as current artist");
+		props.wikiModel.currentSpotifyId = props.wikiModel.spotifyIds[0];
+		console.log("added:", props.wikiModel.currentSpotifyId, "as spotify id");
+
+		props.wikiModel.searchParams.shift();
+		props.wikiModel.spotifyIds.shift();
+
+		console.log("removed currentArtist:", props.wikiModel.searchParams);
+		console.log("removed currentSpotifyId:", props.wikiModel.spotifyIds);
+	}
+
+	function onlyNamesCB(index){
+		return artistsList[index].name;
+
+	}
+
+	function onlyIdsCB(index){
+		return artistsList[index].spotifyId;
+	}
 }
+);
 
 export default HomePresenter;
