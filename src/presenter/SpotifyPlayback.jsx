@@ -143,8 +143,7 @@ function SpotifyPlayback({ spotifyToken }) {
     .then(response => response.json())
     .then(data => {
       if (data && data.item && data.item.uri) {
-        console.log('Currently playing track URI:', data.item.uri);
-        newSong = data.item.url;
+        console.log('Currently playing track URI:', data.item.uri)
         setNewSong(newSong)
         console.log("NEW SONG",newSong)
       } else {
@@ -155,8 +154,6 @@ function SpotifyPlayback({ spotifyToken }) {
       console.error('Error fetching top tracks or starting playback:', error);
     });
 }
-  
-  
 
   return (
     <div>
