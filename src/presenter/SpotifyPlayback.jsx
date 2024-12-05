@@ -154,7 +154,6 @@ function SpotifyPlayback({ spotifyToken }) {
       console.error('Error fetching top tracks or starting playback:', error);
     });
 }
-
   return (
     <div>
       <h1>Spotify Web Playback SDK Quick Start</h1>
@@ -169,15 +168,3 @@ function SpotifyPlayback({ spotifyToken }) {
 export default SpotifyPlayback;
 
 
-function getTopTracks(){
-  spotifyApi.getArtistTopTracks('25u4wHJWxCA9vO0CzxAbK7', 'SE').then((response) => {
-      console.log(response);
-      setArtistTopTracks(response.tracks)  
-
-      const topTracksJson = JSON.stringify(response.tracks.id);
-      localStorage.setItem('topTracks', topTracksJson);
-
-      return topTracksUri = topTracksJson;
-  })
-
-}
