@@ -23,20 +23,22 @@ import SpotifyTestPres from "./presenter/SpotifyTestPres";
 import RootLayout from "./layouts/RootLayout";
 import { wikiModel } from "./wikiModel";
 import { observable } from "mobx";
+import { spotifyModel } from "./spotifyModel";
 
 const reactiveWikiModel = observable(wikiModel);
+const reactiveSpotifyModel = observable(spotifyModel);
 
 
 const router = createBrowserRouter(
 	createRoutesFromElements(
 		<Route path="/" element={<RootLayout />}>
-			<Route index element={<HomePresenter wikiModel={reactiveWikiModel}/>} />
+			<Route index element={<HomePresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel}/>} />
 			<Route path="about" element={<AboutPresenter />} />
 			<Route path="signin" element={<SignInPresenter />} />
 			<Route path="signup" element={<SignUpPresenter />} />
 			<Route path="leaderboard" element={<LeaderboardPresenter />} />
 			<Route path="howtoplay" element={<HowToPlayPresenter />} />
-			<Route path="game" element={<GamePresenter wikiModel={reactiveWikiModel}/>} />
+			<Route path="game" element={<GamePresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel}/>} />
 			<Route path = "Spotify" element = {<SpotifyTestPres/>} />
 
 		</Route>

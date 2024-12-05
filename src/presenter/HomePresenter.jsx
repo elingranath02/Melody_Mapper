@@ -7,7 +7,7 @@ function HomePresenterRender(props) {
 	return <HomeView onStartGame={shuffleArtistsACB}/>;
 
 	function shuffleArtistsACB(){
-		props.wikiModel.shuffleArtistsAndIds();
+		props.wikiModel.shuffleArtistsAndIds(props.spotifyModel);
 	}
 }
 );

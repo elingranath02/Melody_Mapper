@@ -2,12 +2,28 @@ import { React } from "react";
 import { GoogleMapsView } from "../views/googleMapsView";
 import { observer } from "mobx-react-lite";
 import { calculateDistanceWithHaversine } from "@/haversineFormula";
+import { SpotifyView } from "@/views/spotifyView";
+import { SpotifyLoginView } from "../views/spotifyLoginView"
+
 
 const GamePresenter = observer(
 
 function GamePresenterRender(props){
 
-    return <div>{conditionsForShowingMap()}</div>
+    return (
+        <div>{showLoginOrGame(props)}</div>
+    );
+       
+    },
+
+    function showLoginOrGame(props){
+
+        if(!props.spotifyModel.loggedIn) {
+            return <SpotifyLoginView spotifyModel={props.spotifyModel}></SpotifyLoginView>
+        } else{
+            return <spotifyView spotifyModel={props.spotifyModel} spotifyToken={props.spotifyModel.spotifyToken}>{conditionsForShowingMap()}</spotifyView>
+        }
+    },
 
     function conditionsForShowingMap(){
 
@@ -19,7 +35,7 @@ function GamePresenterRender(props){
             return <GoogleMapsView onSearchArtist={searchForCoordinatesACB} onLogPosition={calculateScoreACB}></GoogleMapsView>
         }
 
-    }
+    },
 
     function calculateScoreACB(position){
         console.log("Player latitude:", position.lat);
@@ -34,9 +50,9 @@ function GamePresenterRender(props){
         if(!props.wikiModel.searchParams){
             console.log("game is over")
         } else {
-            props.wikiModel.nextArtistAndId();
+            props.wikiModel.nextArtistAndId(props.spotifyModel);
         }
-    }
+    },
 
     function searchForCoordinatesACB(){
         console.log("searching for currentName");
@@ -45,8 +61,6 @@ function GamePresenterRender(props){
             props.wikiModel.doSearch();
         }
     }
-
-}
 );
 
 export default GamePresenter;

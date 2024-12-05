@@ -5,11 +5,9 @@ import { artistsList } from "./artists";
 const wikiModel = {
     artists: {},
     searchParams: {},
-    spotifyIds: {},
     placesNames: [],
     placesCoordinates: [],
     currentArtistName: null,
-    currentSpotifyId: null,
     currentArtistId: null,
     currentBirthPlaceId: null,
     currentBirthPlaceName: null,
@@ -52,7 +50,7 @@ const wikiModel = {
         this.addToPlacesCoordinates(this.currentLongAndLat);
     },
 
-    shuffleArtistsAndIds(){
+    shuffleArtistsAndIds(spotifyModel){
 		console.log("starting to shuffle");
 
 		const indexes = new Set();
@@ -71,18 +69,18 @@ const wikiModel = {
 
 		this.artists = arrayIndexes.map(this.onlyNamesCB);
 		this.searchParams = this.artists;
-		this.spotifyIds = Array.from(indexes).map(this.onlyIdsCB);
+		spotifyModel.spotifyIds = Array.from(indexes).map(this.onlyIdsCB);
 
 		this.currentArtistName = this.artists[0];
 		console.log("added:", this.currentArtistName, "as current artist");
-		this.currentSpotifyId = this.spotifyIds[0];
-		console.log("added:", this.currentSpotifyId, "as spotify id");
+		spotifyModel.currentSpotifyId = spotifyModel.spotifyIds[0];
+		console.log("added:", spotifyModel.currentSpotifyId, "as spotify id");
 
 		this.searchParams.shift();
-		this.spotifyIds.shift();
+		spotifyModel.spotifyIds.shift();
 
 		console.log("removed currentArtist:", this.searchParams);
-		console.log("removed currentSpotifyId:", this.spotifyIds);
+		console.log("removed currentSpotifyId:", spotifyModel.spotifyIds);
 	},
 
 	onlyNamesCB(index){
@@ -94,12 +92,12 @@ const wikiModel = {
 		return artistsList[index].spotifyId;
 	},
 
-    nextArtistAndId(){
+    nextArtistAndId(spotifyModel){
         this.currentArtistName = this.searchParams[0];
-        this.currentSpotifyId = this.spotifyIds[0];
+        spotifyModel.currentSpotifyId = spotifyModel.spotifyIds[0];
         console.log("new current artist and spotifyId");
         this.searchParams.shift();
-        this.spotifyIds.shift();
+        spotifyModel.spotifyIds.shift();
         console.log("removed that artist and id from searchparams");
     },
 
