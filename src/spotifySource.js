@@ -1,7 +1,7 @@
 
-import { spotifyModel } from "./spotifyModel";
 
-//const [player, setPlayer] = useState(null); 
+
+//const [player, setPlayer] = useState(null);
   //const [deviceId, setDeviceId] = useState(null); // enhetens ID för att kunna spela i webläsaren???
   //const [isPlaying, setIsPlaying] = useState(false); // Spelas musik?
   //const [artist, setArtist] = useState("");
@@ -11,10 +11,10 @@ import { spotifyModel } from "./spotifyModel";
   //const tempArtist= '6LuN9FCkKOj5PcnpouEgny';
 
     export const paused = () => {
-      fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotiFyModel.device_id}`, {
+      fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotifyModel.device_id}`, {
         method: "PUT",
         headers: {
-          Authorization: `Bearer ${spotiFyModel.spotifyToken}`,
+          Authorization: `Bearer ${spotifyModel.spotifyToken}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -23,7 +23,7 @@ import { spotifyModel } from "./spotifyModel";
         })
       }).then(() => {
         console.log("Playback paused!");
-        spotifyModel.isPlaying = false; 
+        spotifyModel.isPlaying = false;
       });
     }
   
@@ -31,12 +31,13 @@ import { spotifyModel } from "./spotifyModel";
         spotifyModel.player.resume().then(() => {
             console.log('Resumed!');
             spotifyModel.isPlaying = true;
-          }); 
+          });
     }
   
 
-  export const getTopTracks = () => {
+  export const getTopTracks = (props) => {
       console.log("Getting top tracks");
+      console.log("id:", props.spotifyModel.currentSpotifyId);
       fetch('https://api.spotify.com/v1/artists/' +[spotifyModel.currentSpotifyId]+'/top-tracks', {
         method: "GET",
         headers: {

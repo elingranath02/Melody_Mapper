@@ -1,12 +1,11 @@
 //import { getSpotifyToken } from "./spotifySource"
 import { useEffect, useState } from "react";
-import { paused,play,getTopTracks } from "./spotifySource";
 
 export const spotifyModel = {
     spotifyToken : "",
     topTracksUri : {},
     topTracksJson: {},
-    device_id : "",
+    device_id : null,
     isLoggedIn : false,
     spotifyIds: {},
     currentSpotifyId: null,
@@ -16,80 +15,176 @@ export const spotifyModel = {
     currentSong: null,
     newSong: null,
 
-    setDevice(){
+    updateCurrentSpotifyId(id){
+      this.currentSpotifyId = id;
 
-        //const [player, setPlayer] = useState(null); 
-        //const [deviceId, setDeviceId] = useState(null); // enhetens ID för att kunna spela i webläsaren???
-        //const [isPlaying, setIsPlaying] = useState(false); // Spelas musik?
-        //const [artist, setArtist] = useState("");
-        //const [currentSong, setCurrentSong]=useState("");
-        //const[newSong, setNewSong] = useState ("");
-
-        useEffect(() => {
-         window.onSpotifyWebPlaybackSDKReady = () => {
-            this.playerInstance = new Spotify.Player({
-                name: "Web Playback SDK Quick Start Player",
-                getOAuthToken: (cb) => {
-                cb(this.spotifyToken);
-                },
-                volume: 0.5,
-            });
-
-            this.player = this.playerInstance;
-        
-            this.playerInstance.addListener("ready", ({ device_id }) => {
-                console.log("Ready with Device ID", device_id);
-                this.device_id = device_id; 
-            });
-        
-            this.playerInstance.addListener("not_ready", ({ device_id }) => {
-                console.log("Device ID has gone offline", device_id);
-            });
-        
-            this.playerInstance.addListener("player_state_changed", (state) => {
-                if (state) {
-                this.isPlaying = !state.paused;
-                }
-            });
-        
-            this.playerInstance.connect();
-        };
-    
-        const script = document.createElement("script");
-        script.src = "https://sdk.scdn.co/spotify-player.js";
-        script.async = true;
-        document.body.appendChild(script);
-    
-        return () => {
-          document.body.removeChild(script);
-        };
-      }, [this.spotifyToken]);
     },
+
+    updateSpotifyToken(token){
+      this.spotifyToken = token;
+    },
+
+    updateIsLoggedIn(state){
+      this.isLoggedIn = state;
+
+    },
+
+    updateSpotifyIds(ids){
+      this.spotifyIds = ids;
+    },
+
+    updatePlayer(player){
+      this.player = player;
+
+    },
+
+    updatePlayerInstance(playerInstance){
+      this.playerInstance = playerInstance;
+
+    },
+
+    updateIsPlaying(playing){
+      this.isPlaying = playing;
+    },
+
+    updateDeviceId(deviceId){
+      this.device_id = deviceId;
+    },
+
+    updateTopTracksUri(uri){
+      this.topTracksUri = uri;
+    },
+
+    updateTopTracksJson(json){
+      this.topTracksJson = json;
+    },
+
+    updateNewSong(song){
+      this.newSong = song;
+    },
+
 
     
 
 handleTogglePlay(){
 
-    const togglePlay = () => {
+    togglePlay = () => {
     if (!this.player || !this.device_id) {
       console.error("Player or device ID is not available.");
       return;
     }
 
     if (this.isPlaying) {
-      paused();
+      this.paused();
   
     } else {
-        play();
-         
+        this.play();
+        
       }
     }
 },
 
 getTopTracksFromId(){
+  console.log("before function call",this.currentSpotifyId);
+    this.getTopTracks();
+},
 
-    getTopTracks(this.currentSpotifyId)
-    
+paused () {
+  fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${this.device_id}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${this.spotifyToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      device_ids: [this.device_id],
+      play: false,
+    })
+  }).then(() => {
+    console.log("Playback paused!");
+    this.isPlaying = false;
+  });
+},
+
+play ()  {
+    this.player.resume().then(() => {
+        console.log('Resumed!');
+        this.isPlaying = true;
+      });
+},
+
+
+getTopTracks() {
+  console.log("Getting top tracks, id:", this.currentSpotifyId);
+  console.log("TOKEN: ", this.spotifyToken );
+  console.log("device id", this.device_id);
+
+  fetch('https://api.spotify.com/v1/artists/' + [this.currentSpotifyId] + '/top-tracks', {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${this.spotifyToken}`,
+      "Content-Type": "application/json",
+    }
+  })
+  .then(response => response.json())
+    .then(data => {
+      console.log("track:", data.track.uri);
+      this.topTracksUri = data.tracks.map(track => track.uri);
+      this.topTracksJson = JSON.stringify(this.topTracksUri);
+      localStorage.setItem('topTracks', this.topTracksJson);
+      console.log('Top tracks saved to localStorage:', this.topTracksJson);
+
+    return fetch(`https://api.spotify.com/v1/me/player/shuffle?state=true&device_id=${this.device_id}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${this.spotifyToken}`,
+      "Content-Type": "application/json",
+    }
+  }).then(() => this.topTracksUri);
+})
+.then(topTracksUri => {
+  return fetch(
+    `https://api.spotify.com/v1/me/player/play?device_id=${this.device_id}`,
+    {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${this.spotifyToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+      uris: topTracksUri,
+      }),
+    }
+  );
+})
+.then(response => {
+  if (response.ok) {
+    console.log("Playback started!");
+    this.isPlaying = true;
+    return fetch('https://api.spotify.com/v1/me/player/currently-playing', {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${this.spotifyToken}`,
+        "Content-Type": "application/json",
+      }
+    });
+  } else {
+    throw new Error("Failed to start playback");
+  }
+})
+.then(response => response.json())
+.then(data => {
+  if (data && data.item && data.item.uri) {
+    console.log('Currently playing track URI:', data.item.uri)
+    this.newSong = data.item.uri;
+    console.log("NEW SONG",this.newSong)
+  } else {
+    console.log('No track is currently playing.');
+  }
+})
+.catch(error => {
+  console.error('Error fetching top tracks or starting playback:', error);
+});
 }
     
 }

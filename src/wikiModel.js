@@ -1,6 +1,6 @@
 import { searchArtistId, searchBirthPlaceId, searchBirthPlaceName, searchLongAndLat } from "./wikiSource";
 import { resolveWikiPromise } from "./resolveWikiPromise";
-import { artistsList } from "./artists";
+//import { artistsList } from "./artists";
 
 const wikiModel = {
     artists: {},
@@ -49,6 +49,8 @@ const wikiModel = {
         console.log("current Long and Lat:", this.currentLongAndLat.long, this.currentLongAndLat.lat);
         this.addToPlacesCoordinates(this.currentLongAndLat);
     },
+
+    /*
 
     shuffleArtistsAndIds(spotifyModel){
 		console.log("starting to shuffle");
@@ -99,7 +101,7 @@ const wikiModel = {
         this.searchParams.shift();
         spotifyModel.spotifyIds.shift();
         console.log("removed that artist and id from searchparams");
-    },
+    },*/
 
 };
 

@@ -11,19 +11,25 @@ const GamePresenter = observer(
 function GamePresenterRender(props){
 
     return (
-        <div>{showLoginOrGame(props)}</div>
+        <div>{showLoginOrGame()}</div>
     );
-       
-    },
+    
 
-    function showLoginOrGame(props){
+    function showLoginOrGame(){
 
-        if(!props.spotifyModel.loggedIn) {
-            return <SpotifyLoginView spotifyModel={props.spotifyModel}></SpotifyLoginView>
-        } else{
-            return <spotifyView spotifyModel={props.spotifyModel} spotifyToken={props.spotifyModel.spotifyToken}>{conditionsForShowingMap()}</spotifyView>
+        if(!props.spotifyModel.isLoggedIn) {
+            return <SpotifyLoginView spotifyModel={props.spotifyModel} currentSpotifyId={props.spotifyModel.currentSpotifyId} isLoggedIn={props.spotifyModel.isLoggedIn} spotifyToken={props.spotifyModel.spotifyToken}></SpotifyLoginView>
+        } else if(!props.spotifyModel.currentSpotifyId){
+            return <img src="https://i.gifer.com/ZC9Y.gif" />
+
+        }else if(props.spotifyModel.currentSpotifyId){
+            return <SpotifyView spotifyModel={props.spotifyModel}
+            isPlaying={props.spotifyModel.isPlaying} spotifyToken={props.spotifyModel.spotifyToken} 
+            currentSpotifyId={props.spotifyModel.currentSpotifyId} player={props.spotifyModel.player} 
+            device_id={props.spotifyModel.device_id} topTracksUri={props.spotifyModel.topTracksUri} 
+            topTracksJson={props.spotifyModel.topTracksJson} newSong={props.spotifyModel.newSong}>{conditionsForShowingMap()}</SpotifyView>
         }
-    },
+    }
 
     function conditionsForShowingMap(){
 
@@ -35,7 +41,7 @@ function GamePresenterRender(props){
             return <GoogleMapsView onSearchArtist={searchForCoordinatesACB} onLogPosition={calculateScoreACB}></GoogleMapsView>
         }
 
-    },
+    }
 
     function calculateScoreACB(position){
         console.log("Player latitude:", position.lat);
@@ -50,9 +56,14 @@ function GamePresenterRender(props){
         if(!props.wikiModel.searchParams){
             console.log("game is over")
         } else {
-            props.wikiModel.nextArtistAndId(props.spotifyModel);
+            props.wikiModel.currentArtistName = props.wikiModel.searchParams[0];
+            props.spotifyModel.currentSpotifyId = props.spotifyModel.spotifyIds[0];
+            console.log("new current artist and spotifyId");
+            props.wikiModel.searchParams.shift();
+            props.spotifyModel.spotifyIds.shift();
+            console.log("removed that artist and id from searchparams");
         }
-    },
+    }
 
     function searchForCoordinatesACB(){
         console.log("searching for currentName");
@@ -61,6 +72,9 @@ function GamePresenterRender(props){
             props.wikiModel.doSearch();
         }
     }
+
+}
 );
+
 
 export default GamePresenter;

@@ -15,9 +15,8 @@ import SignInPresenter from "./presenter/SignInPresenter";
 import SignUpPresenter from "./presenter/SignUpPresenter";
 import LeaderboardPresenter from "./presenter/LeaderboardPresenter";
 import HowToPlayPresenter from "./presenter/HowToPlayPresenter";
+import GamePresenterRender from "./presenter/gamePresenter";
 
-import GamePresenter from "./presenter/gamePresenter";
-import SpotifyTestPres from "./presenter/SpotifyTestPres"; 
 
 // Layout
 import RootLayout from "./layouts/RootLayout";
@@ -38,9 +37,7 @@ const router = createBrowserRouter(
 			<Route path="signup" element={<SignUpPresenter />} />
 			<Route path="leaderboard" element={<LeaderboardPresenter />} />
 			<Route path="howtoplay" element={<HowToPlayPresenter />} />
-			<Route path="game" element={<GamePresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel}/>} />
-			<Route path = "Spotify" element = {<SpotifyTestPres/>} />
-
+			<Route path="game" element={<GamePresenterRender wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel}/>} />
 		</Route>
 	)
 );
