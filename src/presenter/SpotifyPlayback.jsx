@@ -6,8 +6,10 @@ function SpotifyPlayback({ spotifyToken }) {
   const [deviceId, setDeviceId] = useState(null); // enhetens ID för att kunna spela i webläsaren???
   const [isPlaying, setIsPlaying] = useState(false); // Spelas musik?
   const [artist, setArtist] = useState("");
+  const [currentSong, setCurrentSong]=useState("");
+  const[newSong, setNewSong] = useState ("");
 
-  const tempArtist= '25u4wHJWxCA9vO0CzxAbK7';
+  const tempArtist= '6LuN9FCkKOj5PcnpouEgny';
 
   useEffect(() => {
     window.onSpotifyWebPlaybackSDKReady = () => {
@@ -70,8 +72,21 @@ function SpotifyPlayback({ spotifyToken }) {
       }).then(() => {
         console.log("Playback paused!");
         setIsPlaying(false); 
+        setCurrentSong(currentSong);
+        console.log("CurrentSong: ", currentSong);
+
       });
+  
     } else {
+          player.resume().then(() => {
+            console.log('Resumed!');
+            setIsPlaying(true);
+          }); 
+      }
+    }
+  
+
+    const getNewSong =() => {
       console.log("Getting top tracks");
       fetch('https://api.spotify.com/v1/artists/' +[tempArtist]+'/top-tracks', {
         method: "GET",
@@ -96,7 +111,6 @@ function SpotifyPlayback({ spotifyToken }) {
       }).then(() => topTracksUri);
     })
     .then(topTracksUri => {
-      // Then, start playback
       return fetch(
         `https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`,
         {
@@ -115,19 +129,39 @@ function SpotifyPlayback({ spotifyToken }) {
       if (response.ok) {
         console.log("Playback started!");
         setIsPlaying(true);
+        return fetch('https://api.spotify.com/v1/me/player/currently-playing', {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${spotifyToken}`,
+            "Content-Type": "application/json",
+          }
+        });
       } else {
         throw new Error("Failed to start playback");
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data && data.item && data.item.uri) {
+        console.log('Currently playing track URI:', data.item.uri);
+        newSong = data.item.url;
+        setNewSong(newSong)
+        console.log("NEW SONG",newSong)
+      } else {
+        console.log('No track is currently playing.');
       }
     })
     .catch(error => {
       console.error('Error fetching top tracks or starting playback:', error);
     });
 }
-}
+  
+  
 
   return (
     <div>
       <h1>Spotify Web Playback SDK Quick Start</h1>
+      <button onClick={getNewSong}></button>
       <button onClick={handleTogglePlay}>
         {isPlaying ? "Pause" : "Play"}
       </button>
