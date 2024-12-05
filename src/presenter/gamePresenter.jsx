@@ -34,12 +34,7 @@ function GamePresenterRender(props){
         if(!props.wikiModel.searchParams){
             console.log("game is over")
         } else {
-            props.wikiModel.currentArtistName = props.wikiModel.searchParams[0];
-            props.wikiModel.currentSpotifyId = props.wikiModel.spotifyIds[0];
-            console.log("new current artist and spotifyId");
-            props.wikiModel.searchParams.shift();
-            props.wikiModel.spotifyIds.shift();
-            console.log("removed that artist and id from searchparams");
+            props.wikiModel.nextArtistAndId();
         }
     }
 
