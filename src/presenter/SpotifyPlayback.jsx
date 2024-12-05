@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from "react";
 
+
 function SpotifyPlayback({ spotifyToken }) {
   const [player, setPlayer] = useState(null); 
   const [deviceId, setDeviceId] = useState(null); // enhetens ID för att kunna spela i webläsaren???
   const [isPlaying, setIsPlaying] = useState(false); // Spelas musik?
+  const [artist, setArtist] = useState("");
+
+  const tempArtist= '25u4wHJWxCA9vO0CzxAbK7';
 
   useEffect(() => {
     window.onSpotifyWebPlaybackSDKReady = () => {
@@ -52,10 +56,8 @@ function SpotifyPlayback({ spotifyToken }) {
       return;
     }
 
-  
     if (isPlaying) {
-      console.log("Pausing playback...");
-      fetch('https://api.spotify.com/v1/me/player/pause', {
+      fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${deviceId}`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${spotifyToken}`,
@@ -64,53 +66,64 @@ function SpotifyPlayback({ spotifyToken }) {
         body: JSON.stringify({
           device_ids: [deviceId],
           play: false,
-      })
-    }).then(() => {
-      console.log("Playback paused!");
-      setIsPlaying(false); 
-    })
+        })
+      }).then(() => {
+        console.log("Playback paused!");
+        setIsPlaying(false); 
+      });
     } else {
-      console.log("Starting playback...");
-      fetch(`https://api.spotify.com/v1/me/player`, {
+      console.log("Getting top tracks");
+      fetch('https://api.spotify.com/v1/artists/' +[tempArtist]+'/top-tracks', {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${spotifyToken}`,
+          "Content-Type": "application/json",
+        }
+      })
+        .then(response => response.json())
+        .then(data => {
+          const topTracksUri = data.tracks.map(track => track.uri);
+          const topTracksJson = JSON.stringify(topTracksUri);
+          localStorage.setItem('topTracks', topTracksJson);
+          console.log('Top tracks saved to localStorage:', topTracksJson);
+
+          return fetch(`https://api.spotify.com/v1/me/player/shuffle?state=true&device_id=${deviceId}`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${spotifyToken}`,
           "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          device_ids: [deviceId],
-          play: true,
-        }),
-      })
-        .then((response) => {
-          if (response.ok) {
-            console.log("Device set as active!");
-            return fetch(
-              `https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`,
-              {
-                method: "PUT",
-                headers: {
-                  Authorization: `Bearer ${spotifyToken}`,
-                  "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                  uris: ["spotify:track:7LMtp4HBhWLQ2P2POPn6li"],
-                }),
-              }
-            );
-          } else {
-            throw new Error("Failed to set active device");
-          }
-        })
-        .then(() => {
-          console.log("Playback started!");
-          setIsPlaying(true); 
-        })
-        .catch((error) => {
-          console.error("Error starting playback:", error);
-        });
-    }
-  };
+        }
+      }).then(() => topTracksUri);
+    })
+    .then(topTracksUri => {
+      // Then, start playback
+      return fetch(
+        `https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${spotifyToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            uris: topTracksUri,
+          }),
+        }
+      );
+    })
+    .then(response => {
+      if (response.ok) {
+        console.log("Playback started!");
+        setIsPlaying(true);
+      } else {
+        throw new Error("Failed to start playback");
+      }
+    })
+    .catch(error => {
+      console.error('Error fetching top tracks or starting playback:', error);
+    });
+}
+}
 
   return (
     <div>
@@ -123,3 +136,17 @@ function SpotifyPlayback({ spotifyToken }) {
 }
 
 export default SpotifyPlayback;
+
+
+function getTopTracks(){
+  spotifyApi.getArtistTopTracks('25u4wHJWxCA9vO0CzxAbK7', 'SE').then((response) => {
+      console.log(response);
+      setArtistTopTracks(response.tracks)  
+
+      const topTracksJson = JSON.stringify(response.tracks.id);
+      localStorage.setItem('topTracks', topTracksJson);
+
+      return topTracksUri = topTracksJson;
+  })
+
+}

@@ -5,8 +5,7 @@ const CLIENT_ID = "61130afdbb17477ab3b2647cec75e48f";
 const REDIRECT_URI = "http://localhost:8080/spotify";
 const AUTH_ENDPOINT = "https://accounts.spotify.com/authorize";
 const RESPONSE_TYPE = "token";
-const SCOPE =
-  "user-read-playback-state user-modify-playback-state app-remote-control streaming";
+const SCOPE = "user-read-playback-state user-modify-playback-state app-remote-control streaming";
 
 function SpotifyTestPres() {
   const getTokenFromUrl = () => {
