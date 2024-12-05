@@ -161,7 +161,7 @@ function SpotifyPlayback({ spotifyToken }) {
   return (
     <div>
       <h1>Spotify Web Playback SDK Quick Start</h1>
-      <button onClick={getNewSong}></button>
+      <button onClick={getNewSong}>New song</button>
       <button onClick={handleTogglePlay}>
         {isPlaying ? "Pause" : "Play"}
       </button>
