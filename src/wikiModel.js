@@ -8,7 +8,7 @@ const wikiModel = {
     placesNames: [],
     placesCoordinates: [],
     currentArtistName: null,
-    currentArtistSpotifyId: null,
+    currentSpotifyId: null,
     currentArtistId: null,
     currentBirthPlaceId: null,
     currentBirthPlaceName: null,

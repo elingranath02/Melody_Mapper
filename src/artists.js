@@ -1,182 +1,142 @@
 export const artistsList = [
-    { name: "Ahmad Zahir", spotifyId: "spotify:artist:6oO9kwpcKnFzDEZdW6clqk" },  // Afghanistan
-    { name: "Elvana Gjata", spotifyId: "spotify:artist:0JjD7vZkz8x4kC6kzM3q3F" },  // Albanien
-    { name: "Era Istrefi", spotifyId: "spotify:artist:5V3lG7rFv7qFcB8tHciEoI" },  // Albanien
-    { name: "Khaled", spotifyId: "spotify:artist:6j7L4z0OHkHzg5T2FqIjhV" },  // Algeriet
-    { name: "Soolking", spotifyId: "spotify:artist:4Hqg3drN6hx54xN3D1JqJb" },  // Algeriet
-    { name: "Susanna Georgi", spotifyId: "spotify:artist:3V2IMxP9l3rCTFkXq6scH2" },  // Andorra
-    { name: "Nina Rossell", spotifyId: "spotify:artist:0pS0SdjxZctOsk8Jll74A0" },  // Andorra
-    { name: "Anselmo Ralph", spotifyId: "spotify:artist:4y5wDiSRA75VtD7dtLgk6l" },  // Angola
-    { name: "Burning Flames", spotifyId: "spotify:artist:2oaPczZ0Qe02It80Tx47KL" },  // Antigua och Barbuda
-    { name: "Mercedes Sosa", spotifyId: "spotify:artist:2K9gJl7T4xkj5Sx4s6v9MB" },  // Argentina
-    { name: "Serj Tankian", spotifyId: "spotify:artist:3n6XZgaPMNDXZGrWxEhsYN" },  // Armenien
-    { name: "Tame Impala", spotifyId: "spotify:artist:2oE76x66Vxgq7bPLuTLh9L" },  // Australien
-    { name: "Aysel & Arash", spotifyId: "spotify:artist:1ycdlStxqgMr7Y9TpxeJc8" },  // Azerbajdzjan
-    { name: "Baha Men", spotifyId: "spotify:artist:2CekodMl2TAZoh2s5vE4av" },  // Bahamas
-    { name: "Hala Al Turk", spotifyId: "spotify:artist:5ru3kn9hhFd4OB6v1lTWiF" },  // Bahrain
-    { name: "James", spotifyId: "spotify:artist:2QJXbE9j0gTBiCEWOfJOLp" },  // Bangladesh
-    { name: "Rihanna", spotifyId: "spotify:artist:5pKCCKE2ajJHZ9KA1t8pUo" },  // Barbados
-    { name: "NAVIBAND", spotifyId: "spotify:artist:3bGmb8r8VxfmO1Tpn4aeZW" },  // Belarus
-    { name: "Stromae", spotifyId: "spotify:artist:6p2P5yLs0z8CmJIZW8G2U4" },  // Belgien
-    { name: "Angélique Kidjo", spotifyId: "spotify:artist:3SUG95g91sYk9whGL09d3I" },  // Benin
-    { name: "Phurba Thinley", spotifyId: "spotify:artist:2smnEHYp9yyJe0vebTHVNO" },  // Bhutan
-    { name: "Dino Merlin", spotifyId: "spotify:artist:5TeJqqGzzwTe9dQ5czWBpD" },  // Bosnien och Hercegovina
-    { name: "Vee Mampeezy", spotifyId: "spotify:artist:0HFCu7yYFEnUBsAc9tPvUp" },  // Botswana
-    { name: "João Gilberto", spotifyId: "spotify:artist:2t2nKMBwv2fOgmlY3f4Sxj" },  // Brasilien
-    { name: "Kristian Kostov", spotifyId: "spotify:artist:0XvHRM7mYvPAIW5zogZnUg" },  // Bulgarien
-    { name: "Smockey", spotifyId: "spotify:artist:0gSKYqn1BdLCkjpKjehF3F" },  // Burkina Faso
-    { name: "Khadja Nin", spotifyId: "spotify:artist:6FikFfwHfN9UbRHRyDiMSX" },  // Burundi
-    { name: "Bibi Tanga", spotifyId: "spotify:artist:0jZfznjgpK9uQU8A1h85pD" },  // Centralafrikanska republiken
-    { name: "Mon Laferte", spotifyId: "spotify:artist:0swPeklfXEn8Wbbz3AbhpS" },  // Chile
-    { name: "Shakira", spotifyId: "spotify:artist:6vWDO969PvNqN2vQXbB8Wg" },  // Colombia
-    { name: "Debi Nova", spotifyId: "spotify:artist:2Ds4Uq0hYqFvQNzjCFAf6S" },  // Costa Rica
-    { name: "Anna Vissi", spotifyId: "spotify:artist:3z0tVqkyz1w8o33W23ZzGd" },  // Cypern
-    { name: "Lukas Graham", spotifyId: "spotify:artist:4qkBFSrFv7YrjJmTSBFTkC" },  // Danmark
-    { name: "4Mars", spotifyId: "spotify:artist:4Iftlg9oU5NmtiChPQQP7m" },  // Djibouti
-    { name: "Nasio Fontaine", spotifyId: "spotify:artist:0G9D0uo4j7HKdLw5oVx92u" },  // Dominica
-    { name: "Juan Luis Guerra", spotifyId: "spotify:artist:23yYNwjD4gPNzBpghxwUsw" },  // Dominikanska republiken
-    { name: "Mirella Cesa", spotifyId: "spotify:artist:4vzw0yVdVZni94nsC1K7K0" },  // Ecuador
-    { name: "Amr Diab", spotifyId: "spotify:artist:1ZTjmDRfdjzH5W2u5qxSgi" },  // Egypten
-    { name: "Hijas del Sol", spotifyId: "spotify:artist:4N4TqOgnQDpgrzq1NrBym7" },  // Ekvatorialguinea
-    { name: "Álvaro Torres", spotifyId: "spotify:artist:7Ja9yHfFSrtbA4lGJ6uTHq" },  // El Salvador
-    { name: "Magic System", spotifyId: "spotify:artist:4ghvcsOgLl3sjq9q2Vv9FO" },  // Elfenbenskusten
-    { name: "Helen Meles", spotifyId: "spotify:artist:7EqIQHtsMwWejv6qqOImyC" },  // Eritrea
-    { name: "Kerli", spotifyId: "spotify:artist:3cQ5aHXZ4c9AX7e3AeubZn" },  // Estland
-    { name: "Bholoja", spotifyId: "spotify:artist:5c0tP94Wo16L0b2XGXYFqF" },  // Eswatini/Swaziland
-    { name: "Teddy Afro", spotifyId: "spotify:artist:4nxbsf7asD8r5WBmjJzMfJ" },  // Etiopien
-    { name: "Knox", spotifyId: "spotify:artist:1FuQH7tF6rj9a7uqKjmNxG" },  // Fiji
-    { name: "Sarah Geronimo", spotifyId: "spotify:artist:3Yk9Wk8P8hdWwFwz3KAwkT" },  // Filippinerna
-    { name: "Nightwish", spotifyId: "spotify:artist:2oZ3bpm11egbwosYf1omSz" },  // Finland
-    { name: "Edith Piaf", spotifyId: "spotify:artist:2VYklHsbF98v9tdlMQk8Y7" },  // Frankrike
-    { name: "Hussain Al Jassmi", spotifyId: "spotify:artist:4vA5deqdoIQxK1nZGZbgnJ" },  // Förenade Arabemiraten
-    { name: "Patience Dabany", spotifyId: "spotify:artist:2yqyo6kNjdy6CWs0Q0Xdi6" },  // Gabon
-    { name: "Jaliba Kuyateh", spotifyId: "spotify:artist:2w5gYP24zMNt1S68e6wXBY" },  // Gambia
-    { name: "Nino Katamadze", spotifyId: "spotify:artist:3xo5W0yCblosvqg2j71t7Z" },  // Georgien
-    { name: "Sarkodie feat. Castro", spotifyId: "spotify:artist:7w13bJp9PCdyocds41dmtA" },  // Ghana
-    { name: "Nana Mouskouri", spotifyId: "spotify:artist:4jdb7Nx7tFjGb39c12Gfgg" },  // Grekland
-    { name: "Mighty Sparrow", spotifyId: "spotify:artist:1ATNlqCT4A3t64OBLS3NEs" },  // Grenada
-    { name: "Gaby Moreno", spotifyId: "spotify:artist:3VjDXMlgOG5tiFUVUbc9T0" },  // Guatemala
-    { name: "Mory Kanté", spotifyId: "spotify:artist:2vQxFqgThl6G2Mw9x7Fc6L" },  // Guinea
-    { name: "Super Mama Djombo", spotifyId: "spotify:artist:5gA9ud3SH5RHHjNBwD3D6o" },  // Guinea-Bissau
-    { name: "Eddy Grant", spotifyId: "spotify:artist:3rGTo8mIS7xUp3W8R9syAI" },  // Guyana
-    { name: "Wyclef Jean", spotifyId: "spotify:artist:5p6jbgjtgNjQ6FZkLg5TTd" },  // Haiti
-    { name: "Polache", spotifyId: "spotify:artist:4NG5F2llskDgaq8R1EwaeS" },  // Honduras
-    { name: "A.R. Rahman", spotifyId: "spotify:artist:2MNrP0H5CB5jRfgsHpVmz9" },  // Indien
-    { name: "Anggun", spotifyId: "spotify:artist:3Gv5FbHt2cgeFw7yM13rK3" },  // Indonesien
-    { name: "Kadim Al Sahir", spotifyId: "spotify:artist:3JXW0jLmb4Xq0GGh92lXcO" },  // Irak
-    { name: "Googoosh", spotifyId: "spotify:artist:2xSgkG5e13vgPYnqBzz4V1" },  // Iran
-    { name: "Björk", spotifyId: "spotify:artist:5YzR9Jne6lgnQZoNwvNpdA" },  // Island
-    { name: "Ofra Haza", spotifyId: "spotify:artist:0uLnxUtLeNwwp5DXk89FQy" },  // Israel
-    { name: "Andrea Bocelli", spotifyId: "spotify:artist:10gLQZ8XnN5tivmKLgdDtk" },  // Italien
-    { name: "Bob Marley", spotifyId: "spotify:artist:2hYBCsOXjKTzk1uEOHfRzZ" },  // Jamaica
-    { name: "Utada Hikaru", spotifyId: "spotify:artist:0M9XrpoXk9aJgITyvgVV6v" },  // Japan
-    { name: "Balqees Fathi", spotifyId: "spotify:artist:5x1Z7ZyfaN4j3HZntdu1b9" },  // Jemen
-    { name: "Aziz Maraka", spotifyId: "spotify:artist:0tGGw3oSgnmfoLlXi9wYh3" },  // Jordanien
-    { name: "Sinn Sisamouth", spotifyId: "spotify:artist:0x0bJbbXAD7qYjK3kaG3c6" },  // Kambodja
-    { name: "Manu Dibango", spotifyId: "spotify:artist:1lKBC4xw0eGb2mnvYzqJ8Q" },  // Kamerun
-    { name: "Celine Dion", spotifyId: "spotify:artist:3AS6GoNSh3R7fRbUEJZMQN" },  // Kanada
-    { name: "Cesária Évora", spotifyId: "spotify:artist:5mnKH4fn7pJnvHXPg9BGqr" },  // Kap Verde
-    { name: "Dimash Kudaibergen", spotifyId: "spotify:artist:7g82JWvNh7aC6cYpXbYvEK" },  // Kazakstan
-    { name: "Sauti Sol", spotifyId: "spotify:artist:4KivPVfDPA4iVXk4bOaBok" },  // Kenya
-    { name: "Teresa Teng", spotifyId: "spotify:artist:1xnEqvB3WlzvdlWrmzVziL" },  // Kina
-    { name: "Gulnur Satylganova", spotifyId: "spotify:artist:4nD6W2WyP5PbHjseHUnP7o" },  // Kirgizistan
-    { name: "Te Vaka", spotifyId: "spotify:artist:4p6BdXfvYqLBGmW0PdywIl" },  // Kiribati
-    { name: "Nawal", spotifyId: "spotify:artist:3QH38aFVhRUU2jVZxlGVXw" },  // Komorerna
-    { name: "Extra Musica", spotifyId: "spotify:artist:3Jn8jhbAoJ1c5VnoAXg6j4" },  // Kongo-Brazzaville
-    { name: "Papa Wemba", spotifyId: "spotify:artist:4hH25i9tGe9wKhuWnYZ5Lp" },  // Kongo-Kinshasa
-    { name: "Dua Lipa", spotifyId: "spotify:artist:6M2wZ9GZGrQXH1QYk3K1e2" },  // Kosovo
-    { name: "Severina", spotifyId: "spotify:artist:0SzFkm5zo9Y9VBrp6hgdNc" },  // Kroatien
-    { name: "Nawal El Kuwaitia", spotifyId: "spotify:artist:7gnw1sTLFgA04Je8oRjsaG" },  // Kuwait
-    { name: "Alexandra Bounxouei", spotifyId: "spotify:artist:3bYgtRtob3eLg1Kk8gQpXy" },  // Laos
-    { name: "Bhudaza", spotifyId: "spotify:artist:3MYxzC8v5g5OslVBr0HHbq" },  // Lesotho
-    { name: "Brainstorm", spotifyId: "spotify:artist:0bsXxqjoGxUl8EXpzAiEL6" },  // Lettland
-    { name: "Fairuz", spotifyId: "spotify:artist:2NjrFfVgf3Ht3Bbh10fdO2" },  // Libanon
-    { name: "Miatta Fahnbulleh", spotifyId: "spotify:artist:4vv8OAcMT5FpsVtJXbD5fK" },  // Liberia
-    { name: "Ahmed Fakroun", spotifyId: "spotify:artist:1pTY2ByqA2doa4IykHYorA" },  // Libyen
-    { name: "Al Walser", spotifyId: "spotify:artist:0iZ6TXzLBhCoUMG7cdpVrI" },  // Liechtenstein
-    { name: "Monika Liu", spotifyId: "spotify:artist:1Gk24mwzx11l1G5nZZlV25" },  // Litauen
-    { name: "Lara Fabian", spotifyId: "spotify:artist:5f4aVqO5vqF1DZQp7mx5w2" },  // Luxemburg
-    { name: "Rossy", spotifyId: "spotify:artist:1jiK88hdzB6kXknqUw6yQx" },  // Madagaskar
-    { name: "Lawi", spotifyId: "spotify:artist:0km9iRRYw7V5uOGor2h5wo" },  // Malawi
-    { name: "Siti Nurhaliza", spotifyId: "spotify:artist:1nlK2Khv0D9rPb6fhcfa8p" },  // Malaysia
-    { name: "Unoosha", spotifyId: "spotify:artist:47f8AXw1jz5gXogtMLQhVu" },  // Maldiverna
-    { name: "Salif Keita", spotifyId: "spotify:artist:4EmUp47kvkR9jlq76NNxuD" },  // Mali
-    { name: "Ira Losco", spotifyId: "spotify:artist:6ZLmf8MdrB9kr9pP9rbPYV" },  // Malta
-    { name: "Cheb Khaled", spotifyId: "spotify:artist:4h7qGLT5sAbI2P3Y6nvv0m" },  // Marocko
-    { name: "Drezus", spotifyId: "spotify:artist:3c25K63qR9bpWeylQThYn8" },  // Marshallöarna
-    { name: "Malouma", spotifyId: "spotify:artist:4P8KckqU7btCwWT1Fdy0gk" },  // Mauretanien
-    { name: "Kaya", spotifyId: "spotify:artist:3jT9iPUypr2fSZcmjdz5Sg" },  // Mauritius
-    { name: "Luis Miguel", spotifyId: "spotify:artist:1h8KvukEbdIalH8q9wHx8A" },  // Mexiko
-    { name: "Inner Vibes", spotifyId: "spotify:artist:59d9tBGpZ6AiPjcI6kjXxF" },  // Mikronesiska federationen
-    { name: "Lizha James", spotifyId: "spotify:artist:2dFjR0rNneBGRKxjLqqreS" },  // Moçambique
-    { name: "Zdob și Zdub", spotifyId: "spotify:artist:4yULzYkYthNOZaOlhR3ZmT" },  // Moldavien
-    { name: "Léo Ferré", spotifyId: "spotify:artist:0s33yVxxjWvg0dxXMmfKQ9" },  // Monaco
-    { name: "The Hu", spotifyId: "spotify:artist:2Z6jl5ydvS6gwPH4xyEXeS" },  // Mongoliet
-    { name: "Sergej Ćetković", spotifyId: "spotify:artist:7fd1OkOgiCA5gcuZY8zpmM" },  // Montenegro
-    { name: "Phyu Phyu Kyaw Thein", spotifyId: "spotify:artist:6ul8y8yz7tnbGGEwPtdXZ1" },  // Myanmar
-    { name: "Gazza", spotifyId: "spotify:artist:4DbSbnW9uwmu1WAwhIM4Q3" },  // Namibia
-    { name: "Martin Garrix", spotifyId: "spotify:artist:2X2BdS3yjjcZPy45EymBaD" },  // Nederländerna
-    { name: "Narayan Gopal", spotifyId: "spotify:artist:0z8sjoHzGjpOAnYkZmTzpk" },  // Nepal
-    { name: "Carlos Mejía Godoy", spotifyId: "spotify:artist:4UItk5XmrE7YfOzo9kUicF" },  // Nicaragua
-    { name: "Bombino", spotifyId: "spotify:artist:5b9wC38NNlg7b8fUml5X9B" },  // Niger
-    { name: "Burna Boy", spotifyId: "spotify:artist:0Q0aT7hU08VNsIReJcmM4N" },  // Nigeria
-    { name: "Moranbong Band", spotifyId: "spotify:artist:1fFXqMEOWkV0KM9Qdzp5py" },  // Nordkorea
-    { name: "Toše Proeski", spotifyId: "spotify:artist:7tMlY5jSkUlknwT0mlrdzB" },  // Nordmakedonien
-    { name: "A-ha", spotifyId: "spotify:artist:0p2wq9v7zDNtiJ67iVTL7d" },  // Norge
-    { name: "Lorde", spotifyId: "spotify:artist:3N9cL1ygxZSK2Fqv5c4RhA" },  // Nya Zeeland
-    { name: "Salim Al Zadjali", spotifyId: "spotify:artist:2mj1uIKRZ8ga5lAn9r76bN" },  // Oman
-    { name: "Nusrat Fateh Ali Khan", spotifyId: "spotify:artist:3kMTuHzJwMckVQAnGoFBrH" },  // Pakistan
-    { name: "Yvonne Bennie", spotifyId: "spotify:artist:5g7oLXwHXmB4oPCaPKayX6" },  // Palau
-    { name: "Mohammed Assaf", spotifyId: "spotify:artist:3l9fS6qIoxz6UNqxUGbgBB" },  // Palestina
-    { name: "Ruben Blades", spotifyId: "spotify:artist:3SiId45re2JMIbKwVf6wvD" },  // Panama
-    { name: "Anslom", spotifyId: "spotify:artist:1VyoPLq4Nhb8Jl0Hq72ZsH" },  // Papua Nya Guinea
-    { name: "Juan Carlos Oviedo", spotifyId: "spotify:artist:4bylmH7iVxnEXg2sF61UQF" },  // Paraguay
-    { name: "Susana Baca", spotifyId: "spotify:artist:1zFHTzzjOp6TXjcCzQfIc9" },  // Peru
-    { name: "Dawid Podsiadło", spotifyId: "spotify:artist:3CKNGhxWzCHhlsWVtrPfg2" },  // Polen
-    { name: "Amália Rodrigues", spotifyId: "spotify:artist:3lN1rX5FzXqbA6otNdcjlO" },  // Portugal
-    { name: "Fahad Al Kubaisi", spotifyId: "spotify:artist:5UNeS2Rty7iTYH4V3BduY4" },  // Qatar
-    { name: "Inna", spotifyId: "spotify:artist:5n9Fmj6is72d0rH2EGYz3z" },  // Rumänien
-    { name: "Meddy", spotifyId: "spotify:artist:6f9Z7DNhcnEX6dA2YntfP6" },  // Rwanda
-    { name: "Alla Pugacheva", spotifyId: "spotify:artist:4Z5r4A5tpXosLHLwJ4cNUp" },  // Ryssland
-    { name: "Sezen Aksu", spotifyId: "spotify:artist:5NcWXZGOpR0wLYe3w3wIiH" },  // Turkiet
-    { name: "Shakira", spotifyId: "spotify:artist:3q7epdUtF55kRYUVlrgFz7" },  // Colombia
-    { name: "Carlos Vives", spotifyId: "spotify:artist:0tZKIdd53pX8eUdv2DhXaJ" },  // Colombia
-    { name: "Luis Fonsi", spotifyId: "spotify:artist:3KuZ1Xa7iJ0jHpaAXXxgV9" },  // Puerto Rico
-    { name: "Juanes", spotifyId: "spotify:artist:6pKcxEXcZneWboOSw4Y61S" },  // Colombia
-    { name: "Gente de Zona", spotifyId: "spotify:artist:6DzdF9t4zsfIgnoovV6Szq" },  // Kuba
-    { name: "Juan Luis Guerra", spotifyId: "spotify:artist:3qmtu5p8z8Cz9aGzj4FX0R" },  // Dominikanska Republiken
-    { name: "Sandy Mouche", spotifyId: "spotify:artist:1gDo67ScZyXyD0tGS2VwmY" },  // Reunion
-    { name: "Ali Zafar", spotifyId: "spotify:artist:6J8NWc6x3akYByf7Mw9fhM" },  // Pakistan
-    { name: "Soledad Pastorutti", spotifyId: "spotify:artist:6sbzO1McYHGW9q8ZpUSnMK" },  // Argentina
-    { name: "Ricardo Arjona", spotifyId: "spotify:artist:1cfBxxkk7oiJlMvFqQd5Mi" },  // Guatemala
-    { name: "Julieta Venegas", spotifyId: "spotify:artist:5Ffhc9L0hQbwbpm4EKtPi9" },  // Mexiko
-    { name: "Bebe", spotifyId: "spotify:artist:7mb6FGV17hpd63OrxxAVn7" },  // Spanien
-    { name: "Camila", spotifyId: "spotify:artist:3t5SxZOd4HBh9zjm3ZAZbs" },  // Mexiko
-    { name: "Raúl Di Blasio", spotifyId: "spotify:artist:3Z7Z5xbNFHfD1tk2N2QXXb" },  // Argentina
-    { name: "Ana Gabriel", spotifyId: "spotify:artist:0v2FPREXfKskT6n6hONx5n" },  // Mexiko
-    { name: "Mário Lúcio", spotifyId: "spotify:artist:3vldRHb77A7Yd1cSTiEujC" },  // Kap Verde
-    { name: "Jonas Brothers", spotifyId: "spotify:artist:3nFkZgP6vG4Z1xDEwQvovN" },  // USA
-    { name: "Kelly Clarkson", spotifyId: "spotify:artist:7sS9X1WbHpjEji00XBzIih" },  // USA
-    { name: "Beyoncé", spotifyId: "spotify:artist:6vWDO969PvNq0nD5Yzxs6j" },  // USA
-    { name: "J. Lo", spotifyId: "spotify:artist:3BftnYfV4o4C0LqTkPTMG3" },  // USA
-    { name: "Mariah Carey", spotifyId: "spotify:artist:3Nv6wI9cQx9A7FC9wEjvXt" },  // USA
-    { name: "Taylor Swift", spotifyId: "spotify:artist:3A5wU5YJ5f8wFf42pNrhfn" },  // USA
-    { name: "Usher", spotifyId: "spotify:artist:1XaY6rpejABXURtT5kp8dQ" },  // USA
-    { name: "Britney Spears", spotifyId: "spotify:artist:3t4U4hOG7s74cJc6dDLjty" },  // USA
-    { name: "Michael Jackson", spotifyId: "spotify:artist:3fMbdgg4jU18Z1p3tHwnip" },  // USA
-    { name: "Stevie Wonder", spotifyId: "spotify:artist:5wKckz4p7p1dFwlgdTh4IT" },  // USA
-    { name: "Prince", spotifyId: "spotify:artist:3fMbdgg4jU18Z1p3tHwnip" },  // USA
-    { name: "P!nk", spotifyId: "spotify:artist:5PkbwCWoxrYXU82PtMMJMy" },  // USA
-    { name: "Ariana Grande", spotifyId: "spotify:artist:4C4PwbGGFlNjRxkOXk2S1h" },  // USA
-    { name: "Billie Eilish", spotifyId: "spotify:artist:0hEjqJ3YdSpbQ1fO9GV1J6" },  // USA
-    { name: "Bruno Mars", spotifyId: "spotify:artist:4gzpq5DPGxSnKjZQq0Ck8T" },  // USA
-    { name: "Ed Sheeran", spotifyId: "spotify:artist:6eUKZXaKkcviH0Ku9wLprw" },  // England
-    { name: "Dua Lipa", spotifyId: "spotify:artist:6M2wZ9GZGrQXH1QYk3K1e2" },  // Kosovo
-    { name: "Sam Smith", spotifyId: "spotify:artist:2kBZxGhnoNKlLDoT3R0eaN" },  // England
-    { name: "One Direction", spotifyId: "spotify:artist:3TVXtAsR1In6t0KN6l2pL2" },  // England
-    { name: "Adele", spotifyId: "spotify:artist:4dpARuHxo51O2RrBh4g4Nq" },  // England
-    { name: "Zayn Malik", spotifyId: "spotify:artist:3cc1jhp8ZQczcp7ZtD4J7V" },  // England
-    { name: "Little Mix", spotifyId: "spotify:artist:0G5tcKB0lWl2MlXyJkQsHV" },  // England
-    { name: "Harry Styles", spotifyId: "spotify:artist:6K1ytdNfEOgQwR2zKhaCkp" },  // England
-    { name: "The Beatles", spotifyId: "spotify:artist:3WrFJ7fO8nYv0pXrxX7k1L" }  // England
+    { name: "Ahmad Zahir", spotifyId: "7CLiUunU7RG85NX7bhjvw7" },  // Afghanistan
+    { name: "Elvana Gjata", spotifyId: "6Cej574CUx7dHKuRHBPNp0" },  // Albanien
+    { name: "Era Istrefi", spotifyId: "4poL7YCSkG7kMnWjAdDU91" },  // Albanien
+    { name: "Khaled", spotifyId: "28ztjHIXceRRntmTUfnmUX" },  // Algeriet
+    { name: "Soolking", spotifyId: "0GgY7hjMoGDsX8ZDe2mwds" },  // Algeriet
+    { name: "Susanna Georgi", spotifyId: "595m25E7jvqWGommbXiGUa" },  // Andorra
+    { name: "Nina Rossell", spotifyId: "76GOZCc1Fa0aXqh4edNsuw" },  // Andorra
+    { name: "Anselmo Ralph", spotifyId: "1ts2oIXKCpWSRFnR78bulp" },  // Angola
+    { name: "Mercedes Sosa", spotifyId: "2HvyR5FsU37QMqVzIbGwl7" },  // Argentina
+    { name: "Serj Tankian", spotifyId: "0BEI7i5sgUuivcfwXLzFmM" },  // Armenien
+    { name: "Tame Impala", spotifyId: "5INjqkS1o8h1imAzPqGZBb" },  // Australien
+    { name: "Hala Al Turk", spotifyId: "08XpoQUQ8CrwDVMo1BOEpj" },  // Bahrain
+    { name: "Rihanna", spotifyId: "5pKCCKE2ajJHZ9KAiaK11H" },  // Barbados
+    { name: "Stromae", spotifyId: "5j4HeCoUlzhfWtjAfM1acR" },  // Belgien
+    { name: "Angélique Kidjo", spotifyId: "51qUDJb5AtQX6jIL4VJx6M" },  // Benin
+    { name: "Dino Merlin", spotifyId: "7BjXGqrW02WB9cnLKKzwrK" },  // Bosnien och Hercegovina
+    { name: "Vee Mampeezy", spotifyId: "1HnX82fJQuTTF34wrYn2Zq" },  // Botswana
+    { name: "João Gilberto", spotifyId: "77ZUbcdoU5KCPHNUl8bgQy" },  // Brasilien
+    { name: "Kristian Kostov", spotifyId: "1JjIKP5IOuEDXQVZsbUiB2" },  // Bulgarien
+    { name: "Smockey", spotifyId: "6R21tRaEcddZXlabOvqJ5U" },  // Burkina Faso
+    { name: "Khadja Nin", spotifyId: "64X9DGiFHjK6Xn0ebXRNwy" },  // Burundi
+    { name: "Bibi Tanga", spotifyId: "0J57iOtC75QBdKSTinYCsC" },  // Centralafrikanska republiken
+    { name: "Mon Laferte", spotifyId: "4boI7bJtmB1L3b1cuL75Zr" },  // Chile
+    { name: "Shakira", spotifyId: "0EmeFodog0BfCgMzAIvKQp" },  // Colombia
+    { name: "Debi Nova", spotifyId: "5zaG384VZzAb6AMfEnSy2r" },  // Costa Rica
+    { name: "Anna Vissi", spotifyId: "3qg78GGGWP04yTv0ZQMsXl" },  // Cypern
+    { name: "Lukas Graham", spotifyId: "25u4wHJWxCA9vO0CzxAbK7" },  // Danmark
+    { name: "Mirella Cesa", spotifyId: "72c8wfi2kFbRPRLuzT4rVj" },  // Ecuador
+    { name: "Amr Diab", spotifyId: "5abSRg0xN1NV3gLbuvX24M" },  // Egypten
+    { name: "Álvaro Torres", spotifyId: "7p5DVejD1eXP8GO6clYQlE" },  // El Salvador
+    { name: "Helen Meles", spotifyId: "05YDEhHesji0qLkP0B11F5" },  // Eritrea
+    { name: "Kerli", spotifyId: "4IFgewC2urR62Fwt7uAU03" },  // Estland
+    { name: "Bholoja", spotifyId: "7bsuW1ZXr5fmfVqT1IWOUn" },  // Eswatini/Swaziland
+    { name: "Teddy Afro", spotifyId: "08oMhAUN23C91R1zltrR6p" },  // Etiopien
+    { name: "Knox", spotifyId: "61S5H9Lxn1PDUvu1TV0kCX" },  // Fiji
+    { name: "Sarah Geronimo", spotifyId: "6aiCKnIN68hohzU3ZzNq48" },  // Filippinerna
+    { name: "Edith Piaf", spotifyId: "1WPcVNert9hn7mHsPKDn7j" },  // Frankrike
+    { name: "Hussain Al Jassmi", spotifyId: "1TcEy92Hugt8o9STqUDz2D" },  // Förenade Arabemiraten
+    { name: "Patience Dabany", spotifyId: "0I4hm86r145kyusXtEIqSL" },  // Gabon
+    { name: "Nino Katamadze", spotifyId: "0IgKKE0te0sJPubrATGDLS" },  // Georgien
+    { name: "Nana Mouskouri", spotifyId: "6p7iFdv6Wn9iaS7AwVLvod" },  // Grekland
+    { name: "Mighty Sparrow", spotifyId: "4MFEUloFYnm8U4OAGWQH2w" },  // Grenada
+    { name: "Gaby Moreno", spotifyId: "0K9pSmFx0kWESA9jqx8aCW" },  // Guatemala
+    { name: "Eddy Grant", spotifyId: "6j2HWcd7z61iTLbi8eD0hA" },  // Guyana
+    { name: "Wyclef Jean", spotifyId: "7aBzpmFXB4WWpPl2F7RjBe" },  // Haiti
+    { name: "Polache", spotifyId: "407pHQytUNjAXT1tm0AyzY" },  // Honduras
+    { name: "A.R. Rahman", spotifyId: "1mYsTxnqsietFxj1OgoGbG" },  // Indien
+    { name: "Anggun", spotifyId: "3ahVFszO9ucf8JQLCNQeYA" },  // Indonesien
+    { name: "Kadim Al Sahir", spotifyId: "5FXMkwsloHI5c05GIkWpuK" },  // Irak
+    { name: "Googoosh", spotifyId: "07L6XZ7QaTsZLP8jwLoFgY" },  // Iran
+    { name: "Björk", spotifyId: "7w29UYBi0qsHi5RTcv3lmA" },  // Island
+    { name: "Ofra Haza", spotifyId: "6tOL5L1TlmBLdFMeEoXgae" },  // Israel
+    { name: "Andrea Bocelli", spotifyId: "3EA9hVIzKfFiQI0Kikz2wo" },  // Italien
+    { name: "Bob Marley", spotifyId: "6BH2lormtpjy3X9DyrGHVj" },  // Jamaica
+    { name: "Utada Hikaru", spotifyId: "7lbSsjYACZHn1MSDXPxNF2" },  // Japan
+    { name: "Balqees Fathi", spotifyId: "6arfS6PinvWKGyMd1AqgFI" },  // Jemen
+    { name: "Aziz Maraka", spotifyId: "2qi698G7BphxwdPUbQgZMU" },  // Jordanien
+    { name: "Sinn Sisamouth", spotifyId: "5Vp49PDKCSLwmRI1qhb0oa" },  // Kambodja
+    { name: "Manu Dibango", spotifyId: "30UIjoCGuL3Fa5BOc3ayNW" },  // Kamerun
+    { name: "Celine Dion", spotifyId: "4S9EykWXhStSc15wEx8QFK" },  // Kanada
+    { name: "Cesária Évora", spotifyId: "0Nks3cFWU2a7rooAlFQYgn" },  // Kap Verde
+    { name: "Dimash Kudaibergen", spotifyId: "5AWgF8Ghqm94WZ4GxCt8K5" },  // Kazakstan//kolla upp
+    { name: "Teresa Teng", spotifyId: "3ienC90A5I1X3irDyQoqWZ" },  // Kina
+    { name: "Gulnur Satylganova", spotifyId: "7aGxj22Sn1jkS8YFGUsjBG" },  // Kirgizistan
+    { name: "Papa Wemba", spotifyId: "6a4cdntqTPN10fph5A8zRQ" },  // Kongo-Kinshasa
+    { name: "Dua Lipa", spotifyId: "6M2wZ9GZgrQXHCFfjv46we" },  // Kosovo
+    { name: "Severina", spotifyId: "2o4SmIGKjHlvB8NpkaWGSS" },  // Kroatien
+    { name: "Nawal El Kuwaitia", spotifyId: "4iqSvJYU2R6IbLbMVhk7gQ" },  // Kuwait
+    { name: "Alexandra Bounxouei", spotifyId: "69rZKXiexe7G5TjeZQG8C1" },  // Laos
+    { name: "Bhudaza", spotifyId: "4s6y3rNifHuzfWFCDEX0pg" },  // Lesotho
+    { name: "Fairuz", spotifyId: "0dwFxqYkvZLSA6U6XfQcDV" },  // Libanon
+    { name: "Miatta Fahnbulleh", spotifyId: "73IMQDFatXABBb3ndyRrWr" },  // Liberia
+    { name: "Ahmed Fakroun", spotifyId: "0yq7sI87s5V3Z461Npd652" },  // Libyen
+    { name: "Al Walser", spotifyId: "7vb759TCXWNEJN2MJSwdO9" },  // Liechtenstein
+    { name: "Monika Liu", spotifyId: "2YLwIrzSnsbpBMKWzwu6JD" },  // Litauen
+    { name: "Lara Fabian", spotifyId: "7ocwZINHqO9DZJgFtc1B20" },  // Luxemburg
+    { name: "Rossy", spotifyId: "4wJ7gER76tRe6yTO87KySS" },  // Madagaskar
+    { name: "Siti Nurhaliza", spotifyId: "07OIrudVHW8UcbUmLDUZ9C" },  // Malaysia
+    { name: "Unoosha", spotifyId: "34Enq6xy317CqFsTw81JnC" },  // Maldiverna
+    { name: "Salif Keita", spotifyId: "0VVnWF3KNaa5O7ESohKhAx" },  // Mali
+    { name: "Ira Losco", spotifyId: "6JSaVx77J1mck0Oyv5D0rV" },  // Malta
+    { name: "Cheb Khaled", spotifyId: "5s2lfiFLwzoHkdPdjd1kAl" },  // Marocko
+    { name: "Drezus", spotifyId: "08G2YWw73h9tgNN1CcqTOZ" },  // Marshallöarna
+    { name: "Malouma", spotifyId: "0TuCYPg3Na5TogmBIEl7T5" },  // Mauretanien
+    { name: "Kaya", spotifyId: "2QIdg099yylM16gsKCTrsg" },  // Mauritius
+    { name: "Luis Miguel", spotifyId: "2nszmSgqreHSdJA3zWPyrW" },  // Mexiko
+    { name: "Lizha James", spotifyId: "4RnfgvLUqjmwYtBvKfz1nJ" },  // Moçambique
+    { name: "Léo Ferré", spotifyId: "6NB0vY1HQgkUpCBsm5eAvo" },  // Monaco
+    { name: "Sergej Ćetković", spotifyId: "1OU7TEO04rt1egxjVpawoX" },  // Montenegro
+    { name: "Phyu Phyu Kyaw Thein", spotifyId: "0kSCao81B3BnbOOzixWWFW" },  // Myanmar
+    { name: "Gazza", spotifyId: "2iJAcAiEP4hi9ITa5TV42U" },  // Namibia
+    { name: "Martin Garrix", spotifyId: "60d24wfXkVzDSfLS6hyCjZ" },  // Nederländerna
+    { name: "Narayan Gopal", spotifyId: "2GQJv1aUY2eP04cTV7IyB8" },  // Nepal
+    { name: "Carlos Mejía Godoy", spotifyId: "31OCJdsW11Eyu8yW4ZWL6M" },  // Nicaragua
+    { name: "Bombino", spotifyId: "7s4I6rDvTcdBDKElVbtsAN" },  // Niger
+    { name: "Burna Boy", spotifyId: "3wcj11K77LjEY1PkEazffa" },  // Nigeria
+    { name: "Toše Proeski", spotifyId: "0JCTMGwQbfZd84M5HE0TMS" },  // Nordmakedonien
+    { name: "Lorde", spotifyId: "163tK9Wjr9P9DmM0AVK7lm" },  // Nya Zeeland
+    { name: "Salim Al Zadjali", spotifyId: "2zrCAcIqROY4WLtgtLzbwh" },  // Oman
+    { name: "Nusrat Fateh Ali Khan", spotifyId: "5HcunTidTUrOaf8V0iJcvl" },  // Pakistan
+    { name: "Mohammed Assaf", spotifyId: "0IjIdnhlsKfAfOl5ph5TsE" },  // Palestina
+    { name: "Ruben Blades", spotifyId: "5BwMgvRwlq61SmknvsVIQj" },  // Panama
+    { name: "Anslom", spotifyId: "5BNcmMu51aiC3Ev1F0NiBf" },  // Papua Nya Guinea
+    { name: "Susana Baca", spotifyId: "1DiaZsjdOzFCdk7Dw9KIs0" },  // Peru
+    { name: "Dawid Podsiadło", spotifyId: "6EB8VE9f7Ut6NOgviN6gDW" },  // Polen
+    { name: "Amália Rodrigues", spotifyId: "0DBF33ctUe4yhxKP3eTcCt" },  // Portugal
+    { name: "Fahad Al Kubaisi", spotifyId: "6rBbNvUdaLTfN5ynPdHdhJ" },  // Qatar
+    { name: "Inna", spotifyId: "2w9zwq3AktTeYYMuhMjju8" },  // Rumänien
+    { name: "Meddy", spotifyId: "1WryFbMe3DuToQGFN6Ke64" },  // Rwanda
+    { name: "Alla Pugacheva", spotifyId: "7lyhSLlB5fWJmU5eB6k84L" },  // Ryssland
+    { name: "Sezen Aksu", spotifyId: "64d1rUxfizSAOE9UbMnUZd" },  // Turkiet
+    { name: "Carlos Vives", spotifyId: "4vhNDa5ycK0ST968ek7kRr" },  // Colombia
+    { name: "Luis Fonsi", spotifyId: "4V8Sr092TqfHkfAA5fXXqG" },  // Puerto Rico
+    { name: "Juanes", spotifyId: "0UWZUmn7sybxMCqrw9tGa7" },  // Colombia
+    { name: "Ali Zafar", spotifyId: "3cKNppGLfcxdt9CtoHEZmQ" },  // Pakistan
+    { name: "Ricardo Arjona", spotifyId: "0h1zs4CTlU9D2QtgPxptUD" },  // Guatemala
+    { name: "Julieta Venegas", spotifyId: "2QWIScpFDNxmS6ZEMIUvgm" },  // Mexiko
+    { name: "Bebe", spotifyId: "2byU53ebtTxcAnIRE814Ts" },  // Spanien
+    { name: "Raúl Di Blasio", spotifyId: "1Tx3YSK3DFC4cYHXqOUb2u" },  // Argentina
+    { name: "Ana Gabriel", spotifyId: "41ESHLayJ5sDKjAOv6cMhe" },  // Mexiko
+    { name: "Mário Lúcio", spotifyId: "0l0E5CN1nDzWU8hwwareoI" },  // Kap Verde
+    { name: "Jonas Brothers", spotifyId: "Jonas Brothers" },  // USA
+    { name: "Kelly Clarkson", spotifyId: "Kelly Clarkson" },  // USA
+    { name: "Beyoncé", spotifyId: "6vWDO969PvNqNYHIOW5v0m" },  // USA
+    { name: "Mariah Carey", spotifyId: "4iHNK0tOyZPYnBU7nGAgpQ" },  // USA
+    { name: "Taylor Swift", spotifyId: "06HL4z0CvFAxyc27GXpf02" },  // USA
+    { name: "Usher", spotifyId: "23zg3TcAtWQy7J6upgbUnj" },  // USA
+    { name: "Britney Spears", spotifyId: "26dSoYclwsYLMAKD3tpOr4" },  // USA
+    { name: "Michael Jackson", spotifyId: "3fMbdgg4jU18AjLCKBhRSm" },  // USA
+    { name: "Stevie Wonder", spotifyId: "7guDJrEfX3qb6FEbdPA5qi" },  // USA
+    { name: "Prince", spotifyId: "5a2EaR3hamoenG9rDuVn8j" },  // USA
+    { name: "P!nk", spotifyId: "1KCSPY1glIKqW2TotWuXOR" },  // USA
+    { name: "Ariana Grande", spotifyId: "66CXWjxzNUsdJxJ2JdwvnR" },  // USA
+    { name: "Billie Eilish", spotifyId: "6qqNVTkY8uBg9cP3Jd7DAH" },  // USA
+    { name: "Bruno Mars", spotifyId: "0du5cEVh5yTK9QJze8zA0C" },  // USA
+    { name: "Ed Sheeran", spotifyId: "6eUKZXaKkcviH0Ku9w2n3V" },  // England
+    { name: "Sam Smith", spotifyId: "2wY79sveU1sp5g7SokKOiI" },  // England
+    { name: "Adele", spotifyId: "4dpARuHxo51G3z768sgnrY" },  // England
+    { name: "Zayn Malik", spotifyId: "5ZsFI1h6hIdQRw2ti0hz81" },  // England
+    { name: "Harry Styles", spotifyId: "6KImCVD70vtIoJWnq6nGn3" },  // England
 ]
