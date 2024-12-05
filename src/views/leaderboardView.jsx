@@ -4,7 +4,7 @@ export function LeaderboardView() {
       <table className="table-fixed ">
         <thead>
           <tr className="border border-black">
-            <th className="border border-black px-48">No.</th>
+            <th className="border border-black px-48 md:px-4">No.</th>
             <th className="border border-black px-48">Name</th>
             <th className="border border-black px-48">Score</th>
           </tr>
