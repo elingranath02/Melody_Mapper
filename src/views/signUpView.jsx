@@ -1,4 +1,3 @@
-// View is based on shadcn/ui example and tweaked to our liking
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -7,13 +6,15 @@ import { Button } from "@/components/ui/button";
 import {
 	Form,
 	FormControl,
-	FormDescription,
 	FormField,
 	FormItem,
 	FormLabel,
 	FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+
+import { signUpWithEmail, googleAuthentication } from "@/firebaseSource";
+import googleIcon from "@/img/googleIcon.svg";
 
 const formSchema = z
 	.object({
@@ -34,21 +35,22 @@ export function SignUpView() {
 	const form = useForm({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
-			email: "",
+			emailAddress: "",
+			password: "",
+			passwordConfirm: "",
 		},
 	});
 
-	// Define a submit handler.
-	function onSubmitFormACB(values) {
-		// Do something with the form values.
-		console.log(values);
+	async function onSubmitFormACB(values) {
+		const { emailAddress, password } = values;
+		await signUpWithEmail(emailAddress, password);
 	}
 
 	return (
-		<main className="flex min-h-screen flex-col items-center justify-between">
+		<main className="flex flex-col items-center justify-between">
 			<Form {...form}>
 				<form
-					onSubmit={form.handleSubmit(onSubmitFormACB)}
+					onSubmit={form.handleSubmit(onSubmitFormACB)} // Use the handler
 					className="space-y-8 gap-4 max-w-md w-full"
 				>
 					<FormField
@@ -103,6 +105,19 @@ export function SignUpView() {
 					</Button>
 				</form>
 			</Form>
+
+			<p className="mb-3">OR</p>
+
+			<div className="space-y-8 gap-4 max-w-md w-full">
+				<Button onClick={googleAuthentication} className="w-full flex items-center gap-2">
+					<img
+						src={googleIcon}
+						className="h-6 inline-block mr-1 w-5"
+						alt="Google Logo"
+					/>
+					Sign Up with Google
+				</Button>
+			</div>
 		</main>
 	);
 }
