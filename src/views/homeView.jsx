@@ -1,8 +1,6 @@
-export function HomeView() {
-  function playButtonPressedACB() {
-    console.log("play button pressed")
-  }
-    
+
+import { NavLink } from "react-router-dom";
+export function HomeView(props) {
   return (
     <div>
       <img
@@ -13,10 +11,15 @@ export function HomeView() {
         <h2 className="text-center text-[65px] md:text-[100px]">Melody Mapper</h2>
         <div className="flex justify-center items-center">
           <button onClick={playButtonPressedACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-            Play now
+          <NavLink to="/game">Play Now</NavLink>
           </button>
         </div>
       </div>
     </div>
   );
+
+  function playButtonPressedACB(){
+    console.log("start game");
+    return props.onStartGame()
+  }
 }
