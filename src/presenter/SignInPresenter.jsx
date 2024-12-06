@@ -1,5 +1,7 @@
+import { SignInView } from "@/views/signInView";
+
 function SignInPresenter() {
-	return <div>SignInPresenter</div>;
+	return <SignInView />;
 }
 
 export default SignInPresenter;
