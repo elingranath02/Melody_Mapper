@@ -144,7 +144,6 @@ function SpotifyPlayback({ spotifyToken }) {
     .then(data => {
       if (data && data.item && data.item.uri) {
         console.log('Currently playing track URI:', data.item.uri);
-        newSong = data.item.url;
         setNewSong(newSong)
         console.log("NEW SONG",newSong)
       } else {
