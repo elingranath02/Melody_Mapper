@@ -18,24 +18,28 @@ export function SpotifyLoginView(props) {
     const spotifyT = getTokenFromUrl().access_token;
     window.location.hash = "";
     console.log("spotify T", spotifyT);
+    console.log("spot id", props.spotifyModel.currentSpotifyId)
 
-    if (spotifyT) {
-      spotifyModel.updateSpotifyToken(spotifyT);
-      console.log("updated token:", spotifyModel.spotifyToken);
-      spotifyModel.updateIsLoggedIn(true);
-      console.log("cur spot id", spotifyModel.currentSpotifyId);
+    if(spotifyT){
+      console.log("spooooot id", props.spotifyModel.currentSpotifyId)
+        props.spotifyModel.updateSpotifyToken(spotifyT);
+        console.log("updated token:", props.spotifyModel.spotifyToken);
+        props.spotifyModel.updateIsLoggedIn(true);
+        console.log("isLoggedIn:", props.spotifyModel.isLoggedIn);
+        console.log("cur spot id", props.spotifyModel.currentSpotifyId);
     }
+  
   }, []);
   
 
   return (
     <div>
       <h1>Spotify</h1>
-      {!spotifyModel.isLoggedIn && (
+      
                     <a href={`${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type=${RESPONSE_TYPE}&scope=${SCOPE}`}>
                         Login to Spotify
                     </a>
-                )}
+                
 
     </div>
   );

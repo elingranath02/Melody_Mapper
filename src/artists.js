@@ -20,7 +20,6 @@ export const artistsList = [
     { name: "Kristian Kostov", spotifyId: "1JjIKP5IOuEDXQVZsbUiB2" },  // Bulgarien
     { name: "Smockey", spotifyId: "6R21tRaEcddZXlabOvqJ5U" },  // Burkina Faso
     { name: "Khadja Nin", spotifyId: "64X9DGiFHjK6Xn0ebXRNwy" },  // Burundi
-    { name: "Bibi Tanga", spotifyId: "0J57iOtC75QBdKSTinYCsC" },  // Centralafrikanska republiken
     { name: "Mon Laferte", spotifyId: "4boI7bJtmB1L3b1cuL75Zr" },  // Chile
     { name: "Shakira", spotifyId: "0EmeFodog0BfCgMzAIvKQp" },  // Colombia
     { name: "Debi Nova", spotifyId: "5zaG384VZzAb6AMfEnSy2r" },  // Costa Rica

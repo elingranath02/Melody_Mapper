@@ -29,8 +29,8 @@ export function HomeView(props) {
 
   function waitForCurrentId(active){
     if(active){
-      console.log("active", active)
-      return <NavLink to="/game">Helooo</NavLink>
+      console.log("active", active);
+      return <NavLink to="/game">Hellooo</NavLink>
     }
   }
 }

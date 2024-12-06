@@ -8,7 +8,7 @@ const HomePresenter = observer(
 
 function HomePresenterRender(props) {
 	return (
-		<HomeView spotifyModel={props.spotifyModel} onStartGame={shuffleArtistsAndIds} 
+		<HomeView spotifyModel={props.spotifyModel} onStartGame={shuffleArtistsAndIds}
 		currentSpotifyId={props.spotifyModel.currentSpotifyId} isActive={props.spotifyModel.isActive}/>
 	);
 
@@ -37,7 +37,7 @@ function HomePresenterRender(props) {
 
 		props.wikiModel.currentArtistName = props.wikiModel.artists[0];
 		console.log("added:", props.wikiModel.currentArtistName, "as current artist");
-		props.spotifyModel.currentSpotifyId = props.spotifyModel.spotifyIds[0];
+		props.spotifyModel.updateCurrentSpotifyId(props.spotifyModel.spotifyIds[0]);
 		console.log("added:", props.spotifyModel.currentSpotifyId, "as spotify id");
 
 		props.wikiModel.searchParams.shift();
@@ -56,10 +56,6 @@ function HomePresenterRender(props) {
 
 	function onlyIdsCB(index){
 		return artistsList[index].spotifyId;
-	}
-
-	function locateToGame(){
-		window.location.href = "/game";
 	}
 
 	

@@ -14,6 +14,8 @@ export function SpotifyView (props) {
             </div>
           );
 
+  
+
           function getNewSongACB(){
             return props.onNewSong()
             //props.spotifyModel.getTopTracksFromId();

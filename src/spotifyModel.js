@@ -18,7 +18,12 @@ export const spotifyModel = {
 
     updateCurrentSpotifyId(id){
       this.currentSpotifyId = id;
-
+        if(!id || id === this.currentSpotifyId){
+          console.log("nuvarande currentSpotifyId:", this.currentSpotifyId);
+            return;
+        }
+        this.currentSpotifyId = id;
+        console.log("nuvarande currentSpotifyId:", this.currentSpotifyId);
     },
 
     updateSpotifyToken(token){

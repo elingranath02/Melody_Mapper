@@ -17,6 +17,9 @@ const wikiModel = {
     searchBirthPlaceIdPromiseState: {},
     searchBirthPlaceNamePromiseState: {},
     searchLongAndLatPromiseState: {},
+    currentDistance: null,
+    currentScore: null,
+    totalScore: {},
 
     addToPlacesNames(name){
         this.placesNames = [...this.placesNames, name];
