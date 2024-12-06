@@ -1,6 +1,9 @@
 
 import { NavLink } from "react-router-dom";
+
+
 export function HomeView(props) {
+
   return (
     <div>
       <img
@@ -10,8 +13,8 @@ export function HomeView(props) {
       <div className="absolute inset-0 flex-col mt-20">
         <h2 className="text-center text-[65px] md:text-[100px]">Melody Mapper</h2>
         <div className="flex justify-center items-center">
-          <button onClick={playButtonPressedACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-          <NavLink to="/game">Play Now</NavLink>
+          <button onClick={playButtonPressedACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">Play Now{waitForCurrentId(props.spotifyModel.isActive)
+            }
           </button>
         </div>
       </div>
@@ -20,6 +23,14 @@ export function HomeView(props) {
 
   function playButtonPressedACB(){
     console.log("start game");
+    //waitForCurrentId(props.spotifyModel.isActive);
     return props.onStartGame()
+  }
+
+  function waitForCurrentId(active){
+    if(active){
+      console.log("active", active)
+      return <NavLink to="/game">Helooo</NavLink>
+    }
   }
 }

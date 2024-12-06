@@ -14,6 +14,7 @@ export const spotifyModel = {
     playerInstance: null,
     currentSong: null,
     newSong: null,
+    isActive: false,
 
     updateCurrentSpotifyId(id){
       this.currentSpotifyId = id;

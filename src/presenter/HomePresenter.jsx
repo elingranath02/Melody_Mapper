@@ -1,11 +1,16 @@
 import { HomeView } from "../views/homeView.jsx";
 import { observer } from "mobx-react-lite";
 import { artistsList } from "@/artists.js";
+import React, { useState } from "react";
+
 
 const HomePresenter = observer(
 
 function HomePresenterRender(props) {
-	return <HomeView onStartGame={shuffleArtistsAndIds}/>;
+	return (
+		<HomeView spotifyModel={props.spotifyModel} onStartGame={shuffleArtistsAndIds} 
+		currentSpotifyId={props.spotifyModel.currentSpotifyId} isActive={props.spotifyModel.isActive}/>
+	);
 
 	function shuffleArtistsAndIds(){
 		console.log("starting to shuffle");
@@ -40,6 +45,8 @@ function HomePresenterRender(props) {
 
 		console.log("removed currentArtist:", props.wikiModel.searchParams);
 		console.log("removed currentSpotifyId:", props.spotifyModel.spotifyIds);
+		props.spotifyModel.isActive = true;
+		console.log("active?",props.spotifyModel.isActive);
 	}
 
 	function onlyNamesCB(index){
@@ -49,6 +56,10 @@ function HomePresenterRender(props) {
 
 	function onlyIdsCB(index){
 		return artistsList[index].spotifyId;
+	}
+
+	function locateToGame(){
+		window.location.href = "/game";
 	}
 
 	

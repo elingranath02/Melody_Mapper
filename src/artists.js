@@ -120,8 +120,6 @@ export const artistsList = [
     { name: "Raúl Di Blasio", spotifyId: "1Tx3YSK3DFC4cYHXqOUb2u" },  // Argentina
     { name: "Ana Gabriel", spotifyId: "41ESHLayJ5sDKjAOv6cMhe" },  // Mexiko
     { name: "Mário Lúcio", spotifyId: "0l0E5CN1nDzWU8hwwareoI" },  // Kap Verde
-    { name: "Jonas Brothers", spotifyId: "Jonas Brothers" },  // USA
-    { name: "Kelly Clarkson", spotifyId: "Kelly Clarkson" },  // USA
     { name: "Beyoncé", spotifyId: "6vWDO969PvNqNYHIOW5v0m" },  // USA
     { name: "Mariah Carey", spotifyId: "4iHNK0tOyZPYnBU7nGAgpQ" },  // USA
     { name: "Taylor Swift", spotifyId: "06HL4z0CvFAxyc27GXpf02" },  // USA
