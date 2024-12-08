@@ -1,23 +1,49 @@
 import { aboutData } from "../aboutData";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 export function AboutView() {
   function personLineUpCB(person) {
-    function goToProfileACB(evt) {
-      return console.log(person.name);
-    }
     return (
       <div className="mx-12 max-w-96 " key={person.id}>
-        <img
-          src={person.imgSource}
-          className="mt-4 rounded-full md:h-72 h-auto w-auto mx-auto"
-          onClick={goToProfileACB}
-        />
-        <p
-          className="text-center md:mt-3 text-4xl mb-20 mx-auto"
-          onClick={goToProfileACB}
-        >
-          {person.name}
-        </p>
+        <Popover>
+          <PopoverTrigger>
+            <img
+              src={person.imgSource}
+              className="mt-4 rounded-full md:h-72 h-auto w-auto mx-auto hover:shadow-lg"
+            />
+            <p className="text-center md:mt-3 text-4xl mb-20 mx-auto">
+              {person.name}
+            </p>
+          </PopoverTrigger>
+          <PopoverContent>
+            <div>
+              <div className="flex flex-row ml-0">
+                {/* GitHub icon */}
+                <img
+                  src="https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png"
+                  className="w-7 h-7 mb-2 mx-3"
+                ></img>
+                <a href={person.git} target="_blank" className="underline">
+                  GitHub
+                </a>
+              </div>
+              {/* LinkedIn icon */}
+              <div className="flex flex-row ml-0">
+                <img
+                  src="https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg"
+                  className="w-7 h-7 mx-3"
+                ></img>
+                <a href={person.linkedIn} target="_blank" className="underline">
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </PopoverContent>
+        </Popover>
       </div>
     );
   }

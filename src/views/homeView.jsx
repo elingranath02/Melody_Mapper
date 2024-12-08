@@ -2,7 +2,7 @@
 import { NavLink } from "react-router-dom";
 export function HomeView(props) {
   return (
-    <div>
+    <div className="relative w-full h-screen">
       <img
         className="h-full w-full opacity-50 object-cover"
         src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Large_World_Map_bright.jpg"
