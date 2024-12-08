@@ -57,6 +57,8 @@ The following features are planned for future implementation:
 - **`index.css`**: Imports and integrates TailwindCSS into the project.
 - **`index.jsx`**: Connects React.js to the HTML in `index.html`.
 - **`App.jsx`**: Manages the React Router and renders pages based on the route.
+- **`SpotifyTestPres`**: Handles the log in for Spotify and derives the spotify token (API key) from the URL
+- **`SpotifyPlayback`**: Makes all of the API calls from the game to Spotify
 
 ---
 
