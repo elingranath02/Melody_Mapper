@@ -6,7 +6,7 @@ export function GoogleMapsView(props){
     const startPos = { lat: 59.334591, lng: 18.063240 };
     const [markerPosition, setMarkerPosition] = useState(startPos);
     
-    return (<APIProvider /*apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"*/ onLoad={loadedACB}>
+    return (<APIProvider apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8" onLoad={loadedACB}>
             <div style={{height:"500px", width:"80%"}}>
                 <Map
                 defaultZoom={13}
