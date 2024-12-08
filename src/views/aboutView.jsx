@@ -6,10 +6,10 @@ export function AboutView() {
       return console.log(person.name);
     }
     return (
-      <div className="mx-12 max-w-96 w-full" key={person.id}>
+      <div className="mx-12 max-w-96 " key={person.id}>
         <img
           src={person.imgSource}
-          className="mt-4 rounded-full md:h-72 size-fit mx-auto"
+          className="mt-4 rounded-full md:h-72 h-auto w-auto mx-auto"
           onClick={goToProfileACB}
         />
         <p
