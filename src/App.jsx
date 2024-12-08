@@ -39,7 +39,7 @@ const router = createBrowserRouter(
 			<Route path="leaderboard" element={<LeaderboardPresenter />} />
 			<Route path="howtoplay" element={<HowToPlayPresenter />} />
 			<Route path="game" element={<GamePresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel}/>} />
-			<Route path = "result" element={<ResultPresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel} />}/>
+			<Route path ="result" element={<ResultPresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel} />}/>
 		</Route>
 	)
 );

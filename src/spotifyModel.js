@@ -1,7 +1,6 @@
-//import { getSpotifyToken } from "./spotifySource"
-import { useEffect, useState } from "react";
+import { observable } from "mobx";
 
-export const spotifyModel = {
+export const spotifyModel = observable({
     spotifyToken : "",
     topTracksUri : {},
     topTracksJson: {},
@@ -193,4 +192,4 @@ getTopTracks() {
 });
 }
     
-}
+});

@@ -5,46 +5,48 @@ import { SpotifyView } from "@/views/spotifyView";
 import { SpotifyLoginView } from "../views/spotifyLoginView"
 import React, { useEffect,useState } from "react"
 import { calculateScore } from "@/scoreData";
+import { useNavigate } from 'react-router-dom';
 
 
 
-const GamePresenter = observer((props) => {
+const GamePresenter = observer(({ wikiModel, spotifyModel }) => {
 
   const [nowPlaying,setNowPlaying] = useState({});
+  const navigate = useNavigate();
 
     useEffect(() => {
         window.onSpotifyWebPlaybackSDKReady = () => {
             const playerInstance = new Spotify.Player({
                 name: "Web Playback SDK Quick Start Player",
                 getOAuthToken: (cb) => {
-                cb(props.spotifyModel.spotifyToken);
+                cb(spotifyModel.spotifyToken);
                 },
                 volume: 0.5,
             });
     
-            props.spotifyModel.playerInstance = playerInstance;
+            spotifyModel.playerInstance = playerInstance;
     
-            console.log("player instance:", props.spotifyModel.playerInstance);
+            console.log("player instance:", spotifyModel.playerInstance);
     
-            props.spotifyModel.player = props.spotifyModel.playerInstance;
+            spotifyModel.player = spotifyModel.playerInstance;
         
-            props.spotifyModel.playerInstance.addListener("ready", ({ device_id }) => {
+            spotifyModel.playerInstance.addListener("ready", ({ device_id }) => {
                 console.log("Ready with Device ID", device_id);
-                props.spotifyModel.device_id = device_id;
+                spotifyModel.device_id = device_id;
                 
             });
         
-            props.spotifyModel.playerInstance.addListener("not_ready", ({ device_id }) => {
+            spotifyModel.playerInstance.addListener("not_ready", ({ device_id }) => {
                 console.log("Device ID has gone offline", device_id);
             });
         
-            props.spotifyModel.playerInstance.addListener("player_state_changed", (state) => {
+            spotifyModel.playerInstance.addListener("player_state_changed", (state) => {
                 if (state) {
-                props.spotifyModel.isPlaying = !state.paused;
+                spotifyModel.isPlaying = !state.paused;
                 }
             });
         
-            props.spotifyModel.playerInstance.connect();
+            spotifyModel.playerInstance.connect();
         };
 
         const script = document.createElement("script");
@@ -55,7 +57,7 @@ const GamePresenter = observer((props) => {
         return () => {
           document.body.removeChild(script);
         };
-      }, [props.spotifyModel.spotifyToken]);
+      }, [spotifyModel.spotifyToken]);
       
       return <GamePresenterRender />;
     
@@ -69,13 +71,13 @@ function GamePresenterRender(){
 
     function showLoginOrGame(){
 
-        if(!props.spotifyModel.isLoggedIn) {
-            return (<SpotifyLoginView spotifyModel={props.spotifyModel}
-            currentSpotifyId={props.spotifyModel.currentSpotifyId} isLoggedIn={props.spotifyModel.isLoggedIn}
-            spotifyToken={props.spotifyModel.spotifyToken}></SpotifyLoginView>);
+        if(!spotifyModel.isLoggedIn) {
+            return (<SpotifyLoginView spotifyModel={spotifyModel}
+            currentSpotifyId={spotifyModel.currentSpotifyId} isLoggedIn={spotifyModel.isLoggedIn}
+            spotifyToken={spotifyModel.spotifyToken}></SpotifyLoginView>);
         } else{
-            return (<div><SpotifyView spotifyModel={props.spotifyModel} isPlaying={props.spotifyModel.isPlaying} onNewSong={getTopTracksACB}
-            onHandleTogglePlay={handleTogglePlayACB}></SpotifyView>{conditionsForShowingMap(props.wikiModel.searchParams)}</div>);
+            return (<div><SpotifyView spotifyModel={spotifyModel} isPlaying={spotifyModel.isPlaying} onNewSong={getTopTracksACB}
+            onHandleTogglePlay={handleTogglePlayACB}></SpotifyView>{conditionsForShowingMap(wikiModel.searchParams)}</div>);
         }
     }
 
@@ -96,21 +98,22 @@ function GamePresenterRender(){
         console.log("Player latitude:", position.lat);
         console.log("Player longitude:", position.lng);
 
-        if(props.wikiModel.currentLongAndLat){
-            console.log("real long and lat was:", props.wikiModel.currentLongAndLat.long, props.wikiModel.currentLongAndLat.lat);
-            const distance = calculateDistanceWithHaversine(position,props.wikiModel.currentLongAndLat);
-            props.wikiModel.currentDistance = distance;
-            props.wikiModel.currentScore = calculateScore(props.wikiModel.currentDistance);
-            props.wikiModel.totalScore += props.wikiModel.currentScore;
+        if(wikiModel.currentLongAndLat){
+            console.log("real long and lat was:", wikiModel.currentLongAndLat.long, wikiModel.currentLongAndLat.lat);
+            const distance = calculateDistanceWithHaversine(position,wikiModel.currentLongAndLat);
+            wikiModel.currentDistance = distance;
+            wikiModel.currentScore = calculateScore(wikiModel.currentDistance);
+            wikiModel.updateTotalScore(wikiModel.currentScore);
             console.log("distance:", distance);
         }
+        navigate('/result');
     }
 
     function searchForCoordinatesACB(){
         console.log("searching for currentName");
-        if (props.wikiModel.currentArtistName){
-            console.log("search for artist:", props.wikiModel.currentArtistName);
-            props.wikiModel.doSearch();
+        if (wikiModel.currentArtistName){
+            console.log("search for artist:", wikiModel.currentArtistName);
+            wikiModel.doSearch();
         }
     }
 
@@ -119,31 +122,31 @@ function GamePresenterRender(){
     }
 
       function handleTogglePlay () {
-        if (!props.spotifyModel.player || !props.spotifyModel.device_id) {
+        if (!spotifyModel.player || !spotifyModel.device_id) {
           console.error("Player or device ID is not available.");
           return;
         }
     
-        if (props.spotifyModel.isPlaying) {
-          fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${props.spotifyModel.device_id}`, {
+        if (spotifyModel.isPlaying) {
+          fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotifyModel.device_id}`, {
             method: "PUT",
             headers: {
-              Authorization: `Bearer ${props.spotifyModel.spotifyToken}`,
+              Authorization: `Bearer ${spotifyModel.spotifyToken}`,
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              device_ids: [props.spotifyModel.device_id],
+              device_ids: [spotifyModel.device_id],
               play: false,
             })
           }).then(() => {
             console.log("Playback paused!");
-            props.spotifyModel.isPlaying = false;
+            spotifyModel.isPlaying = false;
           });
       
         } else {
           this.player.resume().then(() => {
             console.log('Resumed!');
-            props.spotifyModel.isPlaying = true;
+            spotifyModel.isPlaying = true;
           });
             
           }
@@ -155,11 +158,11 @@ function GamePresenterRender(){
     
     function getTopTracks () {
         console.log("Getting top tracks");
-        console.log("spotify token:", props.spotifyModel.spotifyToken);
-        fetch('https://api.spotify.com/v1/artists/' + [(props.spotifyModel.currentSpotifyId).toString()] + '/top-tracks', {
+        console.log("spotify token:", spotifyModel.spotifyToken);
+        fetch('https://api.spotify.com/v1/artists/' + [(spotifyModel.currentSpotifyId).toString()] + '/top-tracks', {
           method: "GET",
           headers: {
-            Authorization: `Bearer ${props.spotifyModel.spotifyToken}`,
+            Authorization: `Bearer ${spotifyModel.spotifyToken}`,
             "Content-Type": "application/json",
           }
         })
@@ -167,26 +170,26 @@ function GamePresenterRender(){
           .then(data => {
             console.log("data: ", data)
             console.log("track:", data.tracks.uri);
-            props.spotifyModel.topTracksUri = data.tracks.map(track => track.uri);
-            props.spotifyModel.topTracksJson = (JSON.stringify(props.spotifyModel.topTracksUri));
-            localStorage.setItem('topTracks', props.spotifyModel.topTracksJson);
-            console.log('Top tracks saved to localStorage:', props.spotifyModel.topTracksJson);
+            spotifyModel.topTracksUri = data.tracks.map(track => track.uri);
+            spotifyModel.topTracksJson = (JSON.stringify(spotifyModel.topTracksUri));
+            localStorage.setItem('topTracks', spotifyModel.topTracksJson);
+            console.log('Top tracks saved to localStorage:', spotifyModel.topTracksJson);
       
-          return fetch(`https://api.spotify.com/v1/me/player/shuffle?state=true&device_id=${props.spotifyModel.device_id}`, {
+          return fetch(`https://api.spotify.com/v1/me/player/shuffle?state=true&device_id=${spotifyModel.device_id}`, {
           method: "PUT",
           headers: {
-            Authorization: `Bearer ${props.spotifyModel.spotifyToken}`,
+            Authorization: `Bearer ${spotifyModel.spotifyToken}`,
             "Content-Type": "application/json",
           }
-        }).then(() => props.spotifyModel.topTracksUri);
+        }).then(() => spotifyModel.topTracksUri);
       })
       .then(topTracksUri => {
         return fetch(
-          `https://api.spotify.com/v1/me/player/play?device_id=${props.spotifyModel.device_id}`,
+          `https://api.spotify.com/v1/me/player/play?device_id=${spotifyModel.device_id}`,
           {
             method: "PUT",
             headers: {
-              Authorization: `Bearer ${props.spotifyModel.spotifyToken}`,
+              Authorization: `Bearer ${spotifyModel.spotifyToken}`,
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
@@ -198,12 +201,12 @@ function GamePresenterRender(){
       .then(response => {
         if (response.ok) {
           console.log("Playback started!");
-          console.log("ISPLAYING?: ", props.spotifyModel.isPlaying)
-          props.spotifyModel.isPlaying = useState(true);
+          console.log("ISPLAYING?: ", spotifyModel.isPlaying)
+          spotifyModel.isPlaying = useState(true);
           return fetch('https://api.spotify.com/v1/me/player/currently-playing', {
             method: "GET",
             headers: {
-              Authorization: `Bearer ${props.spotifyModel.spotifyToken}`,
+              Authorization: `Bearer ${spotifyModel.spotifyToken}`,
               "Content-Type": "application/json",
               play: true,
             }
@@ -215,10 +218,10 @@ function GamePresenterRender(){
       .then(response => response.json())
       .then(data => {
         if (data && data.item && data.item.uri) {
-          console.log("ISPLAYING? : ", props.spotifyModel.isPlaying)
+          console.log("ISPLAYING? : ", spotifyModel.isPlaying)
           console.log('Currently playing track URI:', data.item.uri)
-          props.spotifyModel.newSong = data.item.uri;
-          console.log("NEW SONG",props.spotifyModel.newSong)
+          spotifyModel.newSong = data.item.uri;
+          console.log("NEW SONG",spotifyModel.newSong)
         } else {
           console.log('No track is currently playing.');
         }

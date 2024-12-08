@@ -1,21 +1,32 @@
 
 
 
-export function ResultView (props) {
+export function ResultView ({ wikiModel, getNewSong}) {
+
+  if(wikiModel.currentScore && wikiModel.currentBirthPlaceName && wikiModel.currentDistance && wikiModel.totalScore && wikiModel.currentArtistName){
+    return (
+      <div>
+          <div>Score: {wikiModel.currentScore}</div>
+          <div>Distance from {wikiModel.currentBirthPlaceName}: {wikiModel.currentDistance}</div>
+          <div>Artist: {wikiModel.currentArtistName}</div>
+          <div>Total score: {wikiModel.totalScore}</div>
+          <button onClick={nextSongACB}>Next song!</button>
+      </div>
+  
+    );
+
+  }
 
 return (
     <div>
-        <div>Score: {}</div>
-        <div>Distance from {props.wikiModel.currentBirthPlaceName}: {props.wikiModel.currentDistance}</div>
-        <div>Artist: {props.wikiModel.currentArtistName}</div>
-        <div>Total score: {props.wikiModel.totalScore}</div>
-        <button onCLick={nextSongACB}>Next song!</button>
+        <div>Wrong</div>
+        <button onClick={nextSongACB}>Next song!</button>
     </div>
 
   );
 
   function nextSongACB(){
-    return props.getNewSong();
+    return getNewSong();
   }
 
   }

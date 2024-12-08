@@ -2,14 +2,14 @@ import { play } from "@/spotifySource";
 import { useEffect, useState } from "react";
 
 
-export function SpotifyView (props) {
+export function SpotifyView ({ spotifyModel, onNewSong, onHandleTogglePlay }) {
 
         return (
             <div>
               <h1>Spotify Web Playback SDK Quick Start</h1>
               <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >New song</button>
               <button onClick={handleTogglePlayACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-                {props.spotifyModel.isPlaying ? "Pause" : "Play"}
+                {spotifyModel.isPlaying ? "Pause" : "Play"}
               </button>
             </div>
           );
@@ -17,12 +17,12 @@ export function SpotifyView (props) {
   
 
           function getNewSongACB(){
-            return props.onNewSong()
-            //props.spotifyModel.getTopTracksFromId();
+            return onNewSong()
+            //spotifyModel.getTopTracksFromId();
           }
 
           function handleTogglePlayACB(){
-            return props.onHandleTogglePlay()
-            //props.spotifyModel.handleTogglePlay();
+            return onHandleTogglePlay()
+            //spotifyModel.handleTogglePlay();
           }
 }

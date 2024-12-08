@@ -6,14 +6,15 @@ import React, { useState } from "react";
 
 const HomePresenter = observer(
 
-function HomePresenterRender(props) {
+function HomePresenterRender({ wikiModel, spotifyModel }) {
 	return (
-		<HomeView spotifyModel={props.spotifyModel} onStartGame={shuffleArtistsAndIds}
-		currentSpotifyId={props.spotifyModel.currentSpotifyId} isActive={props.spotifyModel.isActive}/>
+		<HomeView spotifyModel={spotifyModel} onStartGame={shuffleArtistsAndIds}
+		currentSpotifyId={spotifyModel.currentSpotifyId} isActive={spotifyModel.isActive}/>
 	);
 
 	function shuffleArtistsAndIds(){
 		console.log("starting to shuffle");
+		if (!wikiModel.currentArtistName){
 
 		const indexes = new Set();
 		while (indexes.size < 5){
@@ -29,24 +30,25 @@ function HomePresenterRender(props) {
 
 		console.log("artists:", artists);
 
-		props.wikiModel.artists = arrayIndexes.map(onlyNamesCB);
-		props.wikiModel.searchParams = props.wikiModel.artists;
-		props.spotifyModel.spotifyIds = Array.from(indexes).map(onlyIdsCB);
+		wikiModel.artists = arrayIndexes.map(onlyNamesCB);
+		wikiModel.searchParams = wikiModel.artists;
+		spotifyModel.spotifyIds = Array.from(indexes).map(onlyIdsCB);
 
-		console.log("spotify ids halåååå:", props.spotifyModel.spotifyIds);
+		console.log("spotify ids halåååå:", spotifyModel.spotifyIds);
 
-		props.wikiModel.currentArtistName = props.wikiModel.artists[0];
-		console.log("added:", props.wikiModel.currentArtistName, "as current artist");
-		props.spotifyModel.updateCurrentSpotifyId(props.spotifyModel.spotifyIds[0]);
-		console.log("added:", props.spotifyModel.currentSpotifyId, "as spotify id");
+		wikiModel.currentArtistName = wikiModel.artists[0];
+		console.log("added:", wikiModel.currentArtistName, "as current artist");
+		spotifyModel.updateCurrentSpotifyId(spotifyModel.spotifyIds[0]);
+		console.log("added:", spotifyModel.currentSpotifyId, "as spotify id");
 
-		props.wikiModel.searchParams.shift();
-		props.spotifyModel.spotifyIds.shift();
+		wikiModel.searchParams.shift();
+		spotifyModel.spotifyIds.shift();
 
-		console.log("removed currentArtist:", props.wikiModel.searchParams);
-		console.log("removed currentSpotifyId:", props.spotifyModel.spotifyIds);
-		props.spotifyModel.isActive = true;
-		console.log("active?",props.spotifyModel.isActive);
+		console.log("removed currentArtist:", wikiModel.searchParams);
+		console.log("removed currentSpotifyId:", spotifyModel.spotifyIds);
+		spotifyModel.isActive = true;
+		console.log("active?",spotifyModel.isActive);
+	}
 	}
 
 	function onlyNamesCB(index){

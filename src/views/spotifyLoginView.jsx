@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AUTH_ENDPOINT, CLIENT_ID, REDIRECT_URI, RESPONSE_TYPE, SCOPE } from "@/spotifyConfig";
 
 
-export function SpotifyLoginView(props) {
+export function SpotifyLoginView({ spotifyModel }) {
   const getTokenFromUrl = () => {
     return window.location.hash
       .substring(1)
@@ -18,15 +18,15 @@ export function SpotifyLoginView(props) {
     const spotifyT = getTokenFromUrl().access_token;
     window.location.hash = "";
     console.log("spotify T", spotifyT);
-    console.log("spot id", props.spotifyModel.currentSpotifyId)
+    console.log("spot id", spotifyModel.currentSpotifyId)
 
     if(spotifyT){
-      console.log("spooooot id", props.spotifyModel.currentSpotifyId)
-        props.spotifyModel.updateSpotifyToken(spotifyT);
-        console.log("updated token:", props.spotifyModel.spotifyToken);
-        props.spotifyModel.updateIsLoggedIn(true);
-        console.log("isLoggedIn:", props.spotifyModel.isLoggedIn);
-        console.log("cur spot id", props.spotifyModel.currentSpotifyId);
+      console.log("spooooot id", spotifyModel.currentSpotifyId)
+        spotifyModel.updateSpotifyToken(spotifyT);
+        console.log("updated token:", spotifyModel.spotifyToken);
+        spotifyModel.updateIsLoggedIn(true);
+        console.log("isLoggedIn:", spotifyModel.isLoggedIn);
+        console.log("cur spot id", spotifyModel.currentSpotifyId);
     }
   
   }, []);

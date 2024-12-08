@@ -1,28 +1,36 @@
 import { ResultView } from "@/views/resultView"
 import { observer } from "mobx-react-lite";
+import { useNavigate } from 'react-router-dom';
 
 const ResultPresenter = observer(
 
-    function ResultPresenterRender(props){
+    function ResultPresenterRender({ wikiModel, spotifyModel }){
+        const navigate = useNavigate();
 
-
-        return(
-            <div><ResultView wikiModel={props.wikiModel} currentDistance={props.wikiModel.currentDistance} currentScore={props.wikiModel.currentScore} totalScore={props.wikiModel.totalScore}
-            currentArtistName={props.wikiModel.currentArtistName} currentBirthPlaceName={props.wikiModel.currentBirthPlaceName} getNewSong={nextArtistAndIdACB}></ResultView></div>
-        );
+        if(wikiModel.currentScore && wikiModel.currentBirthPlaceName && wikiModel.currentDistance && wikiModel.totalScore && wikiModel.currentArtistName){
+            return(
+                <ResultView wikiModel={wikiModel} currentDistance={wikiModel.currentDistance} currentScore={wikiModel.currentScore} totalScore={wikiModel.totalScore}
+                currentArtistName={wikiModel.currentArtistName} currentBirthPlaceName={wikiModel.currentBirthPlaceName} getNewSong={nextArtistAndIdACB}></ResultView>
+            );
+        } else {
+            return <img src="https://i.gifer.com/ZC9Y.gif" />;
+        }
 
         function nextArtistAndIdACB(){
-            if(!props.wikiModel.searchParams){
+            if(!wikiModel.searchParams){
             console.log("game is over")
+            navigate('/game');
         } else {
-            props.wikiModel.currentArtistName = props.wikiModel.searchParams[0];
-            props.spotifyModel.currentSpotifyId = props.spotifyModel.spotifyIds[0];
-            console.log("new current artist and spotifyId", props.spotifyModel.currentSpotifyId);
-            props.wikiModel.searchParams.shift();
-            props.spotifyModel.spotifyIds.shift();
+            wikiModel.currentArtistName = wikiModel.searchParams[0];
+            spotifyModel.currentSpotifyId = spotifyModel.spotifyIds[0];
+            console.log("new current artist and spotifyId", spotifyModel.currentSpotifyId);
+            wikiModel.searchParams.shift();
+            spotifyModel.spotifyIds.shift();
             console.log("removed that artist and id from searchparams");
+            navigate('/game');
         }
         }
+
     }
 
     

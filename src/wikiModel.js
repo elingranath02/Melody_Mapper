@@ -1,8 +1,9 @@
 import { searchArtistId, searchBirthPlaceId, searchBirthPlaceName, searchLongAndLat } from "./wikiSource";
 import { resolveWikiPromise } from "./resolveWikiPromise";
+import { observable } from "mobx";
 //import { artistsList } from "./artists";
 
-const wikiModel = {
+export const wikiModel = observable({
     artists: {},
     searchParams: {},
     placesNames: [],
@@ -19,7 +20,7 @@ const wikiModel = {
     searchLongAndLatPromiseState: {},
     currentDistance: null,
     currentScore: null,
-    totalScore: {},
+    totalScore: null,
 
     addToPlacesNames(name){
         this.placesNames = [...this.placesNames, name];
@@ -27,6 +28,10 @@ const wikiModel = {
 
     addToPlacesCoordinates(longAndLat){
         this.placesCoordinates = [...this.placesCoordinates, longAndLat];
+    },
+
+    updateTotalScore(score){
+        this.totalScore = this.totalScore + score;
     },
 
     async doSearch() {
@@ -106,7 +111,6 @@ const wikiModel = {
         console.log("removed that artist and id from searchparams");
     },*/
 
-};
+});
 
-export {wikiModel};
 
