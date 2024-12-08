@@ -10,7 +10,7 @@ const ResultPresenter = observer(
         if(wikiModel.currentScore && wikiModel.currentBirthPlaceName && wikiModel.currentDistance && wikiModel.totalScore && wikiModel.currentArtistName){
             return(
                 <ResultView wikiModel={wikiModel} currentDistance={wikiModel.currentDistance} currentScore={wikiModel.currentScore} totalScore={wikiModel.totalScore}
-                currentArtistName={wikiModel.currentArtistName} currentBirthPlaceName={wikiModel.currentBirthPlaceName} getNewSong={nextArtistAndIdACB}></ResultView>
+                currentArtistName={wikiModel.currentArtistName} currentBirthPlaceName={wikiModel.currentBirthPlaceName} searchParams={wikiModel.searchParams} getNewSong={nextArtistAndIdACB}></ResultView>
             );
         } else {
             return <img src="https://i.gifer.com/ZC9Y.gif" />;

@@ -3,7 +3,10 @@
 
 export function ResultView ({ wikiModel, getNewSong}) {
 
-  if(wikiModel.currentScore && wikiModel.currentBirthPlaceName && wikiModel.currentDistance && wikiModel.totalScore && wikiModel.currentArtistName){
+  if(!wikiModel.searchParams){
+    return <div><div>Total score: {wikiModel.totalScore}</div></div>
+  }
+  else if(wikiModel.currentScore && wikiModel.currentBirthPlaceName && wikiModel.currentDistance && wikiModel.totalScore && wikiModel.currentArtistName){
     return (
       <div>
           <div>Score: {wikiModel.currentScore}</div>
