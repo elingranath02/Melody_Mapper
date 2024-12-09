@@ -74,7 +74,7 @@ The following features are planned for future implementation:
 - **Frontend**: React.js, TailwindCSS
 - **Backend/Authentication**: Firebase
 - **Third-Party Libraries**: shadcn/ui
-- **APIs**: Google Maps API, Spotify API, Wiki Media API
+- **APIs**: Google Maps API, Spotify API, Wikidata API
 
 ---
 
