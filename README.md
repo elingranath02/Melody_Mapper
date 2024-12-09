@@ -67,6 +67,8 @@ The following features are planned for future implementation:
 - **`wikiSource.js`**: Interacts with the Wikidata Api and fetches information about artists, their birthplace and coordinates
 - **`resolveWikiPromise.js`**: Manages the state of a promise for Wikidata Api calls
 - **`haversineFormula.js`**: Calculates the distance between two geographical points using the haversine formula
+- **`aboutData.js`**: List of group members with name, image, GitHub link and linkedIn link
+- **`howToPlayData.js`**: List of how to play steps with title, image and description
 
 ---
 
