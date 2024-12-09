@@ -75,10 +75,10 @@ function GamePresenterRender(){
             return (<SpotifyLoginView spotifyModel={spotifyModel}
             currentSpotifyId={spotifyModel.currentSpotifyId} isLoggedIn={spotifyModel.isLoggedIn}
             spotifyToken={spotifyModel.spotifyToken}></SpotifyLoginView>);
-        } else{
+        } else if (spotifyModel.currentSpotifyId){
             return (<div><SpotifyView spotifyModel={spotifyModel} isPlaying={spotifyModel.isPlaying} onNewSong={getTopTracksACB}
             onHandleTogglePlay={handleTogglePlayACB}></SpotifyView>{conditionsForShowingMap(wikiModel.searchParams)}</div>);
-        }
+        } else return <img src="https://i.gifer.com/ZC9Y.gif" />
     }
 
     function conditionsForShowingMap(searchParams){

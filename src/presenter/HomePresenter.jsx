@@ -1,12 +1,13 @@
 import { HomeView } from "../views/homeView.jsx";
 import { observer } from "mobx-react-lite";
 import { artistsList } from "@/artists.js";
-import React, { useState } from "react";
+import React from "react";
 
 
 const HomePresenter = observer(
 
 function HomePresenterRender({ wikiModel, spotifyModel }) {
+
 	return (
 		<HomeView spotifyModel={spotifyModel} onStartGame={shuffleArtistsAndIds}
 		currentSpotifyId={spotifyModel.currentSpotifyId} isActive={spotifyModel.isActive}/>
