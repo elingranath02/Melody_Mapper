@@ -57,8 +57,16 @@ The following features are planned for future implementation:
 - **`index.css`**: Imports and integrates TailwindCSS into the project.
 - **`index.jsx`**: Connects React.js to the HTML in `index.html`.
 - **`App.jsx`**: Manages the React Router and renders pages based on the route.
-- **`SpotifyTestPres`**: Handles the log in for Spotify and derives the spotify token (API key) from the URL
-- **`SpotifyPlayback`**: Makes all of the API calls from the game to Spotify
+- **`SpotifyTestPres.jsx`**: Handles the log in for Spotify and derives the spotify token (API key) from the URL
+- **`SpotifyPlayback.jsx`**: Makes all of the API calls from the game to Spotify
+- **`gamePresenter.jsx`**: Managing the game's logic and interaction with the map and Wikidata Model
+- **`googleMapsView.jsx`**: Displays a Google Map with an interactive draggable marker, logs position when "End" button is clicked
+- **`artists.js`**: List of artists and their Spotify IDs
+- **`wikiApiConfig.js`**: Defines endpoints and query parameters for interacting with the WikiData Api
+- **`wikiModel.js`**: Object that manages states and operations for fetching and organizing data from the Wikidata Api and artistList
+- **`wikiSource.js`**: Interacts with the Wikidata Api and fetches information about artists, their birthplace and coordinates
+- **`resolveWikiPromise.js`**: Manages the state of a promise for Wikidata Api calls
+- **`haversineFormula.js`**: Calculates the distance between two geographical points using the haversine formula
 
 ---
 
