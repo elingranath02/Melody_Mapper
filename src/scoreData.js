@@ -7,19 +7,19 @@ export function calculateScore(distance){
         return 4500;
     } else if(distance < 1000){
         return 4000;
-    } else if(distance < 3000){
+    } else if(distance < 2000){
         return 3500;
     } else if(distance < 5000){
-        return 3000;
-    } else if(distance < 7000){
-        return 2000;
-    } else if(distance < 10000){
         return 1500;
-    } else if(distance < 13000){
+    } else if(distance < 7000){
         return 1000;
-    } else if(distance < 17000){
+    } else if(distance < 10000){
         return 500;
-    } else if(distance < 20000){
+    } else if(distance < 13000){
+        return 300;
+    } else if(distance < 17000){
         return 100;
+    } else if(distance < 20000){
+        return 50;
     } else return 1;
 }
