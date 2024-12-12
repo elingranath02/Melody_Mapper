@@ -10,7 +10,7 @@ import { artistsList } from "@/artists";
 
 const GamePresenter = observer(({ wikiModel, spotifyModel }) => {
 
-  const [nowPlaying,setNowPlaying] = useState({});
+  const [isPlaying,setIsPlaying] = useState({});
   const navigate = useNavigate();
 
     useEffect(() => {
@@ -79,7 +79,7 @@ function GamePresenterRender(){
         } else if(spotifyModel.currentSpotifyId){
           return (<div><SpotifyView spotifyModel={spotifyModel} isPlaying={spotifyModel.isPlaying} onNewSong={getTopTracksACB}
             onHandleTogglePlay={handleTogglePlayACB}></SpotifyView>{conditionsForShowingMap(wikiModel.searchParams)}</div>);
-        }else return <img src="https://i.gifer.com/ZC9Y.gif" />
+        } else return <img src="https://i.gifer.com/ZC9Y.gif" />
     }
 
     function conditionsForShowingMap(searchParams){
@@ -109,7 +109,8 @@ function GamePresenterRender(){
             })
           }).then(() => {
             console.log("Playback paused!");
-            spotifyModel.isPlaying = false;
+            setIsPlaying(false);
+            console.log("ISPLAYING: ", isPlaying)
           });
 
         }
@@ -193,7 +194,7 @@ function GamePresenterRender(){
           return;
         }
     
-        if (spotifyModel.isPlaying) {
+        if (spotifyModel.isPlaying == false ) {
           fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotifyModel.device_id}`, {
             method: "PUT",
             headers: {
@@ -206,12 +207,15 @@ function GamePresenterRender(){
             })
           }).then(() => {
             console.log("Playback paused!");
+            setIsPlaying(false)
             spotifyModel.isPlaying = false;
+            console.log("ISPLAYING: ", isPlaying)
           });
       
         } else {
           this.player.resume().then(() => {
             console.log('Resumed!');
+            setIsPlaying(true)
             spotifyModel.isPlaying = true;
           });
             
@@ -267,8 +271,9 @@ function GamePresenterRender(){
       .then(response => {
         if (response.ok) {
           console.log("Playback started!");
+          spotifyModel.isPlaying = true;
           console.log("ISPLAYING?: ", spotifyModel.isPlaying)
-          spotifyModel.isPlaying = useState(true);
+          spotifyModel.isPlaying = true;
           return fetch('https://api.spotify.com/v1/me/player/currently-playing', {
             method: "GET",
             headers: {
@@ -284,6 +289,7 @@ function GamePresenterRender(){
       .then(response => response.json())
       .then(data => {
         if (data && data.item && data.item.uri) {
+         
           console.log("ISPLAYING? : ", spotifyModel.isPlaying)
           console.log('Currently playing track URI:', data.item.uri)
           spotifyModel.newSong = data.item.uri;

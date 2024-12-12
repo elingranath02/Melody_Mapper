@@ -112,11 +112,28 @@ paused () {
 },
 
 play ()  {
-    this.player.resume().then(() => {
+   /* this.player.resume().then(() => {
         console.log('Resumed!');
         this.isPlaying = true;
+      });*/
+
+      fetch(`https://api.spotify.com/v1/me/player/play?device_id=${this.device_id}`, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${this.spotifyToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          device_ids: [this.device_id],
+          play: true,
+        })
+      }).then(() => {
+        console.log("Playback paused!");
+        this.isPlaying = true;
+        console.log("HEYYO:_ " ,spotifyModel.isPlaying )
       });
-},
+    },
+
 
 
 getTopTracks() {

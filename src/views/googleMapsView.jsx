@@ -52,6 +52,7 @@ export function GoogleMapsView({ onSearchArtist, onLogPosition, paused }){
 
     function logPositionACB(event){
         console.log(event);
-        return paused().then(onLogPosition(markerPosition))
+        paused();
+        return onLogPosition(markerPosition)
     }
 }
