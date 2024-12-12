@@ -24,6 +24,7 @@ import RootLayout from "./layouts/RootLayout";
 import { wikiModel } from "./wikiModel";
 import { spotifyModel } from "./spotifyModel";
 import { observable } from "mobx";
+import GameModesPresenter from "./presenter/gameModesPresenter";
 
 const reactiveWikiModel = observable(wikiModel);
 const reactiveSpotifyModel = observable(spotifyModel);
@@ -38,8 +39,9 @@ const router = createBrowserRouter(
 			<Route path="signup" element={<SignUpPresenter />} />
 			<Route path="leaderboard" element={<LeaderboardPresenter />} />
 			<Route path="howtoplay" element={<HowToPlayPresenter />} />
-			<Route path="game" element={<GamePresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel}/>} />
+			<Route path="realgame" element={<GamePresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel}/>} />
 			<Route path ="result" element={<ResultPresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel} />}/>
+			<Route path ="game" element={<GameModesPresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel} />}/>
 		</Route>
 	)
 );

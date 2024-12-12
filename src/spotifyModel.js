@@ -8,12 +8,12 @@ export const spotifyModel = observable({
     isLoggedIn : false,
     spotifyIds: {},
     currentSpotifyId: null,
-    isPlaying: false,
     player: null,
     playerInstance: null,
     currentSong: null,
     newSong: null,
     isActive: false,
+    isPlaying: false,
 
     updateCurrentSpotifyId(id){
       this.currentSpotifyId = id;

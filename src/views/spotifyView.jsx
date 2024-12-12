@@ -1,6 +1,3 @@
-import { play } from "@/spotifySource";
-import { useEffect, useState } from "react";
-
 
 export function SpotifyView ({ spotifyModel, onNewSong, onHandleTogglePlay }) {
 
@@ -18,11 +15,9 @@ export function SpotifyView ({ spotifyModel, onNewSong, onHandleTogglePlay }) {
 
           function getNewSongACB(){
             return onNewSong()
-            //spotifyModel.getTopTracksFromId();
           }
 
           function handleTogglePlayACB(){
             return onHandleTogglePlay()
-            //spotifyModel.handleTogglePlay();
           }
 }

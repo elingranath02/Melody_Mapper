@@ -13,8 +13,8 @@ export const wikiModel = observable({
     currentBirthPlaceId: null,
     currentBirthPlaceName: null,
     currentBirthPlaceNameId: null,
-    currentLongAndLat: {lat:null, lng:null},
-    currentPlayerLongAndLat: {lat:null, lng:null},
+    currentLongAndLat: { lat:null, lng:null },
+    currentPlayerLongAndLat: {},
     searchArtistIdPromiseState: {},
     searchBirthPlaceIdPromiseState: {},
     searchBirthPlaceNamePromiseState: {},
@@ -22,6 +22,9 @@ export const wikiModel = observable({
     currentDistance: null,
     currentScore: null,
     totalScore: null,
+    startPosition: {},
+    zoomLevel: null,
+    currentGameMode: null,
 
     addToPlacesNames(name){
         this.placesNames = [...this.placesNames, name];
@@ -59,59 +62,6 @@ export const wikiModel = observable({
         console.log("current Long and Lat:", this.currentLongAndLat.lng, this.currentLongAndLat.lat);
         this.addToPlacesCoordinates(this.currentLongAndLat);
     },
-
-    /*
-
-    shuffleArtistsAndIds(spotifyModel){
-		console.log("starting to shuffle");
-
-		const indexes = new Set();
-		while (indexes.size < 5){
-			const randomIndex = Math.floor(Math.random() * artistsList.length);
-			indexes.add(randomIndex);
-			console.log(randomIndex);
-		}
-		console.log(indexes);
-		const arrayIndexes = Array.from(indexes);
-		console.log("array:", arrayIndexes);
-
-		const artists = arrayIndexes.map(this.onlyNamesCB);
-
-		console.log("artists:", artists);
-
-		this.artists = arrayIndexes.map(this.onlyNamesCB);
-		this.searchParams = this.artists;
-		spotifyModel.spotifyIds = Array.from(indexes).map(this.onlyIdsCB);
-
-		this.currentArtistName = this.artists[0];
-		console.log("added:", this.currentArtistName, "as current artist");
-		spotifyModel.currentSpotifyId = spotifyModel.spotifyIds[0];
-		console.log("added:", spotifyModel.currentSpotifyId, "as spotify id");
-
-		this.searchParams.shift();
-		spotifyModel.spotifyIds.shift();
-
-		console.log("removed currentArtist:", this.searchParams);
-		console.log("removed currentSpotifyId:", spotifyModel.spotifyIds);
-	},
-
-	onlyNamesCB(index){
-		return artistsList[index].name;
-
-	},
-
-	onlyIdsCB(index){
-		return artistsList[index].spotifyId;
-	},
-
-    nextArtistAndId(spotifyModel){
-        this.currentArtistName = this.searchParams[0];
-        spotifyModel.currentSpotifyId = spotifyModel.spotifyIds[0];
-        console.log("new current artist and spotifyId");
-        this.searchParams.shift();
-        spotifyModel.spotifyIds.shift();
-        console.log("removed that artist and id from searchparams");
-    },*/
 
 });
 

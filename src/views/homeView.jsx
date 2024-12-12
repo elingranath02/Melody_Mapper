@@ -1,10 +1,5 @@
 
-//import { NavLink } from "react-router-dom";
-import { useNavigate } from 'react-router-dom';
-
-
-export function HomeView({ spotifyModel, onStartGame}) {
-  //const navigate = useNavigate();
+export function HomeView({ onStartGame }) {
 
   return (
     <div>
@@ -24,16 +19,6 @@ export function HomeView({ spotifyModel, onStartGame}) {
 
   function playButtonPressedACB(){
     console.log("start game");
-    //waitForCurrentId(props.spotifyModel.isActive);
     return onStartGame()
   }
-
-  /*function waitForCurrentId(active){
-    if(active){
-      console.log("active", active);
-      navigate('/game');
-      //return <NavLink to="/game">Hellooo</NavLink>
-      {waitForCurrentId(spotifyModel.isActive)
-    }
-  }*/
 }

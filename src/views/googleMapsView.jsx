@@ -2,21 +2,20 @@ import  React from "react";
 import { useState } from "react";
 import { Map, APIProvider, AdvancedMarker, Pin } from "@vis.gl/react-google-maps";
 
-export function GoogleMapsView({ onSearchArtist, onLogPosition, paused }){
-    const startPos = { lat: 0, lng: 0 };
+export function GoogleMapsView({ startPosition, zoomLevel, onSearchArtist, onLogPosition, paused }){
     const startState = false;
     const [markerPosition, setMarkerPosition] = useState(null);
     const [markerState, setMarkerState] = useState(startState);
     
-    return (<APIProvider /*apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8" */ onLoad={loadedACB}>
+    return (<APIProvider apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8" onLoad={loadedACB}>
             <div style={{height:"500px", width:"80%"}}>
                 <Map
-                defaultZoom={2}
-                defaultCenter={ startPos }
+                defaultZoom={zoomLevel}
+                defaultCenter={startPosition}
                 mapId='3ce52881d2e202b2'
                 onCameraChanged={changedCameraACB} onDblclick={getMarkerACB}>{showMarker(markerState)}
                 </Map>
-            </div><button onClick={logPositionACB}>End</button>
+            </div><button onClick={logPositionACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">End</button>
         </APIProvider>);
 
 

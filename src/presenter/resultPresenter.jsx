@@ -13,7 +13,9 @@ const ResultPresenter = observer(
         if(wikiModel.currentScore && wikiModel.currentBirthPlaceName && wikiModel.currentDistance && wikiModel.totalScore && wikiModel.currentArtistName && !finalResult){
             return(
                 <ResultView wikiModel={wikiModel} currentDistance={wikiModel.currentDistance} currentScore={wikiModel.currentScore} totalScore={wikiModel.totalScore}
-                currentArtistName={wikiModel.currentArtistName} currentBirthPlaceName={wikiModel.currentBirthPlaceName} searchParams={wikiModel.searchParams} currentLongAndLat={wikiModel.currentLongAndLat} currentPlayerLongAndLat={wikiModel.currentPlayerLongAndLat} getNewSong={nextArtistAndIdACB}></ResultView>
+                currentArtistName={wikiModel.currentArtistName} currentBirthPlaceName={wikiModel.currentBirthPlaceName} searchParams={wikiModel.searchParams} 
+                currentLongAndLat={wikiModel.currentLongAndLat} currentPlayerLongAndLat={wikiModel.currentPlayerLongAndLat} startPosition={wikiModel.startPosition} 
+                zoomLevel={wikiModel.zoomLevel} getNewSong={nextArtistAndIdACB}></ResultView>
             );
         } else if(finalResult){
             return <FinalResultView wikiModel={wikiModel} totalScore={wikiModel.totalScore} onLeaderboardClicked={navToLeaderboardACB}></FinalResultView>
@@ -32,8 +34,9 @@ const ResultPresenter = observer(
             if(!spotifyModel.currentSpotifyId){
                 console.log("game is over");
                 setFinalResult(true);
+                spotifyModel.isActive = false;
             } else{
-                navigate('/game');
+                navigate('/realgame');
             }
         }
 

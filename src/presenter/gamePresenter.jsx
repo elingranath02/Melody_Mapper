@@ -2,15 +2,12 @@ import { GoogleMapsView } from "../views/googleMapsView";
 import { observer } from "mobx-react-lite";
 import { calculateDistanceWithHaversine } from "@/haversineFormula";
 import { SpotifyView } from "@/views/spotifyView";
-import { SpotifyLoginView } from "../views/spotifyLoginView"
 import React, { useEffect,useState } from "react"
 import { calculateScore } from "@/scoreData";
 import { useNavigate } from 'react-router-dom';
-import { artistsList } from "@/artists";
 
 const GamePresenter = observer(({ wikiModel, spotifyModel }) => {
 
-  const [isPlaying,setIsPlaying] = useState({});
   const navigate = useNavigate();
 
     useEffect(() => {
@@ -70,27 +67,22 @@ function GamePresenterRender(){
 
     function showLoginOrGame(){
 
-        if(!spotifyModel.isLoggedIn) {
-            return (<SpotifyLoginView spotifyModel={spotifyModel}
-            currentSpotifyId={spotifyModel.currentSpotifyId} isLoggedIn={spotifyModel.isLoggedIn}
-            spotifyToken={spotifyModel.spotifyToken}></SpotifyLoginView>);
-        } else if (!spotifyModel.searchParams && !spotifyModel.isActive){
-          return shuffleArtistsAndIds();
-        } else if(spotifyModel.currentSpotifyId){
+        if(spotifyModel.currentSpotifyId && spotifyModel.isActive){
           return (<div><SpotifyView spotifyModel={spotifyModel} isPlaying={spotifyModel.isPlaying} onNewSong={getTopTracksACB}
-            onHandleTogglePlay={handleTogglePlayACB}></SpotifyView>{conditionsForShowingMap(wikiModel.searchParams)}</div>);
+            onHandleTogglePlay={handleTogglePlayACB}></SpotifyView>{conditionsForShowingMap()}</div>);
         } else return <img src="https://i.gifer.com/ZC9Y.gif" />
     }
 
-    function conditionsForShowingMap(searchParams){
-      console.log("searchparams in show map:", searchParams);
+    function conditionsForShowingMap(){
+      console.log("searchparams in show map:", wikiModel.searchParams);
 
-        if(!searchParams){
+        if(!wikiModel.searchParams){
             return <img src="https://i.gifer.com/ZC9Y.gif" />
         }
-        else if (searchParams){
+        else if (wikiModel.searchParams){
           console.log("Returnerar GoogleMapsView.");
-            return (<GoogleMapsView onSearchArtist={searchForCoordinatesACB} onLogPosition={calculateScoreACB} paused={pauseACB}/>);
+            return (<GoogleMapsView onSearchArtist={searchForCoordinatesACB} onLogPosition={calculateScoreACB} paused={pauseACB}
+              wikiModel={wikiModel} startPosition={wikiModel.startPosition} zoomLevel={wikiModel.zoomLevel}/>);
         }
 
     }
@@ -109,67 +101,22 @@ function GamePresenterRender(){
             })
           }).then(() => {
             console.log("Playback paused!");
-            setIsPlaying(false);
-            console.log("ISPLAYING: ", isPlaying)
+            spotifyModel.isPlaying = false;
+            console.log("ISPLAYING: ", spotifyModel.isPlaying)
           });
 
         }
 
-    function shuffleArtistsAndIds(){
-        console.log("starting to shuffle");
-            const indexes = new Set();
-            while (indexes.size < 5){
-                const randomIndex = Math.floor(Math.random() * artistsList.length);
-                indexes.add(randomIndex);
-                console.log(randomIndex);
-            }
-            console.log(indexes);
-            const arrayIndexes = Array.from(indexes);
-            console.log("array:", arrayIndexes);
-  
-            const artists = arrayIndexes.map(onlyNamesCB);
-  
-            console.log("artists:", artists);
-  
-            wikiModel.artists = arrayIndexes.map(onlyNamesCB);
-            wikiModel.searchParams = wikiModel.artists;
-            spotifyModel.spotifyIds = Array.from(indexes).map(onlyIdsCB);
-  
-            console.log("spotify ids halåååå:", spotifyModel.spotifyIds);
-  
-            wikiModel.currentArtistName = wikiModel.artists[0];
-            console.log("added:", wikiModel.currentArtistName, "as current artist");
-            spotifyModel.updateCurrentSpotifyId(spotifyModel.spotifyIds[0]);
-            console.log("added:", spotifyModel.currentSpotifyId, "as spotify id");
-  
-            wikiModel.searchParams.shift();
-            spotifyModel.spotifyIds.shift();
-  
-            console.log("removed currentArtist:", wikiModel.searchParams);
-            console.log("removed currentSpotifyId:", spotifyModel.spotifyIds);
-            spotifyModel.isActive = true;
-            console.log("active?",spotifyModel.isActive);
-            return navigate('/game');
-    }
-
-    function onlyNamesCB(index){
-      return artistsList[index].name;
-  
-    }
-  
-    function onlyIdsCB(index){
-      return artistsList[index].spotifyId;
-    }
-
     function calculateScoreACB(position){
+        wikiModel.currentPlayerLongAndLat = position;
         console.log("Player latitude:", position.lat);
         console.log("Player longitude:", position.lng);
 
         if(wikiModel.currentLongAndLat){
-            console.log("real long and lat was:", wikiModel.currentLongAndLat.long, wikiModel.currentLongAndLat.lat);
-            const distance = calculateDistanceWithHaversine(position,wikiModel.currentLongAndLat);
+            console.log("real long and lat was:", wikiModel.currentLongAndLat);
+            const distance = calculateDistanceWithHaversine(wikiModel.currentPlayerLongAndLat,wikiModel.currentLongAndLat);
             wikiModel.currentDistance = distance;
-            wikiModel.currentScore = calculateScore(wikiModel.currentDistance);
+            wikiModel.currentScore = calculateScore(wikiModel.currentDistance, wikiModel.currentGameMode);
             wikiModel.updateTotalScore(wikiModel.currentScore);
             console.log("distance:", distance);
         }
@@ -183,18 +130,13 @@ function GamePresenterRender(){
             wikiModel.doSearch();
         }
     }
-
-    function handleTogglePlayACB(){
-        handleTogglePlay();
-    }
-
-      function handleTogglePlay () {
-       if (!spotifyModel.player || !spotifyModel.device_id) {
+      function handleTogglePlayACB() {
+        if (!spotifyModel.player || !spotifyModel.device_id) {
           console.error("Player or device ID is not available.");
           return;
         }
     
-        if (isPlaying ) {
+        if (spotifyModel.isPlaying) {
           fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotifyModel.device_id}`, {
             method: "PUT",
             headers: {
@@ -207,26 +149,20 @@ function GamePresenterRender(){
             })
           }).then(() => {
             console.log("Playback paused!");
-            setIsPlaying(false)
             spotifyModel.isPlaying = false;
-            console.log("ISPLAYING: ", isPlaying)
+            console.log("ISPLAYING: ", spotifyModel.isPlaying)
           });
       
         } else {
           spotifyModel.player.resume().then(() => {
             console.log('Resumed!');
-            setIsPlaying(true)
             spotifyModel.isPlaying = true;
           });
             
           }
         }
     
-    function getTopTracksACB(){
-        getTopTracks();
-    }
-    
-    function getTopTracks () {
+    function getTopTracksACB() {
         console.log("Getting top tracks");
         console.log("spotify token:", spotifyModel.spotifyToken);
         fetch('https://api.spotify.com/v1/artists/' + [(spotifyModel.currentSpotifyId).toString()] + '/top-tracks', {
@@ -271,8 +207,8 @@ function GamePresenterRender(){
       .then(response => {
         if (response.ok) {
           console.log("Playback started!");
-          setIsPlaying(true)
-          console.log("ISPLAYING?: ", isPlaying)    
+          spotifyModel.isPlaying = true;
+          console.log("ISPLAYING?: ", spotifyModel.isPlaying)    
           return fetch('https://api.spotify.com/v1/me/player/currently-playing', {
             method: "GET",
             headers: {
@@ -288,7 +224,7 @@ function GamePresenterRender(){
       .then(response => response.json())
       .then(data => {
         if (data && data.item && data.item.uri) {
-          console.log("ISPLAYING? : ", isPlaying)
+          console.log("ISPLAYING? : ", spotifyModel.isPlaying)
           console.log('Currently playing track URI:', data.item.uri)
           spotifyModel.newSong = data.item.uri;
           console.log("NEW SONG",spotifyModel.newSong)
