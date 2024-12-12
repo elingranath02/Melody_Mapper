@@ -13,7 +13,8 @@ export const wikiModel = observable({
     currentBirthPlaceId: null,
     currentBirthPlaceName: null,
     currentBirthPlaceNameId: null,
-    currentLongAndLat: null,
+    currentLongAndLat: {lat:null, lng:null},
+    currentPlayerLongAndLat: {lat:null, lng:null},
     searchArtistIdPromiseState: {},
     searchBirthPlaceIdPromiseState: {},
     searchBirthPlaceNamePromiseState: {},
@@ -53,8 +54,9 @@ export const wikiModel = observable({
     
         await resolveWikiPromise(searchLongAndLat(this.currentBirthPlaceNameId), this.searchLongAndLatPromiseState);
         console.log("fourth fetch done!", this.searchLongAndLatPromiseState.data);
-        this.currentLongAndLat = this.searchLongAndLatPromiseState.data;
-        console.log("current Long and Lat:", this.currentLongAndLat.long, this.currentLongAndLat.lat);
+        this.currentLongAndLat.lat = this.searchLongAndLatPromiseState.data.lat;
+        this.currentLongAndLat.lng = this.searchLongAndLatPromiseState.data.long;
+        console.log("current Long and Lat:", this.currentLongAndLat.lng, this.currentLongAndLat.lat);
         this.addToPlacesCoordinates(this.currentLongAndLat);
     },
 

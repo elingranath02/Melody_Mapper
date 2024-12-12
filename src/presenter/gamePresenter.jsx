@@ -74,9 +74,9 @@ function GamePresenterRender(){
             return (<SpotifyLoginView spotifyModel={spotifyModel}
             currentSpotifyId={spotifyModel.currentSpotifyId} isLoggedIn={spotifyModel.isLoggedIn}
             spotifyToken={spotifyModel.spotifyToken}></SpotifyLoginView>);
-        } else if (!spotifyModel.searchParams && !spotifyModel.isActive){
+        } else if (!spotifyModel.isActive){
           return shuffleArtistsAndIds();
-        } else if(spotifyModel.currentSpotifyId){
+        } else if(wikiModel.searchParams && spotifyModel.currentSpotifyId){
           return (<div><SpotifyView spotifyModel={spotifyModel} isPlaying={spotifyModel.isPlaying} onNewSong={getTopTracksACB}
             onHandleTogglePlay={handleTogglePlayACB}></SpotifyView>{conditionsForShowingMap(wikiModel.searchParams)}</div>);
         } else return <img src="https://i.gifer.com/ZC9Y.gif" />
@@ -162,11 +162,13 @@ function GamePresenterRender(){
     }
 
     function calculateScoreACB(position){
+        wikiModel.currentPlayerLongAndLat.lat = position.lat;
+        wikiModel.currentPlayerLongAndLat.lng = position.lng;
         console.log("Player latitude:", position.lat);
         console.log("Player longitude:", position.lng);
 
         if(wikiModel.currentLongAndLat){
-            console.log("real long and lat was:", wikiModel.currentLongAndLat.long, wikiModel.currentLongAndLat.lat);
+            console.log("real long and lat was:", wikiModel.currentLongAndLat.lng, wikiModel.currentLongAndLat.lat);
             const distance = calculateDistanceWithHaversine(position,wikiModel.currentLongAndLat);
             wikiModel.currentDistance = distance;
             wikiModel.currentScore = calculateScore(wikiModel.currentDistance);

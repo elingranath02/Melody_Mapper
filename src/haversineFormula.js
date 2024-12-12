@@ -1,7 +1,7 @@
 export function calculateDistanceWithHaversine(longLatPlayer, longLatReal){
     const longPlayer = Number(longLatPlayer.lng);
     const latPlayer = Number(longLatPlayer.lat);
-    const longReal = Number(longLatReal.long);
+    const longReal = Number(longLatReal.lng);
     const latReal = Number(longLatReal.lat);
 
     console.log(longPlayer,latPlayer,longReal,latReal);
