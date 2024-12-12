@@ -6,8 +6,7 @@ import { SpotifyLoginView } from "../views/spotifyLoginView"
 import React, { useEffect,useState } from "react"
 import { calculateScore } from "@/scoreData";
 import { useNavigate } from 'react-router-dom';
-
-
+import { artistsList } from "@/artists";
 
 const GamePresenter = observer(({ wikiModel, spotifyModel }) => {
 
@@ -75,10 +74,12 @@ function GamePresenterRender(){
             return (<SpotifyLoginView spotifyModel={spotifyModel}
             currentSpotifyId={spotifyModel.currentSpotifyId} isLoggedIn={spotifyModel.isLoggedIn}
             spotifyToken={spotifyModel.spotifyToken}></SpotifyLoginView>);
-        } else if (spotifyModel.currentSpotifyId){
-            return (<div><SpotifyView spotifyModel={spotifyModel} isPlaying={spotifyModel.isPlaying} onNewSong={getTopTracksACB}
+        } else if (!spotifyModel.searchParams && !spotifyModel.isActive){
+          return shuffleArtistsAndIds();
+        } else if(spotifyModel.currentSpotifyId){
+          return (<div><SpotifyView spotifyModel={spotifyModel} isPlaying={spotifyModel.isPlaying} onNewSong={getTopTracksACB}
             onHandleTogglePlay={handleTogglePlayACB}></SpotifyView>{conditionsForShowingMap(wikiModel.searchParams)}</div>);
-        } else return <img src="https://i.gifer.com/ZC9Y.gif" />
+        }else return <img src="https://i.gifer.com/ZC9Y.gif" />
     }
 
     function conditionsForShowingMap(searchParams){
@@ -110,6 +111,53 @@ function GamePresenterRender(){
             console.log("Playback paused!");
             spotifyModel.isPlaying = false;
           });
+
+        }
+
+    function shuffleArtistsAndIds(){
+        console.log("starting to shuffle");
+            const indexes = new Set();
+            while (indexes.size < 5){
+                const randomIndex = Math.floor(Math.random() * artistsList.length);
+                indexes.add(randomIndex);
+                console.log(randomIndex);
+            }
+            console.log(indexes);
+            const arrayIndexes = Array.from(indexes);
+            console.log("array:", arrayIndexes);
+  
+            const artists = arrayIndexes.map(onlyNamesCB);
+  
+            console.log("artists:", artists);
+  
+            wikiModel.artists = arrayIndexes.map(onlyNamesCB);
+            wikiModel.searchParams = wikiModel.artists;
+            spotifyModel.spotifyIds = Array.from(indexes).map(onlyIdsCB);
+  
+            console.log("spotify ids halåååå:", spotifyModel.spotifyIds);
+  
+            wikiModel.currentArtistName = wikiModel.artists[0];
+            console.log("added:", wikiModel.currentArtistName, "as current artist");
+            spotifyModel.updateCurrentSpotifyId(spotifyModel.spotifyIds[0]);
+            console.log("added:", spotifyModel.currentSpotifyId, "as spotify id");
+  
+            wikiModel.searchParams.shift();
+            spotifyModel.spotifyIds.shift();
+  
+            console.log("removed currentArtist:", wikiModel.searchParams);
+            console.log("removed currentSpotifyId:", spotifyModel.spotifyIds);
+            spotifyModel.isActive = true;
+            console.log("active?",spotifyModel.isActive);
+            return navigate('/game');
+    }
+
+    function onlyNamesCB(index){
+      return artistsList[index].name;
+  
+    }
+  
+    function onlyIdsCB(index){
+      return artistsList[index].spotifyId;
     }
 
     function calculateScoreACB(position){

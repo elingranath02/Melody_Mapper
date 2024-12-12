@@ -1,19 +1,25 @@
 import { HomeView } from "../views/homeView.jsx";
 import { observer } from "mobx-react-lite";
-import { artistsList } from "@/artists.js";
+//import { artistsList } from "@/artists.js";
 import React from "react";
-
+import { useNavigate } from 'react-router-dom';
 
 const HomePresenter = observer(
 
 function HomePresenterRender({ wikiModel, spotifyModel }) {
+	const navigate = useNavigate();
 
 	return (
-		<HomeView spotifyModel={spotifyModel} onStartGame={shuffleArtistsAndIds}
+		<HomeView spotifyModel={spotifyModel} onStartGame={navToGameACB}
 		currentSpotifyId={spotifyModel.currentSpotifyId} isActive={spotifyModel.isActive}/>
 	);
 
-	function shuffleArtistsAndIds(){
+	function navToGameACB(){
+		navigate('/game');
+	}
+
+	/*function shuffleArtistsAndIds(){
+		if(spotifyModel.isLoggedIn){
 		console.log("starting to shuffle");
 		if (!wikiModel.currentArtistName){
 
@@ -50,6 +56,7 @@ function HomePresenterRender({ wikiModel, spotifyModel }) {
 		spotifyModel.isActive = true;
 		console.log("active?",spotifyModel.isActive);
 	}
+    }
 	}
 
 	function onlyNamesCB(index){
@@ -59,7 +66,7 @@ function HomePresenterRender({ wikiModel, spotifyModel }) {
 
 	function onlyIdsCB(index){
 		return artistsList[index].spotifyId;
-	}
+	}*/
 
 	
 }
