@@ -89,9 +89,27 @@ function GamePresenterRender(){
         }
         else if (searchParams){
           console.log("Returnerar GoogleMapsView.");
-            return (<GoogleMapsView onSearchArtist={searchForCoordinatesACB} onLogPosition={calculateScoreACB}/>);
+            return (<GoogleMapsView onSearchArtist={searchForCoordinatesACB} onLogPosition={calculateScoreACB} paused={pauseACB}/>);
         }
 
+    }
+
+    function pauseACB() {
+      
+      fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotifyModel.device_id}`, {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${spotifyModel.spotifyToken}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              device_ids: [spotifyModel.device_id],
+              play: false,
+            })
+          }).then(() => {
+            console.log("Playback paused!");
+            spotifyModel.isPlaying = false;
+          });
     }
 
     function calculateScoreACB(position){

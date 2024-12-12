@@ -2,7 +2,7 @@ import  React from "react";
 import { useState } from "react";
 import { Map, APIProvider, AdvancedMarker, Pin } from "@vis.gl/react-google-maps";
 
-export function GoogleMapsView({ onSearchArtist, onLogPosition }){
+export function GoogleMapsView({ onSearchArtist, onLogPosition, paused }){
     const startPos = { lat: 59.334591, lng: 18.063240 };
     const [markerPosition, setMarkerPosition] = useState(startPos);
     
@@ -52,6 +52,6 @@ export function GoogleMapsView({ onSearchArtist, onLogPosition }){
 
     function logPositionACB(event){
         console.log(event);
-        return onLogPosition(markerPosition)
+        return paused().then(onLogPosition(markerPosition))
     }
 }
