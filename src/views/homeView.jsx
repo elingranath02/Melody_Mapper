@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 
 export function HomeView({ spotifyModel, onStartGame}) {
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
 
   return (
     <div>
@@ -15,8 +15,7 @@ export function HomeView({ spotifyModel, onStartGame}) {
       <div className="absolute inset-0 flex-col mt-20">
         <h2 className="text-center text-[65px] md:text-[100px]">Melody Mapper</h2>
         <div className="flex justify-center items-center">
-          <button onClick={playButtonPressedACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">Play Now{waitForCurrentId(spotifyModel.isActive)
-            }
+          <button onClick={playButtonPressedACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">Play Now
           </button>
         </div>
       </div>
@@ -29,11 +28,12 @@ export function HomeView({ spotifyModel, onStartGame}) {
     return onStartGame()
   }
 
-  function waitForCurrentId(active){
+  /*function waitForCurrentId(active){
     if(active){
       console.log("active", active);
       navigate('/game');
       //return <NavLink to="/game">Hellooo</NavLink>
+      {waitForCurrentId(spotifyModel.isActive)
     }
-  }
+  }*/
 }
