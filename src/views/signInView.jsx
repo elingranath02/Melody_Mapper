@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 
 import { googleAuthentication, signInWithEmail } from "@/firebaseSource";
 import googleIcon from "@/img/googleIcon.svg";
+import { testWriteToDatabase } from "@/firebaseModel";
 
 const formSchema = z.object({
 	emailAddress: z.string().email(),
@@ -40,7 +41,7 @@ export function SignInView() {
 		<main className="flex flex-col items-center justify-between">
 			<Form {...form}>
 				<form
-					onSubmit={form.handleSubmit(onSubmitFormACB)} // Use the handler
+					onSubmit={form.handleSubmit(onSubmitFormACB)}
 					className="space-y-8 gap-4 max-w-md w-full"
 				>
 					<FormField
@@ -82,7 +83,10 @@ export function SignInView() {
 			<p className="mb-3">OR</p>
 
 			<div className="space-y-8 gap-4 max-w-md w-full">
-				<Button onClick={googleAuthentication}  className="w-full flex items-center gap-2">
+				<Button
+					onClick={googleAuthentication}
+					className="w-full flex items-center gap-2"
+				>
 					<img
 						src={googleIcon}
 						className="h-6 inline-block mr-1 w-5"
