@@ -7,7 +7,7 @@ export function GoogleMapsView({ startPosition, zoomLevel, onSearchArtist, onLog
     const [markerPosition, setMarkerPosition] = useState(null);
     const [markerState, setMarkerState] = useState(startState);
     
-    return (<APIProvider /*apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"*/ onLoad={loadedACB}>
+    return (<APIProvider apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8" onLoad={loadedACB}>
             <div style={{height:"500px", width:"80%"}}>
                 <Map
                 defaultZoom={zoomLevel}
