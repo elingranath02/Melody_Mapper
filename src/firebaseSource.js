@@ -31,15 +31,12 @@ const signInWithEmail = async (email, password) => {
 		email,
 		password
 	)
-		.then((userCredential) => {
-			// Signed in
-			const user = userCredential.user;
-			console.log(user);
-		})
 		.catch((error) => {
 			const errorCode = error.code;
 			const errorMessage = error.message;
+			console.log(errorCode, errorMessage);
 		});
+	return userCredentials;
 };
 
 const googleAuthentication = async () => {
@@ -48,8 +45,7 @@ const googleAuthentication = async () => {
 		.then((result) => {
 			const credential = GoogleAuthProvider.credentialFromResult(result);
 			const token = credential.accessToken;
-			const user = result.user;
-			console.log(user);
+			const email = result.customData.email;
 		})
 		.catch((error) => {
 			const errorCode = error.code;

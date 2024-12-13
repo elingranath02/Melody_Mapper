@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 
-import { googleAuthentication, signInWithEmail } from "@/firebaseSource";
 import googleIcon from "@/img/googleIcon.svg";
 import { testWriteToDatabase } from "@/firebaseModel";
 
@@ -22,7 +21,7 @@ const formSchema = z.object({
 	password: z.string().min(8),
 });
 
-export function SignInView() {
+export function SignInView({ onSubmitForm }) {
 	const form = useForm({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
@@ -32,9 +31,12 @@ export function SignInView() {
 		},
 	});
 
-	async function onSubmitFormACB(values) {
-		const { emailAddress, password } = values;
-    await signInWithEmail(emailAddress, password)
+	function onSubmitFormACB(values){
+		onSubmitForm(values);
+	}
+
+	function onGoogleAuthenticationACB() {
+		onGoogleAuth();
 	}
 
 	return (
@@ -84,7 +86,7 @@ export function SignInView() {
 
 			<div className="space-y-8 gap-4 max-w-md w-full">
 				<Button
-					onClick={googleAuthentication}
+					onClick={onGoogleAuthenticationACB}
 					className="w-full flex items-center gap-2"
 				>
 					<img

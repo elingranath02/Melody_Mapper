@@ -6,17 +6,37 @@ import {
 } from "./wikiSource";
 import { resolveWikiPromise } from "./wikiResolvePromise";
 import { observable } from "mobx";
+import {
+	googleAuthentication,
+	signUpWithEmail,
+	signInWithEmail,
+} from "./firebaseSource";
 
 export const model = observable({
 	email: null,
-	highScore: null,
+	accessToken: null,
+	highScores: {
+		world: null,
+		swe: null,
+		usa: null,
+	},
 
 	setCurrentEmail(email) {
 		this.email = email;
 	},
 
-	clearUserEmail() {
+	clearUser() {
 		this.email = null;
+		this.accessToken = null;
+		this.highScore = {
+			world: null,
+			swe: null,
+			usa: null,
+		};
+	},
+
+	setCurrentAccessToken(accessToken) {
+		this.accessToken = accessToken;
 	},
 
 	setHighScore(highScore) {
@@ -66,7 +86,7 @@ export const model = observable({
 		},
 
 		async doSearch() {
-			console.log("DOSEARCH START")
+			console.log("DOSEARCH START");
 			await resolveWikiPromise(
 				searchArtistId(this.currentArtistName),
 				this.searchArtistIdPromiseState
@@ -180,6 +200,28 @@ export const model = observable({
 
 		updateNewSong(song) {
 			this.newSong = song;
+		},
+	},
+
+	firebase: {
+		signUpWithEmailAndPassword(email, password) {
+			signUpWithEmail(email, password);
+		},
+
+		signInWithEmailAndPassword(email, password) {
+			signInWithEmail(email, password)
+				.then((promise) => {
+					const user = promise.user;
+					model.setCurrentAccessToken(user.accessToken);
+					model.setCurrentEmail(user.email);
+				})
+				.catch((error) => {
+					console.error("Error during sign-in: ", error);
+				});
+		},
+
+		initiateGoogleAuthentication() {
+			googleAuthentication();
 		},
 	},
 });
