@@ -101,7 +101,9 @@ function GamePresenterRender(){
             })
           }).then(() => {
             console.log("Playback paused!");
-            spotifyModel.isPlaying = false;
+            spotifyModel.firstSong = false;
+            console.log("FirstSong: ", spotifyModel.firstSong )
+           // spotifyModel.isPlaying = false;
             console.log("ISPLAYING: ", spotifyModel.isPlaying)
           });
 
@@ -135,31 +137,21 @@ function GamePresenterRender(){
           console.error("Player or device ID is not available.");
           return;
         }
-    
+
         if (spotifyModel.isPlaying) {
-          fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotifyModel.device_id}`, {
-            method: "PUT",
-            headers: {
-              Authorization: `Bearer ${spotifyModel.spotifyToken}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              device_ids: [spotifyModel.device_id],
-              play: false,
-            })
-          }).then(() => {
-            console.log("Playback paused!");
+
+          spotifyModel.player.pause().then(() => {
+            console.log('Paused!');
             spotifyModel.isPlaying = false;
-            console.log("ISPLAYING: ", spotifyModel.isPlaying)
+            console.log("Playah: ", spotifyModel.isPlaying)
           });
       
         } else {
           spotifyModel.player.resume().then(() => {
             console.log('Resumed!');
-            spotifyModel.isPlaying = true;
+            //spotifyModel.isPlaying = true;
             console.log("Play: ", spotifyModel.isPlaying)
           });
-            
           }
         }
     
@@ -210,7 +202,7 @@ function GamePresenterRender(){
           console.log("Playback started!");
           spotifyModel.firstSong = true;
           spotifyModel.isPlaying = true;
-          console.log("ISPLAYING?: ", spotifyModel.isPlaying)    
+          console.log("ISPLAYING?????: ", spotifyModel.isPlaying)    
           return fetch('https://api.spotify.com/v1/me/player/currently-playing', {
             method: "GET",
             headers: {

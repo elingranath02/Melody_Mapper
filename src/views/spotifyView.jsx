@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 
 export function SpotifyView({ spotifyModel, onNewSong, onHandleTogglePlay }) {
     const [isPlaying, setIsPlaying] = useState(spotifyModel.isPlaying);
+    const [firstSong, setFirstSong] = useState(spotifyModel.firstSong)
 
 
     useEffect(() => {
@@ -23,13 +24,15 @@ export function SpotifyView({ spotifyModel, onNewSong, onHandleTogglePlay }) {
     );
 
     function getNewSongACB() {
-      setIsPlaying(true);
+      setIsPlaying(!isPlaying);
+      setFirstSong(!firstSong);
         return onNewSong();
     }
 
     function handleTogglePlayACB() {
+      setIsPlaying(!isPlaying);
         onHandleTogglePlay();
-        setIsPlaying(onHandleTogglePlay());
+      
 
     }
 }

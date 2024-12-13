@@ -34,7 +34,7 @@ return (
 
   function showMap(){
     if(wikiModel.currentLongAndLat && wikiModel.currentPlayerLongAndLat){
-      return ( <APIProvider apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8" onLoad={loadedACB}>
+      return ( <APIProvider /* apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8" */ onLoad={loadedACB}>
         <div style={{height:"500px", width:"80%"}}>
             <Map
             defaultZoom={wikiModel.zoomLevel}
