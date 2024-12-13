@@ -14,6 +14,7 @@ export const spotifyModel = observable({
     newSong: null,
     isActive: false,
     isPlaying: false,
+    firstSong: false,
 
     updateCurrentSpotifyId(id){
       this.currentSpotifyId = id;
@@ -182,6 +183,7 @@ getTopTracks() {
 .then(response => {
   if (response.ok) {
     console.log("Playback started!");
+    this.firstSong = true;
     this.isPlaying = true;
     return fetch('https://api.spotify.com/v1/me/player/currently-playing', {
       method: "GET",

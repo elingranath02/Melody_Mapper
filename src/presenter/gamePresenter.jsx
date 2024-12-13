@@ -157,6 +157,7 @@ function GamePresenterRender(){
           spotifyModel.player.resume().then(() => {
             console.log('Resumed!');
             spotifyModel.isPlaying = true;
+            console.log("Play: ", spotifyModel.isPlaying)
           });
             
           }
@@ -207,6 +208,7 @@ function GamePresenterRender(){
       .then(response => {
         if (response.ok) {
           console.log("Playback started!");
+          spotifyModel.firstSong = true;
           spotifyModel.isPlaying = true;
           console.log("ISPLAYING?: ", spotifyModel.isPlaying)    
           return fetch('https://api.spotify.com/v1/me/player/currently-playing', {
