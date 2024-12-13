@@ -1,35 +1,38 @@
+import React, { useState, useEffect } from "react";
 
-import React, { useState, useEffect } from 'react';
+export function SpotifyView({ model, onNewSong, onHandleTogglePlay }) {
+	const [isPlaying, setIsPlaying] = useState(model.spotifyApi.isPlaying);
 
-export function SpotifyView({ spotifyModel, onNewSong, onHandleTogglePlay }) {
-    const [isPlaying, setIsPlaying] = useState(spotifyModel.isPlaying);
+	useEffect(() => {
+		console.log("useEffect triggered");
 
+		setIsPlaying(model.spotifyApi.isPlaying);
+	}, [model.spotifyApi.isPlaying]);
 
-    useEffect(() => {
-        console.log("useEffect triggered");
+	return (
+		<div>
+			<button
+				onClick={getNewSongACB}
+				className="px-3 py-1 border border-black rounded-3xl text-4xl"
+			>
+				New song
+			</button>
+			<button
+				onClick={handleTogglePlayACB}
+				className="px-3 py-1 border border-black rounded-3xl text-4xl"
+			>
+				{isPlaying ? "Pause" : "Play"}
+			</button>
+		</div>
+	);
 
-        setIsPlaying(spotifyModel.isPlaying);
+	function getNewSongACB() {
+		setIsPlaying(true);
+		return onNewSong();
+	}
 
-    }, [spotifyModel.isPlaying]);
-
-    return (
-      <div>
-        <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">New song</button>
-            <button onClick={handleTogglePlayACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-                {isPlaying ? "Pause" : "Play"}
-        </button>
-    
-  </div>
-    );
-
-    function getNewSongACB() {
-      setIsPlaying(true);
-        return onNewSong();
-    }
-
-    function handleTogglePlayACB() {
-        onHandleTogglePlay();
-        setIsPlaying(onHandleTogglePlay());
-
-    }
+	function handleTogglePlayACB() {
+		onHandleTogglePlay();
+		setIsPlaying(onHandleTogglePlay());
+	}
 }

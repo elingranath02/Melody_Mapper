@@ -1,24 +1,18 @@
 import { HomeView } from "../views/homeView.jsx";
 import { observer } from "mobx-react-lite";
-//import { artistsList } from "@/artists.js";
-import React from "react";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 
 const HomePresenter = observer(
-
-function HomePresenterRender({ wikiModel, spotifyModel }) {
+	function HomePresenterRender({ model }) {
 	const navigate = useNavigate();
 
-	return (
-		<HomeView spotifyModel={spotifyModel} onStartGame={navToGameModesACB}
-		currentSpotifyId={spotifyModel.currentSpotifyId} isActive={spotifyModel.isActive}/>
-	);
+	return <HomeView onStartGame={navToGameModesACB} />;
 
-	function navToGameModesACB(){
-		wikiModel.isActive = false;
-		navigate('/game');
+	function navToGameModesACB() {
+		model.spotifyApi.isActive = false;
+		model.gameLogic.totalScore = null;
+		navigate("/game");
 	}
-}
-);
+});
 
 export default HomePresenter;

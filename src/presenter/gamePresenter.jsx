@@ -2,244 +2,286 @@ import { GoogleMapsView } from "../views/googleMapsView";
 import { observer } from "mobx-react-lite";
 import { calculateDistanceWithHaversine } from "@/haversineFormula";
 import { SpotifyView } from "@/views/spotifyView";
-import React, { useEffect,useState } from "react"
+import React, { useEffect, useState } from "react";
 import { calculateScore } from "@/scoreData";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 
-const GamePresenter = observer(({ wikiModel, spotifyModel }) => {
+const GamePresenter = observer(({ model }) => {
+	const navigate = useNavigate();
 
-  const navigate = useNavigate();
+	useEffect(() => {
+		window.onSpotifyWebPlaybackSDKReady = () => {
+			const playerInstance = new Spotify.Player({
+				name: "Web Playback SDK Quick Start Player",
+				getOAuthToken: (cb) => {
+					cb(model.spotifyApi.spotifyToken);
+				},
+				volume: 0.5,
+			});
 
-    useEffect(() => {
-        window.onSpotifyWebPlaybackSDKReady = () => {
-            const playerInstance = new Spotify.Player({
-                name: "Web Playback SDK Quick Start Player",
-                getOAuthToken: (cb) => {
-                cb(spotifyModel.spotifyToken);
-                },
-                volume: 0.5,
-            });
-    
-            spotifyModel.playerInstance = playerInstance;
-    
-            console.log("player instance:", spotifyModel.playerInstance);
-    
-            spotifyModel.player = spotifyModel.playerInstance;
-        
-            spotifyModel.playerInstance.addListener("ready", ({ device_id }) => {
-                console.log("Ready with Device ID", device_id);
-                spotifyModel.device_id = device_id;
-                
-            });
-        
-            spotifyModel.playerInstance.addListener("not_ready", ({ device_id }) => {
-                console.log("Device ID has gone offline", device_id);
-            });
-        
-            spotifyModel.playerInstance.addListener("player_state_changed", (state) => {
-                if (state) {
-                spotifyModel.isPlaying = !state.paused;
-                }
-            });
-        
-            spotifyModel.playerInstance.connect();
-        };
+			model.spotifyApi.playerInstance = playerInstance;
 
-        const script = document.createElement("script");
-        script.src = "https://sdk.scdn.co/spotify-player.js";
-        script.async = true;
-        document.body.appendChild(script);
-    
-        return () => {
-          document.body.removeChild(script);
-        };
-      }, [spotifyModel.spotifyToken]);
-      
-      return <GamePresenterRender />;
-    
+			console.log("player instance:", model.spotifyApi.playerInstance);
 
-function GamePresenterRender(){
+			model.spotifyApi.player = model.spotifyApi.playerInstance;
 
-    return (
-        <div>{showLoginOrGame()}</div>
-    );
-    
+			model.spotifyApi.playerInstance.addListener("ready", ({ device_id }) => {
+				console.log("Ready with Device ID", device_id);
+				model.spotifyApi.device_id = device_id;
+			});
 
-    function showLoginOrGame(){
+			model.spotifyApi.playerInstance.addListener(
+				"not_ready",
+				({ device_id }) => {
+					console.log("Device ID has gone offline", device_id);
+				}
+			);
 
-        if(spotifyModel.currentSpotifyId && spotifyModel.isActive){
-          return (<div><SpotifyView spotifyModel={spotifyModel} isPlaying={spotifyModel.isPlaying} onNewSong={getTopTracksACB}
-            onHandleTogglePlay={handleTogglePlayACB}></SpotifyView>{conditionsForShowingMap()}</div>);
-        } else return <img src="https://i.gifer.com/ZC9Y.gif" />
-    }
+			model.spotifyApi.playerInstance.addListener(
+				"player_state_changed",
+				(state) => {
+					if (state) {
+						model.spotifyApi.isPlaying = !state.paused;
+					}
+				}
+			);
 
-    function conditionsForShowingMap(){
-      console.log("searchparams in show map:", wikiModel.searchParams);
+			model.spotifyApi.playerInstance.connect();
+		};
 
-        if(!wikiModel.searchParams){
-            return <img src="https://i.gifer.com/ZC9Y.gif" />
-        }
-        else if (wikiModel.searchParams){
-          console.log("Returnerar GoogleMapsView.");
-            return (<GoogleMapsView onSearchArtist={searchForCoordinatesACB} onLogPosition={calculateScoreACB} paused={pauseACB}
-              wikiModel={wikiModel} startPosition={wikiModel.startPosition} zoomLevel={wikiModel.zoomLevel}/>);
-        }
+		const script = document.createElement("script");
+		script.src = "https://sdk.scdn.co/spotify-player.js";
+		script.async = true;
+		document.body.appendChild(script);
 
-    }
+		return () => {
+			document.body.removeChild(script);
+		};
+	}, [model.spotifyApi.spotifyToken]);
 
-    function pauseACB() {
-      
-      fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotifyModel.device_id}`, {
-            method: "PUT",
-            headers: {
-              Authorization: `Bearer ${spotifyModel.spotifyToken}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              device_ids: [spotifyModel.device_id],
-              play: false,
-            })
-          }).then(() => {
-            console.log("Playback paused!");
-            spotifyModel.isPlaying = false;
-            console.log("ISPLAYING: ", spotifyModel.isPlaying)
-          });
+	return <GamePresenterRender />;
 
-        }
+	function GamePresenterRender() {
+		return <div>{showSpotifyAndMap()}</div>;
 
-    function calculateScoreACB(position){
-        wikiModel.currentPlayerLongAndLat = position;
-        console.log("Player latitude:", position.lat);
-        console.log("Player longitude:", position.lng);
+		function showSpotifyAndMap() {
+			if (model.spotifyApi.currentSpotifyId && model.spotifyApi.isActive) {
+				return (
+					<div>
+						<SpotifyView
+							model={model}
+							//isPlaying={model.spotifyApi.isPlaying}
+							onNewSong={getTopTracksACB}
+							onHandleTogglePlay={handleTogglePlayACB}
+						></SpotifyView>
+						{conditionsForShowingMap()}
+					</div>
+				);
+			} else return <img src="https://i.gifer.com/ZC9Y.gif" />;
+		}
 
-        if(wikiModel.currentLongAndLat){
-            console.log("real long and lat was:", wikiModel.currentLongAndLat);
-            const distance = calculateDistanceWithHaversine(wikiModel.currentPlayerLongAndLat,wikiModel.currentLongAndLat);
-            wikiModel.currentDistance = distance;
-            wikiModel.currentScore = calculateScore(wikiModel.currentDistance, wikiModel.currentGameMode);
-            wikiModel.updateTotalScore(wikiModel.currentScore);
-            console.log("distance:", distance);
-        }
-        navigate('/result');
-    }
+		function conditionsForShowingMap() {
+			console.log("searchparams in show map:", model.wikiDataApi.searchParams);
 
-    function searchForCoordinatesACB(){
-        console.log("searching for currentName");
-        if (wikiModel.currentArtistName){
-            console.log("search for artist:", wikiModel.currentArtistName);
-            wikiModel.doSearch();
-        }
-    }
-      function handleTogglePlayACB() {
-        if (!spotifyModel.player || !spotifyModel.device_id) {
-          console.error("Player or device ID is not available.");
-          return;
-        }
-    
-        if (spotifyModel.isPlaying) {
-          fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotifyModel.device_id}`, {
-            method: "PUT",
-            headers: {
-              Authorization: `Bearer ${spotifyModel.spotifyToken}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              device_ids: [spotifyModel.device_id],
-              play: false,
-            })
-          }).then(() => {
-            console.log("Playback paused!");
-            spotifyModel.isPlaying = false;
-            console.log("ISPLAYING: ", spotifyModel.isPlaying)
-          });
-      
-        } else {
-          spotifyModel.player.resume().then(() => {
-            console.log('Resumed!');
-            spotifyModel.isPlaying = true;
-            console.log("Play: ", spotifyModel.isPlaying)
-          });
-            
-          }
-        }
-    
-    function getTopTracksACB() {
-        console.log("Getting top tracks");
-        console.log("spotify token:", spotifyModel.spotifyToken);
-        fetch('https://api.spotify.com/v1/artists/' + [(spotifyModel.currentSpotifyId).toString()] + '/top-tracks', {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${spotifyModel.spotifyToken}`,
-            "Content-Type": "application/json",
-          }
-        })
-        .then(response => response.json())
-          .then(data => {
-            console.log("data: ", data)
-            console.log("track:", data.tracks.uri);
-            spotifyModel.topTracksUri = data.tracks.map(track => track.uri);
-            spotifyModel.topTracksJson = (JSON.stringify(spotifyModel.topTracksUri));
-            localStorage.setItem('topTracks', spotifyModel.topTracksJson);
-            console.log('Top tracks saved to localStorage:', spotifyModel.topTracksJson);
-      
-          return fetch(`https://api.spotify.com/v1/me/player/shuffle?state=true&device_id=${spotifyModel.device_id}`, {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${spotifyModel.spotifyToken}`,
-            "Content-Type": "application/json",
-          }
-        }).then(() => spotifyModel.topTracksUri);
-      })
-      .then(topTracksUri => {
-        return fetch(
-          `https://api.spotify.com/v1/me/player/play?device_id=${spotifyModel.device_id}`,
-          {
-            method: "PUT",
-            headers: {
-              Authorization: `Bearer ${spotifyModel.spotifyToken}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-            uris: topTracksUri,
-            }),
-          }
-        );
-      })
-      .then(response => {
-        if (response.ok) {
-          console.log("Playback started!");
-          spotifyModel.firstSong = true;
-          spotifyModel.isPlaying = true;
-          console.log("ISPLAYING?: ", spotifyModel.isPlaying)    
-          return fetch('https://api.spotify.com/v1/me/player/currently-playing', {
-            method: "GET",
-            headers: {
-              Authorization: `Bearer ${spotifyModel.spotifyToken}`,
-              "Content-Type": "application/json",
-              play: true,
-            }
-          });
-        } else {
-          throw new Error("Failed to start playback");
-        }
-      })
-      .then(response => response.json())
-      .then(data => {
-        if (data && data.item && data.item.uri) {
-          console.log("ISPLAYING? : ", spotifyModel.isPlaying)
-          console.log('Currently playing track URI:', data.item.uri)
-          spotifyModel.newSong = data.item.uri;
-          console.log("NEW SONG",spotifyModel.newSong)
-        } else {
-          console.log('No track is currently playing.');
-        }
-      })
-      .catch(error => {
-        console.error('Error fetching top tracks or starting playback:', error);
-      });
-    }
+			if (!model.wikiDataApi.searchParams) {
+				return <img src="https://i.gifer.com/ZC9Y.gif" />;
+			} else if (model.wikiDataApi.searchParams) {
+				console.log("Returnerar GoogleMapsView.");
+				return (
+					<GoogleMapsView
+						onSearchArtist={searchForCoordinatesACB}
+						onLogPosition={calculateScoreACB}
+						paused={pauseACB}
+						model={model}
+						//startPosition={model.googleMapsApi.startPosition}
+						//zoomLevel={model.googleMapsApi.zoomLevel}
+					/>
+				);
+			}
+		}
 
-}
+		function pauseACB() {
+			fetch(
+				`https://api.spotify.com/v1/me/player/pause?device_id=${model.spotifyApi.device_id}`,
+				{
+					method: "PUT",
+					headers: {
+						Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify({
+						device_ids: [model.spotifyApi.device_id],
+						play: false,
+					}),
+				}
+			).then(() => {
+				console.log("Playback paused!");
+				model.spotifyApi.isPlaying = false;
+				console.log("ISPLAYING: ", model.spotifyApi.isPlaying);
+			});
+		}
+
+		function calculateScoreACB(position) {
+			model.wikiDataApi.currentPlayerLongAndLat = position;
+			console.log("Player latitude:", position.lat);
+			console.log("Player longitude:", position.lng);
+
+			if (model.wikiDataApi.currentLongAndLat) {
+				console.log(
+					"real long and lat was:",
+					model.wikiDataApi.currentLongAndLat
+				);
+				const distance = calculateDistanceWithHaversine(
+					model.wikiDataApi.currentPlayerLongAndLat,
+					model.wikiDataApi.currentLongAndLat
+				);
+				model.gameLogic.currentDistance = distance;
+				model.gameLogic.currentScore = calculateScore(
+					model.gameLogic.currentDistance,
+					model.gameLogic.currentGameMode
+				);
+				model.gameLogic.updateTotalScore(model.gameLogic.currentScore);
+				console.log("distance:", distance);
+			}
+			navigate("/result");
+		}
+
+		function searchForCoordinatesACB() {
+			console.log("searching for currentName");
+			if (model.wikiDataApi.currentArtistName) {
+				console.log("search for artist:", model.wikiDataApi.currentArtistName);
+				model.wikiDataApi.doSearch();
+			}
+		}
+		function handleTogglePlayACB() {
+			if (!model.spotifyApi.player || !model.spotifyApi.device_id) {
+				console.error("Player or device ID is not available.");
+				return;
+			}
+
+			if (model.spotifyApi.isPlaying) {
+				fetch(
+					`https://api.spotify.com/v1/me/player/pause?device_id=${model.spotifyApi.device_id}`,
+					{
+						method: "PUT",
+						headers: {
+							Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+							"Content-Type": "application/json",
+						},
+						body: JSON.stringify({
+							device_ids: [model.spotifyApi.device_id],
+							play: false,
+						}),
+					}
+				).then(() => {
+					console.log("Playback paused!");
+					model.spotifyApi.isPlaying = false;
+					console.log("ISPLAYING: ", model.spotifyApi.isPlaying);
+				});
+			} else {
+				model.spotifyApi.player.resume().then(() => {
+					console.log("Resumed!");
+					model.spotifyApi.isPlaying = true;
+					console.log("Play: ", model.spotifyApi.isPlaying);
+				});
+			}
+		}
+
+		function getTopTracksACB() {
+			console.log("Getting top tracks");
+			console.log("spotify token:", model.spotifyApi.spotifyToken);
+			fetch(
+				"https://api.spotify.com/v1/artists/" +
+					[model.spotifyApi.currentSpotifyId.toString()] +
+					"/top-tracks",
+				{
+					method: "GET",
+					headers: {
+						Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+						"Content-Type": "application/json",
+					},
+				}
+			)
+				.then((response) => response.json())
+				.then((data) => {
+					console.log("data: ", data);
+					console.log("track:", data.tracks.uri);
+					model.spotifyApi.topTracksUri = data.tracks.map((track) => track.uri);
+					model.spotifyApi.topTracksJson = JSON.stringify(
+						model.spotifyApi.topTracksUri
+					);
+					localStorage.setItem("topTracks", model.spotifyApi.topTracksJson);
+					console.log(
+						"Top tracks saved to localStorage:",
+						model.spotifyApi.topTracksJson
+					);
+
+					return fetch(
+						`https://api.spotify.com/v1/me/player/shuffle?state=true&device_id=${model.spotifyApi.device_id}`,
+						{
+							method: "PUT",
+							headers: {
+								Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+								"Content-Type": "application/json",
+							},
+						}
+					).then(() => model.spotifyApi.topTracksUri);
+				})
+				.then((topTracksUri) => {
+					return fetch(
+						`https://api.spotify.com/v1/me/player/play?device_id=${model.spotifyApi.device_id}`,
+						{
+							method: "PUT",
+							headers: {
+								Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+								"Content-Type": "application/json",
+							},
+							body: JSON.stringify({
+								uris: topTracksUri,
+							}),
+						}
+					);
+				})
+				.then((response) => {
+					if (response.ok) {
+						console.log("Playback started!");
+						model.spotifyApi.firstSong = true;
+						model.spotifyApi.isPlaying = true;
+						console.log("ISPLAYING?: ", model.spotifyApi.isPlaying);
+						return fetch(
+							"https://api.spotify.com/v1/me/player/currently-playing",
+							{
+								method: "GET",
+								headers: {
+									Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+									"Content-Type": "application/json",
+									play: true,
+								},
+							}
+						);
+					} else {
+						throw new Error("Failed to start playback");
+					}
+				})
+				.then((response) => response.json())
+				.then((data) => {
+					if (data && data.item && data.item.uri) {
+						console.log("ISPLAYING? : ", model.spotifyApi.isPlaying);
+						console.log("Currently playing track URI:", data.item.uri);
+						model.spotifyApi.newSong = data.item.uri;
+						console.log("NEW SONG", model.spotifyApi.newSong);
+					} else {
+						console.log("No track is currently playing.");
+					}
+				})
+				.catch((error) => {
+					console.error(
+						"Error fetching top tracks or starting playback:",
+						error
+					);
+				});
+		}
+	}
 });
 
 export default GamePresenter;

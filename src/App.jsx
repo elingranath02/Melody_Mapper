@@ -5,9 +5,6 @@ import {
 	RouterProvider,
 } from "react-router-dom";
 
-import React, { useEffect, useState } from "react";
-
-
 // Presenters
 import HomePresenter from "./presenter/HomePresenter";
 import AboutPresenter from "./presenter/AboutPresenter";
@@ -18,38 +15,41 @@ import HowToPlayPresenter from "./presenter/HowToPlayPresenter";
 import GamePresenter from "./presenter/gamePresenter";
 import ResultPresenter from "./presenter/resultPresenter";
 
-
 // Layout
 import RootLayout from "./layouts/RootLayout";
-import { wikiModel } from "./wikiModel";
-import { spotifyModel } from "./spotifyModel";
+import { model } from "./model";
 import { observable } from "mobx";
 import GameModesPresenter from "./presenter/gameModesPresenter";
 
-const reactiveWikiModel = observable(wikiModel);
-const reactiveSpotifyModel = observable(spotifyModel);
-
+const reactiveModel = observable(model);
 
 const router = createBrowserRouter(
 	createRoutesFromElements(
 		<Route path="/" element={<RootLayout />}>
-			<Route index element={<HomePresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel}/>} />
+			<Route index element={<HomePresenter model={reactiveModel} />} />
 			<Route path="about" element={<AboutPresenter />} />
 			<Route path="signin" element={<SignInPresenter />} />
 			<Route path="signup" element={<SignUpPresenter />} />
 			<Route path="leaderboard" element={<LeaderboardPresenter />} />
 			<Route path="howtoplay" element={<HowToPlayPresenter />} />
-			<Route path="realgame" element={<GamePresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel}/>} />
-			<Route path ="result" element={<ResultPresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel} />}/>
-			<Route path ="game" element={<GameModesPresenter wikiModel={reactiveWikiModel} spotifyModel={reactiveSpotifyModel} />}/>
+			<Route
+				path="realgame"
+				element={<GamePresenter model={reactiveModel} />}
+			/>
+			<Route
+				path="result"
+				element={<ResultPresenter model={reactiveModel} />}
+			/>
+			<Route
+				path="game"
+				element={<GameModesPresenter model={reactiveModel} />}
+			/>
 		</Route>
 	)
 );
 
 function App() {
-	return <RouterProvider router={router}/>;
-
+	return <RouterProvider router={router} />;
 }
-
 
 export default App;
