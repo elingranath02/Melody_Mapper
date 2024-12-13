@@ -69,7 +69,7 @@ function GamePresenterRender(){
 
         if(spotifyModel.currentSpotifyId && spotifyModel.isActive){
           return (<div><SpotifyView spotifyModel={spotifyModel} isPlaying={spotifyModel.isPlaying} onNewSong={getTopTracksACB}
-            onHandleTogglePlay={handleTogglePlayACB}></SpotifyView>{conditionsForShowingMap()}</div>);
+            onHandleTogglePlay={handleTogglePlayACB} firstSong={spotifyModel.firstSong}></SpotifyView>{conditionsForShowingMap()}</div>);
         } else return <img src="https://i.gifer.com/ZC9Y.gif" />
     }
 
@@ -101,7 +101,6 @@ function GamePresenterRender(){
             })
           }).then(() => {
             console.log("Playback paused!");
-            spotifyModel.firstSong = false;
             console.log("FirstSong: ", spotifyModel.firstSong )
            // spotifyModel.isPlaying = false;
             console.log("ISPLAYING: ", spotifyModel.isPlaying)
@@ -132,13 +131,14 @@ function GamePresenterRender(){
             wikiModel.doSearch();
         }
     }
+
       function handleTogglePlayACB() {
         if (!spotifyModel.player || !spotifyModel.device_id) {
           console.error("Player or device ID is not available.");
           return;
         }
 
-        if (spotifyModel.isPlaying) {
+         if (spotifyModel.isPlaying ) {
 
           spotifyModel.player.pause().then(() => {
             console.log('Paused!');
@@ -149,7 +149,7 @@ function GamePresenterRender(){
         } else {
           spotifyModel.player.resume().then(() => {
             console.log('Resumed!');
-            //spotifyModel.isPlaying = true;
+            spotifyModel.isPlaying = true;
             console.log("Play: ", spotifyModel.isPlaying)
           });
           }
@@ -200,8 +200,6 @@ function GamePresenterRender(){
       .then(response => {
         if (response.ok) {
           console.log("Playback started!");
-          spotifyModel.firstSong = true;
-          spotifyModel.isPlaying = true;
           console.log("ISPLAYING?????: ", spotifyModel.isPlaying)    
           return fetch('https://api.spotify.com/v1/me/player/currently-playing', {
             method: "GET",

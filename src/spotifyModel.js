@@ -14,7 +14,7 @@ export const spotifyModel = observable({
     newSong: null,
     isActive: false,
     isPlaying: false,
-    firstSong: false,
+    firstSong: true,
 
     updateCurrentSpotifyId(id){
       this.currentSpotifyId = id;
@@ -51,6 +51,10 @@ export const spotifyModel = observable({
 
     updateIsPlaying(playing){
       this.isPlaying = playing;
+    },
+
+    updateFirstSong(firstSong){
+      this.firstSong = firstSong
     },
 
     updateDeviceId(deviceId){
