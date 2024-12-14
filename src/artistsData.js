@@ -175,7 +175,6 @@ export const artistsListSwe = [
 	{ name: "Jill Johnson", spotifyId: "2aaGbpl5Y2ykZsNFZM6ofw" },
 	{ name: "Sofia Karlberg", spotifyId: "2msPoIYdnKVeuOOM960FC2" },
 	{ name: "Victor Leksell", spotifyId: "6RJXSfbIkEMoCJ8GAg2dVO" },
-	{ name: "Jon Henrik Fjällgren", spotifyId: "65lCLhmmyUwnPBD2Bq7FQx" },
 	{ name: "David Lindgren", spotifyId: "7qWB1MNQHOkDdSVGjBtvMX" },
 	{ name: "Daniel Adams-Ray", spotifyId: "4C86wrjOUfXQDlt6A4oJOC" }, //Kunde ej hitta data
 	{ name: "Eric Gadd", spotifyId: "0NANKIINMQ9u4DYD5YqM0L" },
