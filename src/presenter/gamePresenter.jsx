@@ -85,7 +85,6 @@ const GamePresenter = observer(({ model }) => {
 		}
 
 		function conditionsForShowingMap() {
-			console.log("searchparams in show map:", model.wikiDataApi.searchParams);
 
 			if (!model.wikiDataApi.searchParams) {
 				return <img src="https://i.gifer.com/ZC9Y.gif" />;

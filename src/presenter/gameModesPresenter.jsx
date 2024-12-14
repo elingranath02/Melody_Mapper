@@ -55,14 +55,11 @@ const GameModesPresenter = observer(
 	}
 
 	function shuffleArtistsAndIds(listOfArtists) {
-		console.log("starting to shuffle");
 		const indexes = new Set();
 		while (indexes.size < 5) {
 			const randomIndex = Math.floor(Math.random() * listOfArtists.length);
 			indexes.add(randomIndex);
-			console.log(randomIndex);
 		}
-		console.log(indexes);
 		const arrayIndexes = Array.from(indexes);
 		console.log("array:", arrayIndexes);
 
@@ -75,8 +72,6 @@ const GameModesPresenter = observer(
 		model.spotifyApi.spotifyIds = arrayIndexes.map(
 			(index) => listOfArtists[index].spotifyId
 		);
-
-		console.log("spotify ids halåååå:", model.spotifyApi.spotifyIds);
 
 		model.wikiDataApi.currentArtistName = model.wikiDataApi.artists[0];
 		console.log(

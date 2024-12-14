@@ -1,10 +1,8 @@
 export function resolveWikiPromise(prms, promiseState){
-    console.log("promise in resolve:", prms);
 
     return new Promise(function(resolve,reject) {
 
     if(prms) {
-        console.log("promise exists", prms);
         promiseState.promise = prms;
         promiseState.data = null;
         promiseState.error = null;
@@ -13,9 +11,7 @@ export function resolveWikiPromise(prms, promiseState){
 
     function resolvedACB(dt){
         if(promiseState.promise === prms){
-            console.log("set data to promise:", dt);
             promiseState.data = dt;
-            console.log("promiseState data in resolve:", promiseState.data);
             resolve(dt);
         }
     }

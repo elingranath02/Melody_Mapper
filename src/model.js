@@ -86,14 +86,13 @@ export const model = observable({
 		},
 
 		async doSearch() {
-			console.log("DOSEARCH START");
+			console.log("Search for artist: ", this.currentArtistName);
 			await resolveWikiPromise(
 				searchArtistId(this.currentArtistName),
 				this.searchArtistIdPromiseState
 			);
 			console.log("first fetch done!", this.searchArtistIdPromiseState.data);
 			this.currentArtistId = this.searchArtistIdPromiseState.data;
-			console.log("currentArtistId:", this.currentArtistId);
 
 			await resolveWikiPromise(
 				searchBirthPlaceId(this.currentArtistId),
