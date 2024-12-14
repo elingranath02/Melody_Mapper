@@ -20,18 +20,22 @@ export function SpotifyView({ model, onNewSong, play, paused}) {
         <div>
 
         {firstSong &&(
-            <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-            Play
+            <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl"><img
+			src="https://upload.wikimedia.org/wikipedia/commons/a/af/Faenza-media-playback-start-symbolic.svg"
+		/>
             </button>
         )}
 
         {isPlaying &&(
-            <button onClick={pauseACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Pause
-            </button>
+            <button onClick={pauseACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" ><img
+			src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Faenza-media-playback-pause-symbolic.svg"
+		/></button>
         )}
 
         {!firstSong && !isPlaying &&(
-            <button onClick={playACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Play
+            <button onClick={playACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" ><img
+			src="https://upload.wikimedia.org/wikipedia/commons/a/af/Faenza-media-playback-start-symbolic.svg"
+		/>
             </button>
         )}
 

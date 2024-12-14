@@ -178,7 +178,6 @@ export const artistsListSwe = [
 	{ name: "Jon Henrik Fjällgren", spotifyId: "65lCLhmmyUwnPBD2Bq7FQx" },
 	{ name: "David Lindgren", spotifyId: "7qWB1MNQHOkDdSVGjBtvMX" },
 	{ name: "Daniel Adams-Ray", spotifyId: "4C86wrjOUfXQDlt6A4oJOC" }, //Kunde ej hitta data
-	{ name: "Gina Dirawi", spotifyId: "2e7ujHEEu6FCr0BwZ6YDTO" },
 	{ name: "Eric Gadd", spotifyId: "0NANKIINMQ9u4DYD5YqM0L" },
 	{ name: "Sabina Ddumba", spotifyId: "2Mp409M6EpFr3kGdQ1mwjS" },
 	{ name: "Sami", spotifyId: "0GYJScAPulF6GTFYJOpHVr" },
@@ -221,7 +220,7 @@ export const artistsListUS = [
 	{ name: "Usher", spotifyId: "23zg3TcAtWQy7J6upgbUnj" }, // Född i Dallas, Texas, USA
 	{ name: "Megan Thee Stallion", spotifyId: "181bsRPaVXVlUKXrxwZfHK" }, // Född i San Antonio, Texas, USA
 	{ name: "Doja Cat", spotifyId: "5cj0lLjcoR7YOSnhnX0Po5" }, // Född i Los Angeles, California, USA
-	{ name: "Mariah Carey", spotifyId: "mq9u5plU7MlvBR1WAc528X" }, // Född i Huntington, New York, USA
+	{ name: "Mariah Carey", spotifyId: "4iHNK0tOyZPYnBU7nGAgpQ" }, // Född i Huntington, New York, USA
 	{ name: "Demi Lovato", spotifyId: "6S2OmqARrzebs0tKUEyXyp" }, // Född i Albuquerque, New Mexico, USA
 	{ name: "Selena Gomez", spotifyId: "0C8ZW7ezQVs4URX5aX7Kqx" }, // Född i Grand Prairie, Texas, USA
 	{ name: "Kelly Clarkson", spotifyId: "3BmGtnKgCSGYIUhmivXKWX" }, // Född i Fort Worth, Texas, USA
