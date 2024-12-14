@@ -135,6 +135,8 @@ const GamePresenter = observer(({ model }) => {
 
 		function calculateScoreACB(position) {
 			model.wikiDataApi.currentPlayerLongAndLat = position;
+      model.spotifyApi.firstSong = true;
+      console.log("FIRST SSOOOOOOOONNGGG: ", model.firstSong)
 			console.log("Player latitude:", position.lat);
 			console.log("Player longitude:", position.lng);
 
