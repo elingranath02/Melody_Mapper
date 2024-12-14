@@ -24,7 +24,7 @@ export function ResultView({ model, getNewSong }) {
 				<div>Score: {model.gameLogic.currentScore}</div>
 				<div>
 					Distance from {model.wikiDataApi.currentBirthPlaceName}:{" "}
-					{model.gameLogic.currentDistance}
+					{model.gameLogic.currentDistance}{" "}km
 				</div>
 				<div>Artist: {model.wikiDataApi.currentArtistName}</div>
 				<div>Total score: {model.gameLogic.totalScore}</div>
