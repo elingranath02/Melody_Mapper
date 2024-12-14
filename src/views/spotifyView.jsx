@@ -24,41 +24,25 @@ export function SpotifyView({ spotifyModel, onNewSong, onHandleTogglePlay, play,
           </button>
           )}
 
-      {!firstSong && isPlaying &&(
-        <div>
+      {isPlaying &&(
         <button onClick={pauseACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Pause
         </button>
-        <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-              New song
-         </button>
-        </div>
-      )}
-      {!firstSong && !isPlaying &&(
-        <div>
-        <button onClick={playACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Play
-        </button>
-        <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-              New song
-         </button>
-        </div>
       )}
 
-         {/* {!firstSong &&(
-            <div>
-              <button onClick={handleTogglePlayACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-              {spotifyModel.isPlaying ? "Pause" : "Play"}
-                </button>
+      {!firstSong && !isPlaying &&(
+        <button onClick={playACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Play
+        </button>
+      )}
+
+       {!firstSong && (
             <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-              New song
-         </button>
-          </div>
-          )}*/}
+             New song
+            </button>
+          )}
   </div>
     );
 
-    function getNewSongACB() {
-     // setIsPlaying(!isPlaying);
-      
+    function getNewSongACB() {   
       setIsPlaying(true)
       console.log("Is it playing: ", isPlaying)
       spotifyModel.firstSong = false;
@@ -76,11 +60,4 @@ export function SpotifyView({ spotifyModel, onNewSong, onHandleTogglePlay, play,
       setIsPlaying(false)
       return paused()
     }
-
-    function handleTogglePlayACB() {
-      const newIsPlaying = spotifyModel.isPlaying;
-      spotifyModel.isPlaying = newIsPlaying;
-      setIsPlaying(newIsPlaying);
-      onHandleTogglePlay();
-  }
 }

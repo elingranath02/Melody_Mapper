@@ -69,7 +69,7 @@ function GamePresenterRender(){
 
         if(spotifyModel.currentSpotifyId && spotifyModel.isActive){
           return (<div><SpotifyView spotifyModel={spotifyModel} isPlaying={spotifyModel.isPlaying} onNewSong={getTopTracksACB}
-            onHandleTogglePlay={handleTogglePlayACB} firstSong={spotifyModel.firstSong} paused={pauseACB} play={playACB}></SpotifyView>{conditionsForShowingMap()}</div>);
+          firstSong={spotifyModel.firstSong} paused={pauseACB} play={playACB}></SpotifyView>{conditionsForShowingMap()}</div>);
         } else return <img src="https://i.gifer.com/ZC9Y.gif" />
     }
 
@@ -81,7 +81,7 @@ function GamePresenterRender(){
         }
         else if (wikiModel.searchParams){
           console.log("Returnerar GoogleMapsView.");
-            return (<GoogleMapsView onSearchArtist={searchForCoordinatesACB} onLogPosition={calculateScoreACB} paused={pauseACB} play={playACB}
+            return (<GoogleMapsView onSearchArtist={searchForCoordinatesACB} onLogPosition={calculateScoreACB} 
               wikiModel={wikiModel} startPosition={wikiModel.startPosition} zoomLevel={wikiModel.zoomLevel}/>);
         }
 
@@ -141,29 +141,6 @@ function GamePresenterRender(){
         });
         }
 
-
-      function handleTogglePlayACB() {
-        if (!spotifyModel.player || !spotifyModel.device_id) {
-          console.error("Player or device ID is not available.");
-          return;
-        }
-
-         if (spotifyModel.isPlaying ) {
-
-          spotifyModel.player.pause().then(() => {
-            console.log('Paused!');
-            spotifyModel.isPlaying = false;
-            console.log("Playah: ", spotifyModel.isPlaying)
-          });
-      
-        } else {
-          spotifyModel.player.resume().then(() => {
-            console.log('Resumed!');
-            spotifyModel.isPlaying = true;
-            console.log("Play: ", spotifyModel.isPlaying)
-          });
-          }
-        }
     
     function getTopTracksACB() {
         console.log("Getting top tracks");
