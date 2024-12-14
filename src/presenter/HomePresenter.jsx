@@ -11,6 +11,7 @@ const HomePresenter = observer(
 	function navToGameModesACB() {
 		model.spotifyApi.isActive = false;
 		model.gameLogic.totalScore = null;
+		model.spotifyApi.firstSong = true;
 		navigate("/game");
 
 		/*if(!model.accessToken){

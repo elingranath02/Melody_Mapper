@@ -66,6 +66,10 @@ const GamePresenter = observer(({ model }) => {
 	function GamePresenterRender() {
 		return <div>{showSpotifyAndMap()}</div>;
 
+    function settingFirstSong() {
+      model.spotifyApi.firstSong = true;
+    }
+
 
 		function showSpotifyAndMap() {
 			if (model.spotifyApi.currentSpotifyId && model.spotifyApi.isActive) {

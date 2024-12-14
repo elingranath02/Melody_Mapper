@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
 
+
 function RootLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
 
