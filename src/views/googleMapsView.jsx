@@ -29,6 +29,11 @@ export function GoogleMapsView({
 					mapId="3ce52881d2e202b2"
 					onCameraChanged={changedCameraACB}
 					onDblclick={getMarkerACB}
+					options={{
+						mapTypeControl: false,
+						streetViewControl: false,
+						fullscreenControl: false,
+					}}
 				>
 					{showMarker(markerState)}
 				</Map>

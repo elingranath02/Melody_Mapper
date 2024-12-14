@@ -11,7 +11,12 @@ const HomePresenter = observer(
 	function navToGameModesACB() {
 		model.spotifyApi.isActive = false;
 		model.gameLogic.totalScore = null;
-		navigate("/game");
+
+		if(!model.accessToken){
+			navigate("/signin");
+		} else{
+			navigate("/game");
+		}
 	}
 });
 

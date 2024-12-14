@@ -214,8 +214,7 @@ export const artistsListUS = [
 	{ name: "SZA", spotifyId: "7tYKF4w9nC0nq9CsPZTHyP" }, // Född i St. Louis, Missouri, USA
 	{ name: "Frank Ocean", spotifyId: "2h93pZq0e7k5yf4dywlkpM" }, // Född i Long Beach, California, USA
 	{ name: "Lana Del Rey", spotifyId: "00FQb4jTyendYWaN8pK0wa" }, // Född i New York City, New York, USA
-	{ name: "John Legend", spotifyId: "5y2Xq6xcjJbRA1H8zxE9Rg" }, // Född i Springfield, Ohio, USA
-	{ name: "Chris Brown", spotifyId: "7bXgB6jMjp9ATFy66eO08Z" }, // Född i Tappahannock, Virginia, USA
+	{ name: "John Legend", spotifyId: "5y2Xq6xcjJb2jVM54GHK3t" }, // Född i Springfield, Ohio, USA
 	{ name: "Khalid", spotifyId: "6LuN9FCkKOj5PcnpouEgny" }, // Född i Fort Stewart, Georgia, USA
 	{ name: "Travis Scott", spotifyId: "0Y5tJX1MQlPlqiwlOH1tJY" }, // Född i Houston, Texas, USA
 	{ name: "Alicia Keys", spotifyId: "3DiDSECUqqY1AuBP8qtaIa" }, // Född i New York City, New York, USA
@@ -264,7 +263,7 @@ export const artistsListUS = [
 	{ name: "Cyndi Lauper", spotifyId: "2BTZIqw0ntH9MvilQ3ewNY" }, // Född i Brooklyn, New York, USA
 	{ name: "Billy Joel", spotifyId: "1GxkXlMwML1oSg5eLPiAz3" }, // Född i The Bronx, New York, USA
 	{ name: "Stevie Nicks", spotifyId: "7x83XhcMbOTl1UdFsYO9kY" }, // Född i Phoenix, Arizona, USA
-	{ name: "Janet Jackson", spotifyId: "4qwGe91Bz9K2T8jXTZ815Q" }, // Född i Gary, Indiana, USA
+	{ name: "Janet Jackson", spotifyId: "4qwGe91Bz9K2T8jXTZ815W" }, // Född i Gary, Indiana, USA
 	{ name: "Tina Turner", spotifyId: "1zuJe6b1roixEKMOtyrEak" }, // Född i Nutbush, Tennessee, USA
 	{ name: "Tupac Shakur", spotifyId: "1ZwdS5xdxEREPySFridCfh" }, // Född i East Harlem, New York, USA
 	{ name: "Notorious B.I.G.", spotifyId: "5me0Irg2ANcsgc93uaYrpb" }, // Född i Brooklyn, New York, USA
@@ -274,7 +273,6 @@ export const artistsListUS = [
 	{ name: "Christina Aguilera", spotifyId: "1l7ZsJRRS8wlW3WfJfPfNS" }, // Född i Staten Island, New York, USA
 	{ name: "P!nk", spotifyId: "1KCSPY1glIKqW2TotWuXOR" }, // Född i Doylestown, Pennsylvania, USA
 	{ name: "50 Cent", spotifyId: "3q7HBObVc0L8jNeTe5Gofh" }, // Född i Queens, New York, USA
-	{ name: "Jay-Z", spotifyId: "3nFk4dJfR8u6H9tMjO4m2R" }, // Född i Brooklyn, New York, USA
 	{ name: "Snoop Dogg", spotifyId: "7hJcb9fa4alzcOq3EaNPoG" }, // Född i Long Beach, Kalifornien, USA
 	{ name: "Lil Wayne", spotifyId: "55Aa2cqylxrFIXC767Z865" }, // Född i New Orleans, Louisiana, USA
 	{ name: "A$AP Rocky", spotifyId: "13ubrt8QOOCPljQ2FL1Kca" }, // Född i Harlem, New York, USA
