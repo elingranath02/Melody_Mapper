@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 
 export function SpotifyView({ model, onNewSong, play, paused}) {
     const [isPlaying, setIsPlaying] = useState(model.spotifyApi.isPlaying);
-    const [firstSong, setFirstSong] = useState(model.spotifyApi.isPlaying)
+    const [firstSong, setFirstSong] = useState(model.spotifyApi.firstSong)
 
 
     useEffect(() => {
@@ -13,6 +13,8 @@ export function SpotifyView({ model, onNewSong, play, paused}) {
         setFirstSong(model.spotifyApi.firstSong)
 
     }, [model.spotifyApi.isPlaying, model.spotifyApi.firstSong]);
+
+	console.log("FIRST SONG: ", firstSong, model.spotifyApi.firstSong);
 
     return (
         <div>

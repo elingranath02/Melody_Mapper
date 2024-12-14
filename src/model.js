@@ -150,7 +150,7 @@ export const model = observable({
 		newSong: null,
 		isActive: false,
 		isPlaying: false,
-		firstSong: false,
+		firstSong: true,
 
 		updateCurrentSpotifyId(id) {
 			this.currentSpotifyId = id;

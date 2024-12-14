@@ -225,7 +225,7 @@ const GamePresenter = observer(({ model }) => {
 				.then((response) => {
 					if (response.ok) {
 						console.log("Playback started!");
-						model.spotifyApi.firstSong = true;
+						//model.spotifyApi.firstSong = true;
 						model.spotifyApi.isPlaying = true;
 						console.log("ISPLAYING?: ", model.spotifyApi.isPlaying);
 						return fetch(
