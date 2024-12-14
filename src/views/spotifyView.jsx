@@ -1,38 +1,62 @@
-import React, { useState, useEffect } from "react";
 
-export function SpotifyView({ model, onNewSong, onHandleTogglePlay }) {
-	const [isPlaying, setIsPlaying] = useState(model.spotifyApi.isPlaying);
+import React, { useState, useEffect } from 'react';
 
-	useEffect(() => {
-		console.log("useEffect triggered");
+export function SpotifyView({ spotifyModel, onNewSong, play, paused}) {
+    const [isPlaying, setIsPlaying] = useState(spotifyModel.isPlaying);
+    const [firstSong, setFirstSong] = useState(spotifyModel.isPlaying)
 
-		setIsPlaying(model.spotifyApi.isPlaying);
-	}, [model.spotifyApi.isPlaying]);
 
-	return (
-		<div>
-			<button
-				onClick={getNewSongACB}
-				className="px-3 py-1 border border-black rounded-3xl text-4xl"
-			>
-				New song
-			</button>
-			<button
-				onClick={handleTogglePlayACB}
-				className="px-3 py-1 border border-black rounded-3xl text-4xl"
-			>
-				{isPlaying ? "Pause" : "Play"}
-			</button>
-		</div>
-	);
+    useEffect(() => {
+        console.log("useEffect triggered");
 
-	function getNewSongACB() {
-		setIsPlaying(true);
-		return onNewSong();
-	}
+        setIsPlaying(spotifyModel.isPlaying);
+        setFirstSong(spotifyModel.firstSong)
 
-	function handleTogglePlayACB() {
-		onHandleTogglePlay();
-		setIsPlaying(onHandleTogglePlay());
-	}
+    }, [spotifyModel.isPlaying, spotifyModel.firstSong]);
+
+    return (
+      <div>
+
+      {firstSong &&(
+         <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
+         Play
+          </button>
+          )}
+
+      {isPlaying &&(
+        <button onClick={pauseACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Pause
+        </button>
+      )}
+
+      {!firstSong && !isPlaying &&(
+        <button onClick={playACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Play
+        </button>
+      )}
+
+       {!firstSong && (
+            <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
+             New song
+            </button>
+          )}
+  </div>
+    );
+
+    function getNewSongACB() {
+      setIsPlaying(true)
+      console.log("Is it playing: ", isPlaying)
+      spotifyModel.firstSong = false;
+      spotifyModel.isPlaying = true;
+
+        return onNewSong();
+    }
+
+    function playACB(){
+      setIsPlaying(true)
+      return play()
+    }
+
+    function pauseACB(){
+      setIsPlaying(false)
+      return paused()
+    }
 }

@@ -7,15 +7,10 @@ import {
 	Pin,
 } from "@vis.gl/react-google-maps";
 
-export function GoogleMapsView({
-	model,
-	onSearchArtist,
-	onLogPosition,
-	paused,
-}) {
-	const startState = false;
-	const [markerPosition, setMarkerPosition] = useState(null);
-	const [markerState, setMarkerState] = useState(startState);
+export function GoogleMapsView({ startPosition, zoomLevel, onSearchArtist, onLogPosition, paused }){
+    const startState = false;
+    const [markerPosition, setMarkerPosition] = useState(null);
+    const [markerState, setMarkerState] = useState(startState);
 
 	return (
 		<APIProvider

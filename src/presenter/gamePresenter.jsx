@@ -45,11 +45,11 @@ const GamePresenter = observer(({ model }) => {
 					}
 				}
 			);
-
+   
 			model.spotifyApi.playerInstance.connect();
-		};
+		}
 
-		const script = document.createElement("script");
+    const script = document.createElement("script");
 		script.src = "https://sdk.scdn.co/spotify-player.js";
 		script.async = true;
 		document.body.appendChild(script);
@@ -61,8 +61,11 @@ const GamePresenter = observer(({ model }) => {
 
 	return <GamePresenterRender />;
 
+
+
 	function GamePresenterRender() {
 		return <div>{showSpotifyAndMap()}</div>;
+
 
 		function showSpotifyAndMap() {
 			if (model.spotifyApi.currentSpotifyId && model.spotifyApi.isActive) {
@@ -70,9 +73,10 @@ const GamePresenter = observer(({ model }) => {
 					<div>
 						<SpotifyView
 							model={model}
-							//isPlaying={model.spotifyApi.isPlaying}
+							isPlaying={model.spotifyApi.isPlaying}
 							onNewSong={getTopTracksACB}
-							onHandleTogglePlay={handleTogglePlayACB}
+              play={playACB}
+              paused={pauseACB}
 						></SpotifyView>
 						{conditionsForShowingMap()}
 					</div>
@@ -100,26 +104,35 @@ const GamePresenter = observer(({ model }) => {
 			}
 		}
 
-		function pauseACB() {
-			fetch(
-				`https://api.spotify.com/v1/me/player/pause?device_id=${model.spotifyApi.device_id}`,
-				{
-					method: "PUT",
-					headers: {
-						Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-						"Content-Type": "application/json",
-					},
-					body: JSON.stringify({
-						device_ids: [model.spotifyApi.device_id],
-						play: false,
-					}),
-				}
-			).then(() => {
-				console.log("Playback paused!");
-				model.spotifyApi.isPlaying = false;
-				console.log("ISPLAYING: ", model.spotifyApi.isPlaying);
-			});
-		}
+    function playACB() {
+    
+        spotifyModel.player.resume().then(() => {
+          console.log('Resumed!');
+          spotifyModel.isPlaying = true;
+          console.log("Play: ", spotifyModel.isPlaying)
+        });
+        }
+
+        function pauseACB() {
+      
+          fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotifyModel.device_id}`, {
+                method: "PUT",
+                headers: {
+                  Authorization: `Bearer ${spotifyModel.spotifyToken}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  device_ids: [spotifyModel.device_id],
+                  play: false,
+                })
+              }).then(() => {
+                console.log("Playback paused!");
+                console.log("FirstSong: ", spotifyModel.firstSong )
+               // spotifyModel.isPlaying = false;
+                console.log("ISPLAYING: ", spotifyModel.isPlaying)
+              });
+            }
+      
 
 		function calculateScoreACB(position) {
 			model.wikiDataApi.currentPlayerLongAndLat = position;
@@ -153,39 +166,7 @@ const GamePresenter = observer(({ model }) => {
 				model.wikiDataApi.doSearch();
 			}
 		}
-		function handleTogglePlayACB() {
-			if (!model.spotifyApi.player || !model.spotifyApi.device_id) {
-				console.error("Player or device ID is not available.");
-				return;
-			}
 
-			if (model.spotifyApi.isPlaying) {
-				fetch(
-					`https://api.spotify.com/v1/me/player/pause?device_id=${model.spotifyApi.device_id}`,
-					{
-						method: "PUT",
-						headers: {
-							Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-							"Content-Type": "application/json",
-						},
-						body: JSON.stringify({
-							device_ids: [model.spotifyApi.device_id],
-							play: false,
-						}),
-					}
-				).then(() => {
-					console.log("Playback paused!");
-					model.spotifyApi.isPlaying = false;
-					console.log("ISPLAYING: ", model.spotifyApi.isPlaying);
-				});
-			} else {
-				model.spotifyApi.player.resume().then(() => {
-					console.log("Resumed!");
-					model.spotifyApi.isPlaying = true;
-					console.log("Play: ", model.spotifyApi.isPlaying);
-				});
-			}
-		}
 
 		function getTopTracksACB() {
 			console.log("Getting top tracks");
