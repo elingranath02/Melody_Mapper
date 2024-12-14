@@ -162,7 +162,6 @@ export const artistsListSwe = [
 	{ name: "Danny Saucedo", spotifyId: "5tVyieWwN9j09jXUovK2zN" },
 	{ name: "Linnea Henriksson", spotifyId: "3IsULVZIf4iGp9ExB7yJVq" },
 	{ name: "Veronica Maggio", spotifyId: "2OIWxN9xUhgUHkeUCWCaNs" },
-	{ name: "Julia Medina", spotifyId: "2W9Bqi3EV1GXFkCOvE3oSE" },
 	{ name: "Jocke Berg", spotifyId: "5Z3qZD6rDNxloqapoa1QUC" },
 	{ name: "Loreen", spotifyId: "49aaHxvAJ0tCh0F15OnwIl" },
 	{ name: "Klara Hammarström", spotifyId: "52xiNtpaYcZ5jRQ2fqmPI6" },
@@ -197,6 +196,7 @@ export const artistsListSwe = [
 	{ name: "Miriam Bryant", spotifyId: "2zd9YxlsQvA5mkZ1NarYVQ" },
 	{ name: "Lill-Babs", spotifyId: "1YlYLkI3GlVDFSQGjMXWbt" },
 	{ name: "Sarah Klang", spotifyId: "6Pm0evhKSUGTGYDxzpGGKf" },
+	{ name: "Yung Lean", spotifyId: "67lytN32YpUxiSeWlKfHJ3" },
 ];
 
 export const artistsListUS = [

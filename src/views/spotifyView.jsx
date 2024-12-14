@@ -1,62 +1,62 @@
 
 import React, { useState, useEffect } from 'react';
 
-export function SpotifyView({ spotifyModel, onNewSong, play, paused}) {
-    const [isPlaying, setIsPlaying] = useState(spotifyModel.isPlaying);
-    const [firstSong, setFirstSong] = useState(spotifyModel.isPlaying)
+export function SpotifyView({ model, onNewSong, play, paused}) {
+    const [isPlaying, setIsPlaying] = useState(model.spotifyApi.isPlaying);
+    const [firstSong, setFirstSong] = useState(model.spotifyApi.isPlaying)
 
 
     useEffect(() => {
         console.log("useEffect triggered");
 
-        setIsPlaying(spotifyModel.isPlaying);
-        setFirstSong(spotifyModel.firstSong)
+        setIsPlaying(model.spotifyApi.isPlaying);
+        setFirstSong(model.spotifyApi.firstSong)
 
-    }, [spotifyModel.isPlaying, spotifyModel.firstSong]);
+    }, [model.spotifyApi.isPlaying, model.spotifyApi.firstSong]);
 
     return (
-      <div>
+        <div>
 
-      {firstSong &&(
-         <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-         Play
-          </button>
-          )}
-
-      {isPlaying &&(
-        <button onClick={pauseACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Pause
-        </button>
-      )}
-
-      {!firstSong && !isPlaying &&(
-        <button onClick={playACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Play
-        </button>
-      )}
-
-       {!firstSong && (
+        {firstSong &&(
             <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
-             New song
+            Play
             </button>
-          )}
-  </div>
+        )}
+
+        {isPlaying &&(
+            <button onClick={pauseACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Pause
+            </button>
+        )}
+
+        {!firstSong && !isPlaying &&(
+            <button onClick={playACB} className="px-3 py-1 border border-black rounded-3xl text-4xl" >Play
+            </button>
+        )}
+
+        {!firstSong && (
+            <button onClick={getNewSongACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">
+            New song
+            </button>
+        )}
+    </div>
     );
 
     function getNewSongACB() {
-      setIsPlaying(true)
-      console.log("Is it playing: ", isPlaying)
-      spotifyModel.firstSong = false;
-      spotifyModel.isPlaying = true;
+        setIsPlaying(true)
+        console.log("Is it playing: ", isPlaying)
+        model.spotifyApi.firstSong = false;
+        model.spotifyApi.isPlaying = true;
 
         return onNewSong();
     }
 
     function playACB(){
-      setIsPlaying(true)
-      return play()
+        setIsPlaying(true)
+        return play()
     }
 
     function pauseACB(){
-      setIsPlaying(false)
-      return paused()
+        setIsPlaying(false)
+        return paused()
     }
 }

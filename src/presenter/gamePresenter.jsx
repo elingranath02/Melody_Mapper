@@ -45,7 +45,7 @@ const GamePresenter = observer(({ model }) => {
 					}
 				}
 			);
-   
+
 			model.spotifyApi.playerInstance.connect();
 		}
 
@@ -73,10 +73,10 @@ const GamePresenter = observer(({ model }) => {
 					<div>
 						<SpotifyView
 							model={model}
-							isPlaying={model.spotifyApi.isPlaying}
+							//isPlaying={model.spotifyApi.isPlaying}
 							onNewSong={getTopTracksACB}
-              play={playACB}
-              paused={pauseACB}
+                            play={playACB}
+                            paused={pauseACB}
 						></SpotifyView>
 						{conditionsForShowingMap()}
 					</div>
@@ -106,33 +106,32 @@ const GamePresenter = observer(({ model }) => {
 
     function playACB() {
     
-        spotifyModel.player.resume().then(() => {
-          console.log('Resumed!');
-          spotifyModel.isPlaying = true;
-          console.log("Play: ", spotifyModel.isPlaying)
+        model.spotifyApi.player.resume().then(() => {
+            console.log('Resumed!');
+            model.spotifyApi.isPlaying = true;
+            console.log("Play: ", model.spotifyApi.isPlaying)
         });
         }
 
         function pauseACB() {
-      
-          fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${spotifyModel.device_id}`, {
+    
+            fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${model.spotifyApi.device_id}`, {
                 method: "PUT",
                 headers: {
-                  Authorization: `Bearer ${spotifyModel.spotifyToken}`,
-                  "Content-Type": "application/json",
+                    Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+                    "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                  device_ids: [spotifyModel.device_id],
-                  play: false,
+                    device_ids: [model.spotifyApi.device_id],
+                    play: false,
                 })
-              }).then(() => {
-                console.log("Playback paused!");
-                console.log("FirstSong: ", spotifyModel.firstSong )
-               // spotifyModel.isPlaying = false;
-                console.log("ISPLAYING: ", spotifyModel.isPlaying)
-              });
+                }).then(() => {
+                    console.log("Playback paused!");
+                    console.log("FirstSong: ", model.spotifyApi.firstSong )
+                    // model.spotifyApi.isPlaying = false;
+                    console.log("ISPLAYING: ", model.spotifyApi.isPlaying)
+                });
             }
-      
 
 		function calculateScoreACB(position) {
 			model.wikiDataApi.currentPlayerLongAndLat = position;
