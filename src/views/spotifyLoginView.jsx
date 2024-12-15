@@ -35,7 +35,7 @@ export function SpotifyLoginView({ model }) {
   return (
     <div><img
     src="https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg"
-  /><button className="px-3 py-1 border border-black rounded-3xl text-4xl">
+  /><button className="px-3 py-1 border border-black rounded-3xl text-4xl ml-40">
                     <a href={`${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type=${RESPONSE_TYPE}&scope=${SCOPE}`}>
                         Login to Spotify
                     </a></button>
