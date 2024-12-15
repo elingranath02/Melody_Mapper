@@ -64,7 +64,7 @@ const GamePresenter = observer(({ model }) => {
 
 
 	function GamePresenterRender() {
-		return <div>{showSpotifyAndMap()}</div>;
+		return <div className="bg-[#1A2B42]">{showSpotifyAndMap()}</div>;
 
     function settingFirstSong() {
       model.spotifyApi.firstSong = true;

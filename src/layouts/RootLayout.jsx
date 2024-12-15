@@ -6,19 +6,19 @@ function RootLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div>
-      <header className="my-3 mx-6">
+    <div className="">
+      <header className=" bg-[#1a7c7b] sticky top-0 z-50">
         <nav className="flex justify-between">
           {/* Navigation bar for larger screens */}
-          <div className="hidden md:flex justify-between flex-auto">
-            <div className="flex space-x-6">
+          <div className="hidden md:flex justify-between flex-auto my-3 mx-6">
+            <div className="flex space-x-6 text-white">
               <NavLink to="/">Home</NavLink>
 
               <NavLink to="/leaderboard">Leaderboard</NavLink>
               <NavLink to="/howtoplay">How To Play</NavLink>
               <NavLink to="/about">About Us</NavLink>
             </div>
-            <div className="flex space-x-6">
+            <div className="flex space-x-6 text-white">
               <NavLink to="/signin">Sign In</NavLink>
               <NavLink to="/signup">Sign Up</NavLink>
             </div>

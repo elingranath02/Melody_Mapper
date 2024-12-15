@@ -1,17 +1,77 @@
+import backgroundImage from "../img/melodyMapperBackgroundGreen.png"
+
 
 export function HomeView({ onStartGame }) {
 
   return (
-    <div className="relative w-full h-screen">
+    <div className="relative w-full h-screen bg-[#cce4c4]">
+      <div>
+        <img className="absolute z-10 w-full h-full opacity-100 object-cover" 
+        //src="https://pixabay.com/get/g9f5ffce92dbc398938729ec764a9bcce155b852cf4fc9c98f61f8066f0cc9a1a61f3449e0b44be46d335a2fd3d27b4a4_1280.png"
+        //src="https://pixabay.com/gifs/get/g9898de281255b0dbc405d9dd56c61ea6c60ca6510fe85eaf97d0a4a93ac81b84ba2e84e5ea556fb1bfdca72cf4cf1260.gif"
+        //src="https://pixabay.com/gifs/get/g289ed826b74577439298b0cca688eaa71c5c2c3b1978ed1e3d450f603aee4fc36826773dbe9326f4ab7742cb011ea3ba.gif"
+        ></img></div>
+        
+        
       <img
-        className="h-full w-full opacity-50 object-cover"
-        src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Large_World_Map_bright.jpg"
-      />
-      <div className="absolute inset-0 flex-col mt-20">
-        <h2 className="text-center text-[65px] md:text-[100px]">Melody Mapper</h2>
-        <div className="flex justify-center items-center">
-          <button onClick={playButtonPressedACB} className="px-3 py-1 border border-black rounded-3xl text-4xl">Play Now
+        className="left-[-245px] relative h-full w-10/12 opacity-100 object-cover"
+        src={backgroundImage}
+        //src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Large_World_Map_bright.jpg"
+        //src="https://cdn.pixabay.com/photo/2019/09/22/16/20/location-4496459_1280.png"
+        //src="https://cdn.pixabay.com/photo/2021/09/18/15/48/global-6635477_1280.png"
+        //src="https://pixabay.com/get/g6f803246ddd6aaaa6213ce882619650f99567517a64d9dfc5e527e3f7e157b88992e84588e1d66ee8fe7843de3a62a6a9d974bb1dd58e0427937dbdabb6b303e_1280.png"
+        //src="https://pixabay.com/get/g586d024d41c5e0036f78a98d06b5c5c9e33bdfc63492e3f32eeeb8d6f2f02a0c90731d642e83d29170ae36795da63c5c_1280.png"
+        //src="https://pixabay.com/get/g4c4b110b8a2958e5c7f4b2db4de8aaf0b25d3b238173d498d5d3e3b8d8fb53f7c35e9b76218ba03b4d30d2b121eb5e62830a8bfba84871ca04d7cc0017341f9e_1280.png"
+        //src="https://upload.wikimedia.org/wikipedia/commons/e/e1/Earth%27s_City_Lights_by_DMSP%2C_1994-1995_%28large%29.jpg"
+        //src="https://pixabay.com/get/gaa998bdc800c58750cba1a6288116e66f1fc3a992a42d5ed1614a27d84d081902e3088fd29e96a0cd25c369e59c1df3c_1280.png"
+        //src="https://cdn.pixabay.com/photo/2023/02/07/18/56/rocket-7774875_1280.png"
+        //src="https://cdn.pixabay.com/photo/2013/07/13/14/05/location-162102_1280.png"
+        />
+        
+      <div className="absolute z-20 inset-0 flex-col mt-20 ">
+        <h2 className="text-center text-[65px] font-bold md:text-[100px] text-[#0A3231]">Melody Mapper</h2>
+        <div className="flex justify-center items-center gap-x-10 mr-5">
+
+         <div className=" text-center justify-center rounded-3xl  h-96 p-5 opacity-90 bg-[#45bbc6] text-white ">
+            
+            <div className="flex flex-col items-center">
+              <div className="text-3xl">Game mode: </div>
+              <div className="text-3xl mt-1 font-bold ">SWEDEN</div>
+              <img className="h-20 w-35 mt-3" src="https://cdn.pixabay.com/photo/2013/07/13/14/17/sweden-162433_1280.png"></img>
+            </div>
+            
+              <button onClick={playButtonPressedACB} className=" text-center justify-center mt-20 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg  opacity-90 bg-[#0A3231] 
+                text-white ">
+                <div className="font-bold"> Start game </div>
+              </button>
+          </div>
+
+          <div className=" text-center justify-center rounded-3xl h-96 p-5 opacity-90 bg-[#45bbc6] text-white ">
+            <div className="flex flex-col items-center">
+
+            <div className="text-3xl">Game mode: </div>
+            <div className="text-3xl font-bold mt-1" >WORLD</div>
+            <img className="h-20 w-20 mt-3" src="https://cdn.pixabay.com/photo/2021/02/08/10/46/world-5994330_1280.png"></img>
+            </div>
+              <button onClick={playButtonPressedACB} className="text-center justify-center mt-20 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#0A3231] 
+                  text-white ">
+                  <div className="font-bold"> Start game </div>
+              </button>
+          </div>
+
+          <div className=" text-center justify-center rounded-3xl h-96 p-5 opacity-90 bg-[#45bbc6] text-white">
+
+          <div className="flex flex-col items-center">
+              <div className="text-3xl">Game mode: </div>
+              <div className="text-3xl mt-1 font-bold ">USA</div>
+              <img className="h-20 w-[120.05px] mt-3" src="https://cdn.pixabay.com/photo/2017/01/07/16/55/usa-1960922_1280.jpg"></img>
+            </div>
+          <button onClick={playButtonPressedACB} className="text-center justify-center mt-20 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#0A3231] 
+                  text-white ">
+          <div className="font-bold"> Start game </div>
           </button>
+          </div>
+          
         </div>
       </div>
     </div>
