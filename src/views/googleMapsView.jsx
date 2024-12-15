@@ -14,7 +14,7 @@ export function GoogleMapsView({ model, onSearchArtist, onLogPosition, paused })
 
 	return (
 		<APIProvider
-			/*apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"*/
+			apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"
 			onLoad={loadedACB}
 		>
 			<div style={{ height: "500px", width: "80%" }}>
