@@ -1,11 +1,10 @@
-import React from "react";
-import { useState } from "react";
 import {
-	Map,
 	APIProvider,
 	AdvancedMarker,
+	Map,
 	Pin,
 } from "@vis.gl/react-google-maps";
+import { useState } from "react";
 
 export function GoogleMapsView({ model, onSearchArtist, onLogPosition, paused }){
     const startState = false;
@@ -13,12 +12,12 @@ export function GoogleMapsView({ model, onSearchArtist, onLogPosition, paused })
     const [markerState, setMarkerState] = useState(startState);
 
 	return (
-		<div className="relative w-full h-screen bg-[#226A81] overflow-hidden">
+		<div className="relative w-full h-screen overflow-hidden">
 		<APIProvider
 			apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"
 			onLoad={loadedACB}
 		>
-			<div style={{ height: "500px", width: "80%" }}>
+			<div className="h-3/4 w-3/4 mx-auto mt-7">
 				<Map
 					defaultZoom={model.googleMapsApi.zoomLevel}
 					defaultCenter={model.googleMapsApi.startPosition}
