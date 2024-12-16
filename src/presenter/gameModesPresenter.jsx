@@ -22,35 +22,44 @@ const GameModesPresenter = observer(
 		} else {
 			return (
 				<GameModesView
-					onWorldClicked={selectWorldACB}
-					onSweClicked={selectSweACB}
-					onUsaClicked={selectUsaACB}
+					onStartClicked={startGameACB}
 				></GameModesView>
 			);
 		}
 	}
 
-	function selectWorldACB() {
+	function startGameACB(){
+
+		if(model.gameLogic.currentGameMode == 1){
+			selectSwe();
+
+		} else if(model.gameLogic.currentGameMode == 2){
+			selectWorld();
+
+		} else{
+			selectUsa();
+		}
+
+	}
+
+	function selectWorld() {
 		console.log("selected world");
 		model.googleMapsApi.startPosition = { lat: 0, lng: 0 };
 		model.googleMapsApi.zoomLevel = 2;
-		model.gameLogic.currentGameMode = 1;
 		shuffleArtistsAndIds(artistsList);
 	}
 
-	function selectSweACB() {
+	function selectSwe() {
 		console.log("selected Sweden");
 		model.googleMapsApi.startPosition = { lat: 62, lng: 16 };
 		model.googleMapsApi.zoomLevel = 4;
-		model.gameLogic.currentGameMode = 2;
 		shuffleArtistsAndIds(artistsListSwe);
 	}
 
-	function selectUsaACB() {
+	function selectUsa() {
 		console.log("selected Usa");
 		model.googleMapsApi.startPosition = { lat: 39, lng: -102 };
 		model.googleMapsApi.zoomLevel = 4;
-		model.gameLogic.currentGameMode = 3;
 		shuffleArtistsAndIds(artistsListUS);
 	}
 
