@@ -8,7 +8,8 @@ const HomePresenter = observer(
 
 	return <HomeView onStartGame={navToGameModesACB} />;
 
-	function navToGameModesACB() {
+	function navToGameModesACB(gameMode) {
+		model.gameLogic.gameMode
 		model.spotifyApi.isActive = false;
 		model.gameLogic.totalScore = null;
 		model.spotifyApi.firstSong = true;

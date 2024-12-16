@@ -45,7 +45,7 @@ export function HomeView({ onStartGame }) {
             </div>
 
             <button
-              onClick={playButtonPressedACB}
+              onClick={playButtonPressedSweACB}
               className=" text-center justify-center mt-10 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg  opacity-90 bg-[#053544] 
                  "
             >
@@ -63,7 +63,7 @@ export function HomeView({ onStartGame }) {
               ></img>
             </div>
             <button
-              onClick={playButtonPressedACB}
+              onClick={playButtonPressedWorldACB}
               className="text-center justify-center mt-[50px] px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#053544] 
                   text-white "
             >
@@ -81,7 +81,7 @@ export function HomeView({ onStartGame }) {
               ></img>
             </div>
             <button
-              onClick={playButtonPressedACB}
+              onClick={playButtonPressedUsaACB}
               className="text-center justify-center mt-10 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#053544] 
                   text-white "
             >
@@ -93,8 +93,18 @@ export function HomeView({ onStartGame }) {
     </div>
   );
 
-  function playButtonPressedACB() {
+  function playButtonPressedSweACB() {
     console.log("start game");
-    return onStartGame();
+    return onStartGame(1);
+  }
+
+  function playButtonPressedWorldACB() {
+    console.log("start game");
+    return onStartGame(2);
+  }
+
+  function playButtonPressedUsaACB() {
+    console.log("start game");
+    return onStartGame(3);
   }
 }
