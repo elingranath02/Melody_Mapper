@@ -5,14 +5,14 @@ import { GameModesView } from "@/views/gameModesView";
 import { SpotifyLoginView } from "@/views/spotifyLoginView";
 import { artistsList, artistsListSwe, artistsListUS } from "@/artistsData";
 
-const GameModesPresenter = observer(
+const LogInAndStartGamePresenter = observer(
     
-    function GameModesPresenterRender({ model }) {
+    function LogInAndStartGamePresenterRender({ model }) {
 	const navigate = useNavigate();
 
-	return <div>{showLoginOrGameModes()}</div>;
+	return <div>{showLoginOrStart()}</div>;
 
-	function showLoginOrGameModes() {
+	function showLoginOrStart() {
 		if (!model.spotifyApi.isLoggedIn) {
 			return (
 				<SpotifyLoginView
@@ -98,8 +98,8 @@ const GameModesPresenter = observer(
 		console.log("removed currentSpotifyId:", model.spotifyApi.spotifyIds);
 		model.spotifyApi.isActive = true;
 		console.log("active?", model.spotifyApi.isActive);
-		return navigate("/realgame");
+		return navigate("/game");
 	}
 });
 
-export default GameModesPresenter;
+export default LogInAndStartGamePresenter;

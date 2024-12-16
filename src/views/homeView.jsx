@@ -49,7 +49,7 @@ export function HomeView({ onStartGame }) {
               className=" text-center justify-center mt-10 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg  opacity-90 bg-[#053544] 
                  "
             >
-              <div className="font-bold"> Start game </div>
+              <div className="font-bold"> Select </div>
             </button>
           </div>
 
@@ -67,7 +67,7 @@ export function HomeView({ onStartGame }) {
               className="text-center justify-center mt-[50px] px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#053544] 
                   text-white "
             >
-              <div className="font-bold"> Start game </div>
+              <div className="font-bold"> Select</div>
             </button>
           </div>
 
@@ -85,7 +85,7 @@ export function HomeView({ onStartGame }) {
               className="text-center justify-center mt-10 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#053544] 
                   text-white "
             >
-              <div className="font-bold"> Start game </div>
+              <div className="font-bold"> Select </div>
             </button>
           </div>
         </div>

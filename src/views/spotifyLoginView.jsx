@@ -32,6 +32,7 @@ export function SpotifyLoginView({ model }) {
   }, []);
 
     return (
+      <div className="relative w-full h-screen bg-[#226A81] overflow-hidden">
       <div className="flex items-center justify-center space-x-4">
         <img
           src="https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg"
@@ -46,6 +47,7 @@ export function SpotifyLoginView({ model }) {
             Login to Spotify
           </a>
         </button>
+      </div>
       </div>
     );
   }

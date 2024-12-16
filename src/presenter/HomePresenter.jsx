@@ -13,7 +13,7 @@ const HomePresenter = observer(
 		model.spotifyApi.isActive = false;
 		model.gameLogic.totalScore = null;
 		model.spotifyApi.firstSong = true;
-		navigate("/game");
+		navigate("/loginandstart");
 
 		/*if(!model.accessToken){
 			navigate("/signin");
