@@ -1,20 +1,21 @@
-import backgroundImage from "../img/melodyMapperBackgroundGreen.png"
-
+import backgroundImage from "../img/melodyMapperBackgroundBlaNew.png";
+import backgroundImage2 from "../img/marker.png";
 
 export function HomeView({ onStartGame }) {
-
   return (
-    <div className="relative w-full h-screen bg-[#cce4c4]">
+    <div className="relative w-full h-screen bg-[#226A81] overflow-hidden">
       <div>
-        <img className="absolute z-10 w-full h-full opacity-100 object-cover" 
-        //src="https://pixabay.com/get/g9f5ffce92dbc398938729ec764a9bcce155b852cf4fc9c98f61f8066f0cc9a1a61f3449e0b44be46d335a2fd3d27b4a4_1280.png"
-        //src="https://pixabay.com/gifs/get/g9898de281255b0dbc405d9dd56c61ea6c60ca6510fe85eaf97d0a4a93ac81b84ba2e84e5ea556fb1bfdca72cf4cf1260.gif"
-        //src="https://pixabay.com/gifs/get/g289ed826b74577439298b0cca688eaa71c5c2c3b1978ed1e3d450f603aee4fc36826773dbe9326f4ab7742cb011ea3ba.gif"
-        ></img></div>
-        
-        
+        <img
+          className="absolute z-10 w-[300px] right-[75px] top-[185px] opacity-100 "
+          src={backgroundImage2}
+          //src="https://pixabay.com/get/g9f5ffce92dbc398938729ec764a9bcce155b852cf4fc9c98f61f8066f0cc9a1a61f3449e0b44be46d335a2fd3d27b4a4_1280.png"
+          //src="https://pixabay.com/gifs/get/g9898de281255b0dbc405d9dd56c61ea6c60ca6510fe85eaf97d0a4a93ac81b84ba2e84e5ea556fb1bfdca72cf4cf1260.gif"
+          //src="https://pixabay.com/gifs/get/g289ed826b74577439298b0cca688eaa71c5c2c3b1978ed1e3d450f603aee4fc36826773dbe9326f4ab7742cb011ea3ba.gif"
+        ></img>
+      </div>
+
       <img
-        className="left-[-245px] relative h-full w-10/12 opacity-100 object-cover"
+        className="left-[-120px] relative h-full w-auto top-4  opacity-100 object-cover"
         src={backgroundImage}
         //src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Large_World_Map_bright.jpg"
         //src="https://cdn.pixabay.com/photo/2019/09/22/16/20/location-4496459_1280.png"
@@ -26,59 +27,74 @@ export function HomeView({ onStartGame }) {
         //src="https://pixabay.com/get/gaa998bdc800c58750cba1a6288116e66f1fc3a992a42d5ed1614a27d84d081902e3088fd29e96a0cd25c369e59c1df3c_1280.png"
         //src="https://cdn.pixabay.com/photo/2023/02/07/18/56/rocket-7774875_1280.png"
         //src="https://cdn.pixabay.com/photo/2013/07/13/14/05/location-162102_1280.png"
-        />
-        
-      <div className="absolute z-20 inset-0 flex-col mt-20 ">
-        <h2 className="text-center text-[65px] font-bold md:text-[100px] text-[#0A3231]">Melody Mapper</h2>
-        <div className="flex justify-center items-center gap-x-10 mr-5">
+      />
 
-         <div className=" text-center justify-center rounded-3xl  h-96 p-5 opacity-90 bg-[#45bbc6] text-white ">
-            
+      <div className="absolute z-20 inset-0 flex-col my-16">
+        <h2 className="text-center text-[65px] font-bold md:text-[100px] text-white cormorant-garamond-regular">
+          Melody Mapper
+        </h2>
+        <div className="flex justify-center items-center gap-x-10">
+          <div className=" text-center justify-center rounded-3xl mt-9  h-80 p-5 opacity-100 bg-[#86B8C7] text-white shadow-2xl">
             <div className="flex flex-col items-center">
               <div className="text-3xl">Game mode: </div>
               <div className="text-3xl mt-1 font-bold ">SWEDEN</div>
-              <img className="h-20 w-35 mt-3" src="https://cdn.pixabay.com/photo/2013/07/13/14/17/sweden-162433_1280.png"></img>
+              <img
+                className="h-20 w-35 mt-3"
+                src="https://cdn.pixabay.com/photo/2013/07/13/14/17/sweden-162433_1280.png"
+              ></img>
             </div>
-            
-              <button onClick={playButtonPressedACB} className=" text-center justify-center mt-20 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg  opacity-90 bg-[#0A3231] 
-                text-white ">
-                <div className="font-bold"> Start game </div>
-              </button>
+
+            <button
+              onClick={playButtonPressedACB}
+              className=" text-center justify-center mt-10 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg  opacity-90 bg-[#053544] 
+                 "
+            >
+              <div className="font-bold"> Start game </div>
+            </button>
           </div>
 
-          <div className=" text-center justify-center rounded-3xl h-96 p-5 opacity-90 bg-[#45bbc6] text-white ">
+          <div className=" text-center justify-center rounded-3xl mt-9 h-[345px] p-5 opacity-100 bg-[#86B8C7] text-white ">
             <div className="flex flex-col items-center">
-
-            <div className="text-3xl">Game mode: </div>
-            <div className="text-3xl font-bold mt-1" >WORLD</div>
-            <img className="h-20 w-20 mt-3" src="https://cdn.pixabay.com/photo/2021/02/08/10/46/world-5994330_1280.png"></img>
+              <div className="text-3xl">Game mode: </div>
+              <div className="text-3xl font-bold mt-1">WORLD</div>
+              <img
+                className="h-20 w-20 mt-3"
+                src="https://cdn.pixabay.com/photo/2021/02/08/10/46/world-5994330_1280.png"
+              ></img>
             </div>
-              <button onClick={playButtonPressedACB} className="text-center justify-center mt-20 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#0A3231] 
-                  text-white ">
-                  <div className="font-bold"> Start game </div>
-              </button>
+            <button
+              onClick={playButtonPressedACB}
+              className="text-center justify-center mt-[50px] px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#053544] 
+                  text-white "
+            >
+              <div className="font-bold"> Start game </div>
+            </button>
           </div>
 
-          <div className=" text-center justify-center rounded-3xl h-96 p-5 opacity-90 bg-[#45bbc6] text-white">
-
-          <div className="flex flex-col items-center">
+          <div className=" text-center justify-center rounded-3xl mt-9 h-80 p-5 opacity-100 bg-[#86B8C7] text-white">
+            <div className="flex flex-col items-center">
               <div className="text-3xl">Game mode: </div>
               <div className="text-3xl mt-1 font-bold ">USA</div>
-              <img className="h-20 w-[120.05px] mt-3" src="https://cdn.pixabay.com/photo/2017/01/07/16/55/usa-1960922_1280.jpg"></img>
+              <img
+                className="h-20 w-[120.05px] mt-3"
+                src="https://cdn.pixabay.com/photo/2017/01/07/16/55/usa-1960922_1280.jpg"
+              ></img>
             </div>
-          <button onClick={playButtonPressedACB} className="text-center justify-center mt-20 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#0A3231] 
-                  text-white ">
-          <div className="font-bold"> Start game </div>
-          </button>
+            <button
+              onClick={playButtonPressedACB}
+              className="text-center justify-center mt-10 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#053544] 
+                  text-white "
+            >
+              <div className="font-bold"> Start game </div>
+            </button>
           </div>
-          
         </div>
       </div>
     </div>
   );
 
-  function playButtonPressedACB(){
+  function playButtonPressedACB() {
     console.log("start game");
-    return onStartGame()
+    return onStartGame();
   }
 }

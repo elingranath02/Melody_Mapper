@@ -7,7 +7,7 @@ function RootLayout() {
 
   return (
     <div className="">
-      <header className=" bg-[#1a7c7b] sticky top-0 z-50">
+      <header className=" bg-[#488CA0] sticky top-0 z-50">
         <nav className="flex justify-between">
           {/* Navigation bar for larger screens */}
           <div className="hidden md:flex justify-between flex-auto my-3 mx-6">
