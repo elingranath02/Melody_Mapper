@@ -44,6 +44,14 @@ const router = createBrowserRouter(
 				path="game"
 				element={<GameModesPresenter model={reactiveModel} />}
 			/>
+			<Route
+				path="worldLeaderboard"
+				element={<LeaderboardPresenter view="world"/>}
+			/>
+			<Route
+				path="USALeaderboard"
+				element={<LeaderboardPresenter view="USA"/>}
+			/>
 		</Route>
 	)
 );
