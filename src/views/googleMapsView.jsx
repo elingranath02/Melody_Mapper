@@ -36,7 +36,7 @@ export function GoogleMapsView({ model, onSearchArtist, onLogPosition, paused })
 			</div>
 			<button
 				onClick={logPositionACB}
-				className="px-3 py-1 border border-black rounded-3xl text-4xl"
+				className="px-3 py-1 border border-black rounded-3xl text-4xl ml-96"
 			>
 				End
 			</button>
