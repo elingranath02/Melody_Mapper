@@ -1,3 +1,5 @@
+import test from "./img/IMG_8359.png"
+
 export const aboutData = [
   {
     id: 1,
@@ -26,8 +28,7 @@ export const aboutData = [
   {
     id: 4,
     name: "Emma Lindblom",
-    imgSource:
-      "https://upload.wikimedia.org/wikipedia/commons/a/af/Basic_square.svg",
+    imgSource: test,
     git: "https://github.com/emmalindblm",
     linkedIn: "www.linkedin.com/in/emma-lindblom-1b2ab01b4",
   },

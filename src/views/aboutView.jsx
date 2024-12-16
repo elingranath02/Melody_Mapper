@@ -13,8 +13,9 @@ export function AboutView() {
           <PopoverTrigger>
             <img
               src={person.imgSource}
-              className="mt-4 rounded-full md:h-72 h-auto w-auto mx-auto hover:shadow-lg"
+              className="mt-4 rounded-full object-cover object-top md:h-72 h-72 w-72 mx-auto hover:scale-110 bg-white"
             />
+
             <p className="text-center md:mt-3 text-4xl mb-20 mx-auto">
               {person.name}
             </p>
@@ -32,19 +33,16 @@ export function AboutView() {
                 </a>
               </div>
               {/* LinkedIn icon */}
-             
 
-                <div className="flex flex-row ml-0">
+              <div className="flex flex-row ml-0">
                 <img
-                src="https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg"
-                className="w-7 h-7 mx-3"
+                  src="https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg"
+                  className="w-7 h-7 mx-3"
                 ></img>
                 <a href={person.linkedIn} target="_blank" className="underline">
-                LinkedIn
+                  LinkedIn
                 </a>
-                </div>
-              
-              
+              </div>
             </div>
           </PopoverContent>
         </Popover>
@@ -53,16 +51,13 @@ export function AboutView() {
   }
 
   return (
-    <div className="bg-[#1A2B42]">
+    <div className="bg-[#226A81]">
       <h2 className="text-center text-[85px] text-white">About us</h2>
       <div className="md:px-11 mx-4 text-center text-2xl text-white">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-        occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-        mollit anim id est laborum.
+        Melody Mapper has been created as a project in the course "Interaction
+        Programming and the Dynamic Web, DH2642" at KTH Royal Institute of
+        Technology. All four members study the second year of Degree programme
+        in Computer Engineering.
       </div>
       <div className="flex justify-center md:mt-14 flex-col md:flex-row md:flex-wrap items-center text-white">
         {aboutData.map(personLineUpCB)}
