@@ -25,10 +25,10 @@ export function HowToPlayView() {
                   <CardTitle>
                     <img
                       src={howToPlayData.img}
-                      className="mx-auto my-10 md:w-36 md:h-36 w-44 h-44 rounded-full "
+                      className="mx-auto my-10 md:w-32 md:h-32 w-44 h-44 rounded-full object-cover "
                     ></img>
                   </CardTitle>
-                  <CardContent className="text-3xl md:text-base text-white">
+                  <CardContent className="text-2xl text-white">
                     <span>{howToPlayData.description}</span>
                   </CardContent>
                   <CardFooter className="text-2xl md:text-base font-bold text-white">

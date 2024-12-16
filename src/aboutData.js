@@ -1,11 +1,11 @@
-import test from "./img/IMG_8359.png"
+import emma from "./img/emma.png";
+import simon from "./img/simon.png";
 
 export const aboutData = [
   {
     id: 1,
     name: "Simon Carlsson",
-    imgSource:
-      "https://upload.wikimedia.org/wikipedia/commons/a/af/Basic_square.svg",
+    imgSource: simon,
     git: "https://github.com/SiCarlsson",
     linkedIn: "https://www.linkedin.com/in/simonalexcarlsson/",
   },
@@ -28,7 +28,7 @@ export const aboutData = [
   {
     id: 4,
     name: "Emma Lindblom",
-    imgSource: test,
+    imgSource: emma,
     git: "https://github.com/emmalindblm",
     linkedIn: "www.linkedin.com/in/emma-lindblom-1b2ab01b4",
   },
