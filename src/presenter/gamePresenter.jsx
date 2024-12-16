@@ -64,17 +64,13 @@ const GamePresenter = observer(({ model }) => {
 
 
 	function GamePresenterRender() {
-		return <div className="bg-[#1A2B42]">{showSpotifyAndMap()}</div>;
-
-    function settingFirstSong() {
-      model.spotifyApi.firstSong = true;
-    }
+		return <div className="bg-[#226A81]">{showSpotifyAndMap()}</div>;
 
 
 		function showSpotifyAndMap() {
 			if (model.spotifyApi.currentSpotifyId && model.spotifyApi.isActive) {
 				return (
-					<div>
+					<div>{conditionsForShowingMap()}
 						<SpotifyView
 							model={model}
 							//isPlaying={model.spotifyApi.isPlaying}
@@ -82,7 +78,6 @@ const GamePresenter = observer(({ model }) => {
                             play={playACB}
                             paused={pauseACB}
 						></SpotifyView>
-						{conditionsForShowingMap()}
 					</div>
 				);
 			} else return <img src="https://i.gifer.com/ZC9Y.gif" />;
