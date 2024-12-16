@@ -33,7 +33,7 @@ export function AboutView() {
                 </a>
               </div>
               {/* LinkedIn icon */}
-
+              {person.linkedIn && (
               <div className="flex flex-row ml-0">
                 <img
                   src="https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg"
@@ -43,6 +43,7 @@ export function AboutView() {
                   LinkedIn
                 </a>
               </div>
+              )}
             </div>
           </PopoverContent>
         </Popover>
