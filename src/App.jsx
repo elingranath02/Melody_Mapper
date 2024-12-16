@@ -19,7 +19,7 @@ import LogInAndStartGamePresenter from "./presenter/logInAndStartGamePresenter";
 // Layout
 import RootLayout from "./layouts/RootLayout";
 import { model } from "./model";
-import { observable } from "mobx./presenter/logInAndStartGamePresenter
+import { observable } from "mobx";
 
 const reactiveModel = observable(model);
 
@@ -41,8 +41,8 @@ const router = createBrowserRouter(
 				element={<ResultPresenter model={reactiveModel} />}
 			/>
 			<Route
-				path="spotifyLogin"
-				elemenloginandstartStartGamePresenter model={reactiveModel} />}
+				path="loginandstart"
+				element={<LogInAndStartGamePresenter model={reactiveModel} />}
 			/>
 		</Route>
 	)

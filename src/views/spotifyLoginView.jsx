@@ -33,20 +33,22 @@ export function SpotifyLoginView({ model }) {
 
     return (
       <div className="relative w-full h-screen bg-[#226A81] overflow-hidden">
-      <div className="flex items-center justify-center space-x-4">
+      <div className="place-items-center">
         <img
           src="https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg"
           alt="Spotify Logo"
-          className="h-12"
+          className=" mt-28 "
         />
-        <button className="px-3 py-1 border border-black rounded-3xl text-xl">
-          <a
-            href={`${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type=${RESPONSE_TYPE}&scope=${SCOPE}`}
-            className="text-xl"
-          >
-            Login to Spotify
-          </a>
+        <div className="place-items-center"> 
+          <button className="px-3 py-1 border border-4 border-[#1DB954] rounded-3xl text-xl  ml-56 text-[#1DB954] ">
+            <a
+              href={`${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type=${RESPONSE_TYPE}&scope=${SCOPE}`}
+              className="text-3xl bold"
+            >
+              Login to Spotify
+            </a>
         </button>
+        </div>
       </div>
       </div>
     );

@@ -1,12 +1,13 @@
 import backgroundImage from "../img/melodyMapperBackgroundBlaNew.png";
 import backgroundImage2 from "../img/marker.png";
+import markerGreen from "../img/markergreen.png"
 
 export function HomeView({ onStartGame }) {
   return (
-    <div className="relative w-full h-screen bg-[#226A81] overflow-hidden">
+    <div className="relative w-full h-screen bg-[#226A81] overflow-scroll">
       <div>
         <img
-          className="absolute z-10 w-[300px] right-[75px] top-[185px] opacity-100 "
+          className="absolute z-10 w-[250px] right-[75px] top-[210px] opacity-100 "
           src={backgroundImage2}
           //src="https://pixabay.com/get/g9f5ffce92dbc398938729ec764a9bcce155b852cf4fc9c98f61f8066f0cc9a1a61f3449e0b44be46d335a2fd3d27b4a4_1280.png"
           //src="https://pixabay.com/gifs/get/g9898de281255b0dbc405d9dd56c61ea6c60ca6510fe85eaf97d0a4a93ac81b84ba2e84e5ea556fb1bfdca72cf4cf1260.gif"
@@ -15,7 +16,9 @@ export function HomeView({ onStartGame }) {
       </div>
 
       <img
-        className="left-[-120px] relative h-full w-auto top-4  opacity-100 object-cover"
+      className="left-[-80px] relative h-full w-6/12 top-20  opacity-100 object-cover"
+        //className="w-[300px] relative h-auto mt-32 right-[-80px] opacity-100 object-cover"
+        //src={markerGreen}
         src={backgroundImage}
         //src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Large_World_Map_bright.jpg"
         //src="https://cdn.pixabay.com/photo/2019/09/22/16/20/location-4496459_1280.png"
@@ -30,33 +33,33 @@ export function HomeView({ onStartGame }) {
       />
 
       <div className="absolute z-20 inset-0 flex-col my-16">
-        <h2 className="text-center text-[65px] font-bold md:text-[100px] text-white cormorant-garamond-regular">
+        <h2 className="text-center text-[65px] font-bold md:text-[100px] text-white montserrat">
           Melody Mapper
         </h2>
         <div className="flex justify-center items-center gap-x-10">
-          <div className=" text-center justify-center rounded-3xl mt-9  h-80 p-5 opacity-100 bg-[#86B8C7] text-white shadow-2xl">
+          <div className=" text-center justify-center rounded-3xl mt-9 w-[173px]   h-64  opacity-100 bg-[#86B8C7] text-white shadow-2xl">
             <div className="flex flex-col items-center">
-              <div className="text-3xl">Game mode: </div>
-              <div className="text-3xl mt-1 font-bold ">SWEDEN</div>
+              <div className="text-l mt-6">Game mode: </div>
+              <div className="text-3xl mt-1 font-bold montserrat">SWEDEN</div>
               <img
-                className="h-20 w-35 mt-3"
+                className="h-14 w-[90px] mt-3"
                 src="https://cdn.pixabay.com/photo/2013/07/13/14/17/sweden-162433_1280.png"
               ></img>
             </div>
 
             <button
               onClick={playButtonPressedSweACB}
-              className=" text-center justify-center mt-10 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg  opacity-90 bg-[#053544] 
-                 "
+              className=" text-center justify-center mt-5 px-9 py-2 hover:scale-125 transition-transform  rounded-3xl text-lg  opacity-90 bg-[#053544] 
+              "
             >
-              <div className="font-bold"> Select </div>
+              <div className="font-bold montserrat"> Select </div>
             </button>
           </div>
 
-          <div className=" text-center justify-center rounded-3xl mt-9 h-[345px] p-5 opacity-100 bg-[#86B8C7] text-white ">
+          <div className=" text-center justify-center rounded-3xl mt-9 h-[290px] p-9 opacity-100 bg-[#86B8C7] text-white ">
             <div className="flex flex-col items-center">
-              <div className="text-3xl">Game mode: </div>
-              <div className="text-3xl font-bold mt-1">WORLD</div>
+              <div className="text-l ">Game mode: </div>
+              <div className="text-3xl font-bold mt-1 montserrat">WORLD</div>
               <img
                 className="h-20 w-20 mt-3"
                 src="https://cdn.pixabay.com/photo/2021/02/08/10/46/world-5994330_1280.png"
@@ -64,28 +67,28 @@ export function HomeView({ onStartGame }) {
             </div>
             <button
               onClick={playButtonPressedWorldACB}
-              className="text-center justify-center mt-[50px] px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#053544] 
+              className="text-center justify-center mt-[25px] px-9 py-2 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
                   text-white "
             >
-              <div className="font-bold"> Select</div>
+              <div className="font-bold montserrat"> Select</div>
             </button>
           </div>
 
-          <div className=" text-center justify-center rounded-3xl mt-9 h-80 p-5 opacity-100 bg-[#86B8C7] text-white">
-            <div className="flex flex-col items-center">
-              <div className="text-3xl">Game mode: </div>
-              <div className="text-3xl mt-1 font-bold ">USA</div>
+          <div className=" text-center justify-center rounded-3xl mt-9 h-64 p-6 opacity-100 bg-[#86B8C7] text-white ">
+            <div className=" flex flex-col items-center">
+              <div className="text-l ">Game mode: </div>
+              <div className="text-3xl mt-1 font-bold montserrat">USA</div>
               <img
-                className="h-20 w-[120.05px] mt-3"
+                className="h-14 w-[90px] mt-2"
                 src="https://cdn.pixabay.com/photo/2017/01/07/16/55/usa-1960922_1280.jpg"
               ></img>
             </div>
             <button
               onClick={playButtonPressedUsaACB}
-              className="text-center justify-center mt-10 px-3 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#053544] 
+              className="text-center justify-center mt-5 px-9 py-2 hover:scale-125 transition-transform  rounded-3xl text-lg opacity-90 bg-[#053544] 
                   text-white "
             >
-              <div className="font-bold"> Select </div>
+              <div className="font-bold montserrat"> Select </div>
             </button>
           </div>
         </div>

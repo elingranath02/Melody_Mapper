@@ -13,6 +13,7 @@ export function GoogleMapsView({ model, onSearchArtist, onLogPosition, paused })
     const [markerState, setMarkerState] = useState(startState);
 
 	return (
+		<div className="relative w-full h-screen bg-[#226A81] overflow-hidden">
 		<APIProvider
 			apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"
 			onLoad={loadedACB}
@@ -40,6 +41,7 @@ export function GoogleMapsView({ model, onSearchArtist, onLogPosition, paused })
 				End
 			</button>
 		</APIProvider>
+		</div>
 	);
 
 	/*export function GoogleMapsView() {

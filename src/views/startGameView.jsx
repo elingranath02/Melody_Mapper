@@ -1,4 +1,4 @@
-export function GameModesView({ onStartClicked }) {
+export function StartGameView({ onStartClicked }) {
 	return (
 		<div>
 			<button

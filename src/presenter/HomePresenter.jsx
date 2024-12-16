@@ -9,16 +9,18 @@ const HomePresenter = observer(
 	return <HomeView onStartGame={navToGameModesACB} />;
 
 	function navToGameModesACB(gameMode) {
+		console.log("gamemode in home:", gameMode);
+		localStorage.setItem("gameMode", gameMode);
 		model.gameLogic.currentGameMode = gameMode;
 		model.spotifyApi.isActive = false;
 		model.gameLogic.totalScore = null;
 		model.spotifyApi.firstSong = true;
-		navigate("/loginandstart");
+		return navigate("/loginandstart");
 
 		/*if(!model.accessToken){
 			navigate("/signin");
 		} else{
-			navigate("/game");
+			navigate("/loginandstart");
 		}*/
 	}
 });

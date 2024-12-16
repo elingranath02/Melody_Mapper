@@ -1,7 +1,7 @@
 import { observer } from "mobx-react-lite";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import React from "react";
-import { GameModesView } from "@/views/gameModesView";
+import { StartGameView } from "@/views/startGameView.jsx";
 import { SpotifyLoginView } from "@/views/spotifyLoginView";
 import { artistsList, artistsListSwe, artistsListUS } from "@/artistsData";
 
@@ -21,32 +21,26 @@ const LogInAndStartGamePresenter = observer(
 			);
 		} else {
 			return (
-				<GameModesView
+				<StartGameView
 					onStartClicked={startGameACB}
-				></GameModesView>
+				></StartGameView>
 			);
 		}
 	}
 
 	function startGameACB(){
+		const gameMode = localStorage.getItem('gameMode');
+		console.log("gamemode in start:", gameMode);
 
-		if(model.gameLogic.currentGameMode == 1){
+		if(gameMode == 1){
 			selectSwe();
 
-		} else if(model.gameLogic.currentGameMode == 2){
+		} else if(gameMode == 2){
 			selectWorld();
 
-		} else{
+		} else if(gameMode == 3){
 			selectUsa();
-		}
-
-	}
-
-	function selectWorld() {
-		console.log("selected world");
-		model.googleMapsApi.startPosition = { lat: 0, lng: 0 };
-		model.googleMapsApi.zoomLevel = 2;
-		shuffleArtistsAndIds(artistsList);
+		}else return navigate('/');
 	}
 
 	function selectSwe() {
@@ -54,6 +48,13 @@ const LogInAndStartGamePresenter = observer(
 		model.googleMapsApi.startPosition = { lat: 62, lng: 16 };
 		model.googleMapsApi.zoomLevel = 4;
 		shuffleArtistsAndIds(artistsListSwe);
+	}
+
+	function selectWorld() {
+		console.log("selected world");
+		model.googleMapsApi.startPosition = { lat: 0, lng: 0 };
+		model.googleMapsApi.zoomLevel = 2;
+		shuffleArtistsAndIds(artistsList);
 	}
 
 	function selectUsa() {

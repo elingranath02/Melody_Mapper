@@ -39,7 +39,7 @@ const ResultPresenter = observer(function ResultPresenterRender({ model }) {
 			setFinalResult(true);
 			model.spotifyApi.isActive = false;
 		} else {
-			navigate("/realgame");
+			navigate("/game");
 		}
 	}
 
