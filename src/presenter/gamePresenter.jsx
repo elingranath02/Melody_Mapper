@@ -70,14 +70,16 @@ const GamePresenter = observer(({ model }) => {
 		function showSpotifyAndMap() {
 			if (model.spotifyApi.currentSpotifyId && model.spotifyApi.isActive) {
 				return (
-					<div>{conditionsForShowingMap()}
+					<div className="flex flex-col items-center">
+						<div className="w-full flex justify-between mt-4 px-8">
 						<SpotifyView
 							model={model}
 							//isPlaying={model.spotifyApi.isPlaying}
 							onNewSong={getTopTracksACB}
                             play={playACB}
                             paused={pauseACB}
-						></SpotifyView>
+						></SpotifyView>{conditionsForShowingMap()}
+						</div>
 					</div>
 				);
 			} else return <img src="https://i.gifer.com/ZC9Y.gif" />;

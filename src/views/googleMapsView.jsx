@@ -33,12 +33,16 @@ export function GoogleMapsView({ model, onSearchArtist, onLogPosition, paused })
 					{showMarker(markerState)}
 				</Map>
 			</div>
+			<div className="fixed bottom-0 right-0 w-full z-10">
+			<div className="relative z-0 flex justify-end p-4">
 			<button
 				onClick={logPositionACB}
-				className="px-3 py-1 border border-black rounded-3xl text-4xl ml-96"
+				className="px-3 py-1 border border-white rounded-3xl text-white text-4xl mr-8"
 			>
 				End
 			</button>
+			</div>
+			</div>
 		</APIProvider>
 		</div>
 	);
