@@ -273,4 +273,5 @@ export const artistsListUS = [
 	{ name: "Lil Wayne", spotifyId: "55Aa2cqylxrFIXC767Z865" }, // Född i New Orleans, Louisiana, USA
 	{ name: "A$AP Rocky", spotifyId: "13ubrt8QOOCPljQ2FL1Kca" }, // Född i Harlem, New York, USA
 	{ name: "Lionel Richie", spotifyId: "3gMaNLQm7D9MornNILzdSl" }, // Född i Tuskegee, Alabama, USA
+	{ name: "Lady Gaga", spotifyId: "1HY2Jd0NmPuamShAr6KMms" },
 ];
