@@ -25,24 +25,28 @@
 }
 
 
-.typewriter h1, .typewriter2 h1, .typewriter3 h1 {
+.typewriter h1, .typewriter2 h1, .typewriter3 h1, .typewriter4 h1 {
   overflow: hidden; 
-  border-right: .15em solid #1DB954; 
+  border-right: .15em solid white; 
   white-space: nowrap; 
   margin: 0 auto; 
   letter-spacing: .15em;
   opacity: 0; 
-  animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+  animation: typing 2s steps(40, end), blink-caret .75s step-end infinite;
   animation-fill-mode: forwards; 
 }
 
 
 .typewriter2 h1 {
-  animation-delay: 5s; 
+  animation-delay: 1s; 
 }
 
 .typewriter3 h1 {
-  animation-delay: 10s;
+  animation-delay: 3s;
+}
+
+.typewriter4 h1 {
+  animation-delay: 5s; 
 }
 
 /* Typwriter-effekt */
@@ -57,7 +61,7 @@
     border-color: transparent; 
   }
   100% {
-    border-color: #053544; 
+    border-color: white; 
   }
   100% {
     border-color: transparent; 

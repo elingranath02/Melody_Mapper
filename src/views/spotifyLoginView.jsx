@@ -1,6 +1,11 @@
 import React, { useEffect } from "react";
-import { AUTH_ENDPOINT, CLIENT_ID, REDIRECT_URI, RESPONSE_TYPE, SCOPE } from "@/spotifyConfig";
-
+import {
+  AUTH_ENDPOINT,
+  CLIENT_ID,
+  REDIRECT_URI,
+  RESPONSE_TYPE,
+  SCOPE,
+} from "@/spotifyConfig";
 
 export function SpotifyLoginView({ model }) {
   const getTokenFromUrl = () => {
@@ -18,38 +23,37 @@ export function SpotifyLoginView({ model }) {
     const spotifyT = getTokenFromUrl().access_token;
     window.location.hash = "";
     console.log("spotify T", spotifyT);
-    console.log("spot id", model.spotifyApi.currentSpotifyId)
+    console.log("spot id", model.spotifyApi.currentSpotifyId);
 
-    if(spotifyT){
-      console.log("spooooot id", model.spotifyApi.currentSpotifyId)
-        model.spotifyApi.updateSpotifyToken(spotifyT);
-        console.log("updated token:", model.spotifyApi.spotifyToken);
-        model.spotifyApi.updateIsLoggedIn(true);
-        console.log("isLoggedIn:", model.spotifyApi.isLoggedIn);
-        console.log("cur spot id", model.spotifyApi.currentSpotifyId);
+    if (spotifyT) {
+      console.log("spooooot id", model.spotifyApi.currentSpotifyId);
+      model.spotifyApi.updateSpotifyToken(spotifyT);
+      console.log("updated token:", model.spotifyApi.spotifyToken);
+      model.spotifyApi.updateIsLoggedIn(true);
+      console.log("isLoggedIn:", model.spotifyApi.isLoggedIn);
+      console.log("cur spot id", model.spotifyApi.currentSpotifyId);
     }
-  
   }, []);
 
-    return (
-      <div className="relative w-full h-screen bg-[#226A81] overflow-hidden">
-      <div className="place-items-center">
+  return (
+    <div className="relative w-full h-screen bg-[#226A81] overflow-hidden place-items-center justify-center">
+      <div className="place-items-center justify-center flex-auto mt-48">
         <img
           src="https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg"
           alt="Spotify Logo"
-          className=" mt-28 "
+          className=" "
         />
-        <div className="place-items-center"> 
-          <button className="px-3 py-1 border border-4 border-[#1DB954] rounded-3xl text-xl  ml-56 text-[#1DB954] ">
+        <div className="">
+          <button className="px-3 py-1 border border-4 border-[#1DB954] rounded-3xl text-xl  ml-56 text-[#1DB954] place-items-center ">
             <a
               href={`${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type=${RESPONSE_TYPE}&scope=${SCOPE}`}
               className="text-3xl bold"
             >
               Login to Spotify
             </a>
-        </button>
+          </button>
         </div>
       </div>
-      </div>
-    );
-  }
+    </div>
+  );
+}
