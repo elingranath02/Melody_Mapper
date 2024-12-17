@@ -10,7 +10,7 @@ const ResultPresenter = observer(function ResultPresenterRender({ model }) {
 
 	if (!finalResult) {
 		return (
-			<div className="bg-[#226A81] relative w-full h-screen overflow-hidden"><ResultView model={model} getNewSong={nextArtistAndIdACB}></ResultView></div>
+			<div className="bg-[#226A81] relative w-full h-screen overflow-hidden"><ResultView model={model} getNewSong={nextArtistAndIdACB} onClose={navToHomeACB}></ResultView></div>
 		);
 	} else if (finalResult) {
 		return (
@@ -37,6 +37,10 @@ const ResultPresenter = observer(function ResultPresenterRender({ model }) {
 
 	function navToLeaderboardACB() {
 		navigate("/leaderboard");
+	}
+
+	function navToHomeACB(){
+		navigate("/");
 	}
 });
 

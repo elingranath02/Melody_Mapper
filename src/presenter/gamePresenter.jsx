@@ -94,6 +94,7 @@ const GamePresenter = observer(({ model }) => {
             onLogPosition={calculateScoreACB}
             paused={pauseACB}
             model={model}
+			onClose={navToHomeACB}
             //startPosition={model.googleMapsApi.startPosition}
             //zoomLevel={model.googleMapsApi.zoomLevel}
           />
@@ -165,6 +166,10 @@ const GamePresenter = observer(({ model }) => {
         model.wikiDataApi.doSearch();
       }
     }
+
+	function navToHomeACB(){
+		return navigate('/');
+	}
 
 		function getTopTracksACB() {
 			console.log("Getting top tracks");
