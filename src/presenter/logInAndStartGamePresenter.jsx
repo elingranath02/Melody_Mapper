@@ -45,55 +45,33 @@ const LogInAndStartGamePresenter = observer(
 
 	function selectSwe() {
 		console.log("selected Sweden");
+		model.gameLogic.currentGameMode = 1;
 		model.googleMapsApi.startPosition = { lat: 62, lng: 16 };
 		model.googleMapsApi.zoomLevel = 4;
-		shuffleArtistsAndIds(artistsListSwe);
+		model.wikiDataApi.currentArtistList = artistsListSwe;
+		shuffleArtistsAndIds();
 	}
 
 	function selectWorld() {
 		console.log("selected world");
+		model.gameLogic.currentGameMode = 2;
 		model.googleMapsApi.startPosition = { lat: 0, lng: 0 };
 		model.googleMapsApi.zoomLevel = 2;
-		shuffleArtistsAndIds(artistsList);
+		model.wikiDataApi.currentArtistList = artistsList;
+		shuffleArtistsAndIds();
 	}
 
 	function selectUsa() {
 		console.log("selected Usa");
+		model.gameLogic.currentGameMode = 3;
 		model.googleMapsApi.startPosition = { lat: 39, lng: -102 };
 		model.googleMapsApi.zoomLevel = 4;
-		shuffleArtistsAndIds(artistsListUS);
+		model.wikiDataApi.currentArtistList = artistsListUS;
+		shuffleArtistsAndIds();
 	}
 
-	function shuffleArtistsAndIds(listOfArtists) {
-		const indexes = new Set();
-		while (indexes.size < 5) {
-			const randomIndex = Math.floor(Math.random() * listOfArtists.length);
-			indexes.add(randomIndex);
-		}
-		const arrayIndexes = Array.from(indexes);
-		console.log("array:", arrayIndexes);
-
-		model.wikiDataApi.artists = arrayIndexes.map(
-			(index) => listOfArtists[index].name
-		);
-
-		model.wikiDataApi.searchParams = model.wikiDataApi.artists;
-
-		model.spotifyApi.spotifyIds = arrayIndexes.map(
-			(index) => listOfArtists[index].spotifyId
-		);
-
-		model.wikiDataApi.currentArtistName = model.wikiDataApi.artists[0];
-		console.log(
-			"added:",
-			model.wikiDataApi.currentArtistName,
-			"as current artist"
-		);
-		model.spotifyApi.updateCurrentSpotifyId(model.spotifyApi.spotifyIds[0]);
-		console.log("added:", model.spotifyApi.currentSpotifyId, "as spotify id");
-
-		model.wikiDataApi.searchParams.shift();
-		model.spotifyApi.spotifyIds.shift();
+	function shuffleArtistsAndIds() {
+		model.wikiDataApi.generateIndex(5, true);
 
 		console.log("removed currentArtist:", model.wikiDataApi.searchParams);
 		console.log("removed currentSpotifyId:", model.spotifyApi.spotifyIds);

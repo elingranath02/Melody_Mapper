@@ -1,5 +1,4 @@
 import { LeaderboardView } from "../views/leaderboardView";
-import { useEffect, useState } from "react";
 
 const data = [
 	{ rank: 1, name: "John Doe", score: 1500 },

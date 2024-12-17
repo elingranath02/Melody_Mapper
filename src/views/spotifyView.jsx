@@ -16,26 +16,26 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
   console.log("FIRST SONG: ", firstSong, model.spotifyApi.firstSong);
 
   return (
-    <div className="fixed bottom-0 left-0 w-full z-20">
-    <div className="relative z-0 flex justify-left p-4 ml-5">
+    <div className="fixed bottom-0 left-0 w-1/2 z-20 pointer-events-none">
+    <div className="relative flex justify-left p-4 ml-5 pointer-events-auto">
       {firstSong && (
-        <button onClick={getNewSongACB}>
+        <button onClick={getNewSongACB} className="pointer-events-auto">
           <img
             src={playImage}
-            className="max-w-10 max-b-10 mr-8 ml-3"
+            className="max-w-10 max-b-10 mr-8 ml-3 mb-1"
             alt="Play"
           />
         </button>
       )}
 
       {isPlaying && (
-        <button onClick={pauseACB}>
-          <img src={pauseImage} className="max-w-10 max-b-10 mr-8 ml-3" />
+        <button onClick={pauseACB} className="pointer-events-auto">
+          <img src={pauseImage} className="max-w-10 max-b-10 mr-8 ml-3 " />
         </button>
       )}
 
       {!firstSong && !isPlaying && (
-        <button onClick={playACB}>
+        <button onClick={playACB} className="pointer-events-auto">
           <img src={playImage} className="max-w-10 max-b-10 mr-8 ml-3" />
         </button>
       )}
@@ -49,7 +49,6 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
         </button>
       )}
 
-     
     </div>
     </div>
   );
@@ -59,8 +58,8 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
     console.log("Is it playing: ", isPlaying);
     model.spotifyApi.firstSong = false;
     model.spotifyApi.isPlaying = true;
-
-    return onNewSong().then(play());
+    setTimeout(playACB, 2000);
+    return onNewSong().then(playACB);
   }
 
   function playACB() {

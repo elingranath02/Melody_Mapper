@@ -6,6 +6,13 @@ import {
 } from "@vis.gl/react-google-maps";
 
 export function ResultView({ model, getNewSong }) {
+
+	console.log("in result:", model.gameLogic.currentScore,
+		model.wikiDataApi.currentBirthPlaceName,
+		model.gameLogic.currentDistance,
+		model.gameLogic.totalScore,
+		model.wikiDataApi.currentArtistName);
+
 	if (!model.wikiDataApi.searchParams) {
 		return (
 			<div>
@@ -20,21 +27,26 @@ export function ResultView({ model, getNewSong }) {
 		model.wikiDataApi.currentArtistName
 	) {
 		return (
-			<div>
-				<div>Score: {model.gameLogic.currentScore}</div>
-				<div>
+			<div className="relative w-full h-screen overflow-hidden">
+				<div className="text-white text-6xl text-center mt-9">You got {model.gameLogic.currentScore} points!</div>
+				<div className="text-white text-2xl text-center mt-9">Total score: {model.gameLogic.totalScore}</div>
+				<div className="relative w-full h-screen overflow-hidden">{showMap()}</div>
+				<div className="fixed bottom-1 right-0 z-20 w-full pointer-events-none">
+				<div className="text-white">Artist: {model.wikiDataApi.currentArtistName}</div>
+				<div className="text-white">Birth place: {model.wikiDataApi.currentBirthPlaceName}</div>
+				<div className="text-white">
 					Distance from {model.wikiDataApi.currentBirthPlaceName}:{" "}
 					{model.gameLogic.currentDistance}{" "}km
 				</div>
-				<div>Artist: {model.wikiDataApi.currentArtistName}</div>
-				<div>Total score: {model.gameLogic.totalScore}</div>
+				</div>
+				<div className="fixed bottom-1 right-0 z-20 w-full pointer-events-none">
+					<div className="relative flex justify-end p-4 pointer-events-auto">
 				<button
 					onClick={nextSongACB}
-					className="px-3 py-1 border border-black rounded-3xl text-4xl"
+					className="px-3 py-1 border border-white rounded-3xl text-white text-4xl mr-8"
 				>
 					Next!
-				</button>
-				<div>{showMap()}</div>
+				</button></div></div>
 			</div>
 		);
 	}
@@ -60,12 +72,17 @@ export function ResultView({ model, getNewSong }) {
 					apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"
 					onLoad={loadedACB}
 				>
-					<div style={{ height: "500px", width: "80%" }}>
+					<div className="h-3/6 w-3/6 mx-auto">
 						<Map
 							defaultZoom={model.googleMapsApi.zoomLevel}
 							defaultCenter={model.googleMapsApi.startPosition}
 							mapId="3ce52881d2e202b2"
 							onCameraChanged={changedCameraACB}
+							options={{
+								mapTypeControl: false,
+								streetViewControl: false,
+								fullscreenControl: false,
+							}}
 						>
 							<AdvancedMarker position={model.wikiDataApi.currentLongAndLat}>
 								<Pin

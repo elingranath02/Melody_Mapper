@@ -10,29 +10,21 @@ const ResultPresenter = observer(function ResultPresenterRender({ model }) {
 
 	if (!finalResult) {
 		return (
-			<ResultView model={model} getNewSong={nextArtistAndIdACB}></ResultView>
+			<div className="bg-[#226A81] relative w-full h-screen overflow-hidden"><ResultView model={model} getNewSong={nextArtistAndIdACB}></ResultView></div>
 		);
 	} else if (finalResult) {
 		return (
-			<FinalResultView
+			<div className="bg-[#226A81] relative w-full h-screen overflow-hidden"><FinalResultView
 				model={model}
 				onLeaderboardClicked={navToLeaderboardACB}
-			></FinalResultView>
+			></FinalResultView></div>
 		);
 	} else {
-		return <img src="https://i.gifer.com/ZC9Y.gif" />;
+		return <div className="bg-[#226A81] relative w-full h-screen overflow-hidden"><img src="https://i.gifer.com/ZC9Y.gif" /></div>;
 	}
 
 	function nextArtistAndIdACB() {
-		model.wikiDataApi.currentArtistName = model.wikiDataApi.searchParams[0];
-		model.spotifyApi.currentSpotifyId = model.spotifyApi.spotifyIds[0];
-		console.log(
-			"new current artist and spotifyId",
-			model.spotifyApi.currentSpotifyId
-		);
-		model.wikiDataApi.searchParams.shift();
-		model.spotifyApi.spotifyIds.shift();
-		console.log("removed that artist and id from searchparams");
+		model.wikiDataApi.nextArtistAndId();
 
 		if (!model.spotifyApi.currentSpotifyId) {
 			console.log("game is over");
