@@ -12,14 +12,14 @@ export function HomeView({ onStartGame }) {
         ></img>
       </div>
 
-      <div className="absolute z-20 inset-0 flex flex-col my-16 text-white">
-        <h2 className="text-center text-[65px] font-bold md:text-[100px] montserrat">
+      <div className="absolute z-20 inset-0 flex flex-col mt-14 text-white">
+        <h2 className="text-center text-[65px] font-bold md:text-[120px] baloo-2">
           Melody Mapper
         </h2>
-        <div className="flex justify-center items-center gap-x-10">
-          <div className=" text-center justify-center rounded-3xl mt-9  h-80 p-5 opacity-100 bg-[#86B8C7]">
+        <div className="flex justify-center mt-3 items-center gap-10">
+          <div className=" text-center justify-center rounded-3xl  w-[213px] h-80 p-5 opacity-100 bg-[#86B8C7]">
             <div className="flex flex-col items-center">
-              <div className="text-3xl">Game mode: </div>
+              <div className="text-2xl">Game mode: </div>
               <div className="text-3xl mt-1 font-bold ">SWEDEN</div>
               <img
                 className="h-20 w-35 mt-3"
@@ -36,9 +36,9 @@ export function HomeView({ onStartGame }) {
             </button>
           </div>
 
-          <div className=" text-center justify-center rounded-3xl mt-9 h-[345px] p-5 opacity-100 bg-[#86B8C7]">
+          <div className=" text-center justify-center rounded-3xl  w-[213px] h-[345px] p-5 opacity-100 bg-[#86B8C7]">
             <div className="flex flex-col items-center">
-              <div className="text-3xl">Game mode: </div>
+              <div className="text-2xl">Game mode: </div>
               <div className="text-3xl font-bold mt-1">WORLD</div>
               <img
                 className="h-28 w-28 mt-5"
@@ -54,9 +54,9 @@ export function HomeView({ onStartGame }) {
             </button>
           </div>
 
-          <div className=" text-center justify-center rounded-3xl mt-9 h-80 p-5 opacity-100 bg-[#86B8C7] ">
+          <div className=" text-center justify-center rounded-3xl  w-[213px] h-80 p-5 opacity-100 bg-[#86B8C7] ">
             <div className="flex flex-col items-center">
-              <div className="text-3xl">Game mode: </div>
+              <div className="text-2xl">Game mode: </div>
               <div className="text-3xl mt-1 font-bold ">USA</div>
               <img
                 className="h-20 w-[120.05px] mt-3"
