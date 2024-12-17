@@ -16,45 +16,61 @@ export function GoogleMapsView({
   const [markerPosition, setMarkerPosition] = useState(null);
   const [markerState, setMarkerState] = useState(startState);
 
-	return (
-		<div className="relative w-full h-screen overflow-hidden">
-		<APIProvider
-			apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"
-			onLoad={loadedACB}
-		>
-			<div className="h-3/4 w-3/4 mx-auto mt-7">
-				<Map
-					defaultZoom={model.googleMapsApi.zoomLevel}
-					defaultCenter={model.googleMapsApi.startPosition}
-					mapId="3ce52881d2e202b2"
-					onCameraChanged={changedCameraACB}
-					onDblclick={getMarkerACB}
-					options={{
-						mapTypeControl: false,
-						streetViewControl: false,
-						fullscreenControl: false,
-					}}
-				>
-					{showMarker(markerState)}
-				</Map>
-			</div>
-			<div className="fixed bottom-1 right-0 w-full pointer-events-none">
-			<div className="relative flex justify-end p-4 pointer-events-auto">
-			<button
-				onClick={logPositionACB}
-				className="px-3 py-1 border border-white rounded-3xl text-white text-4xl mr-8"
-			>
-				End
-			</button>
-			</div>
-			</div>
-		</APIProvider>
-		</div>
-	);
+  return (
+    <div className="relative w-full h-screen overflow-hidden">
+      <div className="fixed top-1 mt-12 right-0 w-full pointer-events-none">
+        <div className="relative flex justify-top p-4 pointer-events-auto">
+          <button
+            className="border border-white rounded-full px-5 py-3 text-white fixed-top-2"
+            onClick={closeACB}
+          >
+            X
+          </button>
+        </div>
+      </div>
+      <APIProvider
+        apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"
+        onLoad={loadedACB}
+      >
+        <div className="h-3/4 w-3/4 mx-auto mt-7">
+          <Map
+            defaultZoom={model.googleMapsApi.zoomLevel}
+            defaultCenter={model.googleMapsApi.startPosition}
+            mapId="3ce52881d2e202b2"
+            onCameraChanged={changedCameraACB}
+            onDblclick={getMarkerACB}
+            options={{
+              mapTypeControl: false,
+              streetViewControl: false,
+              fullscreenControl: false,
+            }}
+          >
+            {showMarker(markerState)}
+          </Map>
+        </div>
+        <div className="fixed bottom-1 right-0 w-full pointer-events-none">
+          <div className="relative flex justify-end p-4 pointer-events-auto">
+            <button
+              onClick={logPositionACB}
+              className="px-3 py-1 border border-white rounded-3xl text-white text-4xl mr-8"
+            >
+              End
+            </button>
+          </div>
+        </div>
+      </APIProvider>
+    </div>
+  );
 
   /*export function GoogleMapsView() {
 	return <div>Maps commented out</div>;
 }*/
+
+  function closeACB() {
+    paused();
+    model.spotifyApi.firstSong = true;
+    window.location.replace("http://localhost:8080/");
+  }
 
   function loadedACB() {
     console.log("Map was loaded");
