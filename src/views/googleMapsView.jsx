@@ -18,7 +18,7 @@ export function GoogleMapsView({
 
   return (
     <div className="relative w-full h-screen overflow-hidden">
-      <div className="fixed top-1 mt-12 right-0 w-full pointer-events-none">
+      <div className="fixed top-1 mt-6 right-0 w-full pointer-events-none">
         <div className="relative flex justify-top p-4 pointer-events-auto">
           <button
             className="border border-white rounded-full px-5 py-3 text-white fixed-top-2"
@@ -51,6 +51,7 @@ export function GoogleMapsView({
         <div className="fixed bottom-1 right-0 w-full pointer-events-none">
           <div className="relative flex justify-end p-4 pointer-events-auto">
             <button
+              disabled={!markerState}
               onClick={logPositionACB}
               className="px-3 py-1 border border-white rounded-3xl text-white text-4xl mr-8"
             >
