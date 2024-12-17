@@ -53,8 +53,8 @@ const LogInAndStartGamePresenter = observer(
 	function selectUsa() {
 		console.log("selected Usa");
 		model.gameLogic.currentGameMode = 3;
-		model.googleMapsApi.startPosition = { lat: 39, lng: -102 };
-		model.googleMapsApi.zoomLevel = 4;
+		model.googleMapsApi.startPosition = { lat: 39, lng: -98 };
+		model.googleMapsApi.zoomLevel = 3.8;
 		model.wikiDataApi.currentArtistList = artistsListUS;
 		shuffleArtistsAndIds();
 	}
