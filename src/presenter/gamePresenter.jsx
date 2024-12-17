@@ -9,15 +9,15 @@ import { GoogleMapsView } from "../views/googleMapsView";
 const GamePresenter = observer(({ model }) => {
   const navigate = useNavigate();
 
-  useLayoutEffect(() => {
-    window.onSpotifyWebPlaybackSDKReady = () => {
-      const playerInstance = new Spotify.Player({
-        name: "Web Playback SDK Quick Start Player",
-        getOAuthToken: (cb) => {
-          cb(model.spotifyApi.spotifyToken);
-        },
-        volume: 0.5,
-      });
+	useEffect(() => {
+		window.onSpotifyWebPlaybackSDKReady = () => {
+			const playerInstance = new Spotify.Player({
+				name: "Web Playback SDK Quick Start Player",
+				getOAuthToken: (cb) => {
+					cb(model.spotifyApi.spotifyToken);
+				},
+				volume: 0.5,
+			});
 
       model.spotifyApi.playerInstance = playerInstance;
 
@@ -131,12 +131,12 @@ const GamePresenter = observer(({ model }) => {
       });
     }
 
-    function calculateScoreACB(position) {
-        model.wikiDataApi.currentPlayerLongAndLat = position;
-        model.spotifyApi.firstSong = true;
-		console.log("FIRST SSOOOOOOOONNGGG: ", model.firstSong);
-      console.log("Player latitude:", position.lat);
-      console.log("Player longitude:", position.lng);
+		function calculateScoreACB(position) {
+			model.wikiDataApi.currentPlayerLongAndLat = position;
+      model.spotifyApi.firstSong = true;
+      console.log("FIRST SSOOOOOOOONNGGG: ", model.firstSong)
+			console.log("Player latitude:", position.lat);
+			console.log("Player longitude:", position.lng);
 
       if (model.wikiDataApi.currentLongAndLat) {
         console.log(
@@ -166,101 +166,101 @@ const GamePresenter = observer(({ model }) => {
       }
     }
 
-    function getTopTracksACB() {
-      console.log("Getting top tracks");
-      console.log("spotify token:", model.spotifyApi.spotifyToken);
-      fetch(
-        "https://api.spotify.com/v1/artists/" +
-          [model.spotifyApi.currentSpotifyId.toString()] +
-          "/top-tracks",
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-            "Content-Type": "application/json",
-          },
-        }
-      )
-        .then((response) => response.json())
-        .then((data) => {
-          console.log("data: ", data);
-          console.log("track:", data.tracks.uri);
-          model.spotifyApi.topTracksUri = data.tracks.map((track) => track.uri);
-          model.spotifyApi.topTracksJson = JSON.stringify(
-            model.spotifyApi.topTracksUri
-          );
-          localStorage.setItem("topTracks", model.spotifyApi.topTracksJson);
-          console.log(
-            "Top tracks saved to localStorage:",
-            model.spotifyApi.topTracksJson
-          );
+		function getTopTracksACB() {
+			console.log("Getting top tracks");
+			console.log("spotify token:", model.spotifyApi.spotifyToken);
+			fetch(
+				"https://api.spotify.com/v1/artists/" +
+					[model.spotifyApi.currentSpotifyId.toString()] +
+					"/top-tracks",
+				{
+					method: "GET",
+					headers: {
+						Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+						"Content-Type": "application/json",
+					},
+				}
+			)
+				.then((response) => response.json())
+				.then((data) => {
+					console.log("data: ", data);
+					console.log("track:", data.tracks.uri);
+					model.spotifyApi.topTracksUri = data.tracks.map((track) => track.uri);
+					model.spotifyApi.topTracksJson = JSON.stringify(
+						model.spotifyApi.topTracksUri
+					);
+					localStorage.setItem("topTracks", model.spotifyApi.topTracksJson);
+					console.log(
+						"Top tracks saved to localStorage:",
+						model.spotifyApi.topTracksJson
+					);
 
-          return fetch(
-            `https://api.spotify.com/v1/me/player/shuffle?state=true&device_id=${model.spotifyApi.device_id}`,
-            {
-              method: "PUT",
-              headers: {
-                Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-                "Content-Type": "application/json",
-              },
-            }
-          ).then(() => model.spotifyApi.topTracksUri);
-        })
-        .then((topTracksUri) => {
-          return fetch(
-            `https://api.spotify.com/v1/me/player/play?device_id=${model.spotifyApi.device_id}`,
-            {
-              method: "PUT",
-              headers: {
-                Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                uris: topTracksUri,
-              }),
-            }
-          );
-        })
-        .then((response) => {
-          if (response.ok) {
-            console.log("Playback started!");
-            //model.spotifyApi.firstSong = true;
-            model.spotifyApi.isPlaying = true;
-            console.log("ISPLAYING?: ", model.spotifyApi.isPlaying);
-            return fetch(
-              "https://api.spotify.com/v1/me/player/currently-playing",
-              {
-                method: "GET",
-                headers: {
-                  Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-                  "Content-Type": "application/json",
-                  //play: true,
-                },
-              }
-            );
-          } else {
-            throw new Error("Failed to start playback");
-          }
-        })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data && data.item && data.item.uri) {
-            console.log("ISPLAYING? : ", model.spotifyApi.isPlaying);
-            console.log("Currently playing track URI:", data.item.uri);
-            model.spotifyApi.newSong = data.item.uri;
-            console.log("NEW SONG", model.spotifyApi.newSong);
-          } else {
-            console.log("No track is currently playing.");
-          }
-        })
-        .catch((error) => {
-          console.error(
-            "Error fetching top tracks or starting playback:",
-            error
-          );
-        });
-    }
-  }
+					return fetch(
+						`https://api.spotify.com/v1/me/player/shuffle?state=true&device_id=${model.spotifyApi.device_id}`,
+						{
+							method: "PUT",
+							headers: {
+								Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+								"Content-Type": "application/json",
+							},
+						}
+					).then(() => model.spotifyApi.topTracksUri);
+				})
+				.then((topTracksUri) => {
+					return fetch(
+						`https://api.spotify.com/v1/me/player/play?device_id=${model.spotifyApi.device_id}`,
+						{
+							method: "PUT",
+							headers: {
+								Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+								"Content-Type": "application/json",
+							},
+							body: JSON.stringify({
+								uris: topTracksUri,
+							}),
+						}
+					);
+				})
+				.then((response) => {
+					if (response.ok) {
+						console.log("Playback started!");
+						//model.spotifyApi.firstSong = true;
+						model.spotifyApi.isPlaying = true;
+						console.log("ISPLAYING?: ", model.spotifyApi.isPlaying);
+						return fetch(
+							"https://api.spotify.com/v1/me/player/currently-playing",
+							{
+								method: "GET",
+								headers: {
+									Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+									"Content-Type": "application/json",
+									play: true,
+								},
+							}
+						);
+					} else {
+						throw new Error("Failed to start playback");
+					}
+				})
+				.then((response) => response.json())
+				.then((data) => {
+					if (data && data.item && data.item.uri) {
+						console.log("ISPLAYING? : ", model.spotifyApi.isPlaying);
+						console.log("Currently playing track URI:", data.item.uri);
+						model.spotifyApi.newSong = data.item.uri;
+						console.log("NEW SONG", model.spotifyApi.newSong);
+					} else {
+						console.log("No track is currently playing.");
+					}
+				})
+				.catch((error) => {
+					console.error(
+						"Error fetching top tracks or starting playback:",
+						error
+					);
+				});
+		}
+	}
 });
 
 export default GamePresenter;

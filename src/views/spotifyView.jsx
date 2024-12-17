@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useLayoutEffect, useEffect } from "react";
 import playImage from "../img/play.png";
 import pauseImage from "../img/pause.png";
 
 export function SpotifyView({ model, onNewSong, play, paused }) {
   const [isPlaying, setIsPlaying] = useState(model.spotifyApi.isPlaying);
   const [firstSong, setFirstSong] = useState(model.spotifyApi.firstSong);
+  const [playSong, setPlaySong] = useState(false);
 
   useEffect(() => {
     console.log("useEffect triggered");
@@ -14,6 +15,14 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
   }, [model.spotifyApi.isPlaying, model.spotifyApi.firstSong]);
 
   console.log("FIRST SONG: ", firstSong, model.spotifyApi.firstSong);
+
+  useLayoutEffect(() => {
+    if (playSong) {
+      console.log("Triggering play...");
+      play();
+      setPlaySong(false); // Återställ så att den inte triggar uppspelning flera gånger
+    }
+  }, [playSong]);
 
   return (
     <div className="fixed bottom-0 left-0 w-1/2 z-20 pointer-events-none">
@@ -58,7 +67,6 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
     console.log("Is it playing: ", isPlaying);
     model.spotifyApi.firstSong = false;
     model.spotifyApi.isPlaying = true;
-    setTimeout(playACB, 2000);
     return onNewSong().then(playACB);
   }
 

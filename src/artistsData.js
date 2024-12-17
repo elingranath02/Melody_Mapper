@@ -17,7 +17,7 @@ export const artistsList = [
 	{ name: "Dino Merlin", spotifyId: "7BjXGqrW02WB9cnLKKzwrK" }, // Bosnien och Hercegovina
 	{ name: "Vee Mampeezy", spotifyId: "1HnX82fJQuTTF34wrYn2Zq" }, // Botswana
 	{ name: "João Gilberto", spotifyId: "77ZUbcdoU5KCPHNUl8bgQy" }, // Brasilien
-	{ name: "Kristian Kostov", spotifyId: "1JjIKP5IOuEDXQVZsbUiB2" }, // Bulgarien
+	{ name: "Kristian Kostov", spotifyId: "1JjIKP5IOuEDXQVZsbUiB2" }, // ! Bulgarien testa!
 	{ name: "Smockey", spotifyId: "6R21tRaEcddZXlabOvqJ5U" }, // Burkina Faso
 	{ name: "Khadja Nin", spotifyId: "64X9DGiFHjK6Xn0ebXRNwy" }, // Burundi
 	{ name: "Mon Laferte", spotifyId: "4boI7bJtmB1L3b1cuL75Zr" }, // Chile
@@ -73,7 +73,7 @@ export const artistsList = [
 	{ name: "Ahmed Fakroun", spotifyId: "0yq7sI87s5V3Z461Npd652" }, // Libyen
 	{ name: "Al Walser", spotifyId: "7vb759TCXWNEJN2MJSwdO9" }, // Liechtenstein
 	{ name: "Monika Liu", spotifyId: "2YLwIrzSnsbpBMKWzwu6JD" }, // Litauen
-	{ name: "Lara Fabian", spotifyId: "7ocwZINHqO9DZJgFtc1B20" }, // Luxemburg
+	{ name: "Lara Fabian", spotifyId: "7ocwZINHqO9DZJgFtc1B20" }, //! Luxemburg testa
 	{ name: "Rossy", spotifyId: "4wJ7gER76tRe6yTO87KySS" }, // Madagaskar
 	{ name: "Siti Nurhaliza", spotifyId: "07OIrudVHW8UcbUmLDUZ9C" }, // Malaysia
 	{ name: "Unoosha", spotifyId: "34Enq6xy317CqFsTw81JnC" }, // Maldiverna

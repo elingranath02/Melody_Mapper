@@ -1,15 +1,20 @@
 import {
-	APIProvider,
-	AdvancedMarker,
-	Map,
-	Pin,
+  APIProvider,
+  AdvancedMarker,
+  Map,
+  Pin,
 } from "@vis.gl/react-google-maps";
 import { useState } from "react";
 
-export function GoogleMapsView({ model, onSearchArtist, onLogPosition, paused }){
-    const startState = false;
-    const [markerPosition, setMarkerPosition] = useState(null);
-    const [markerState, setMarkerState] = useState(startState);
+export function GoogleMapsView({
+  model,
+  onSearchArtist,
+  onLogPosition,
+  paused,
+}) {
+  const startState = false;
+  const [markerPosition, setMarkerPosition] = useState(null);
+  const [markerState, setMarkerState] = useState(startState);
 
 	return (
 		<div className="relative w-full h-screen overflow-hidden">
@@ -47,58 +52,58 @@ export function GoogleMapsView({ model, onSearchArtist, onLogPosition, paused })
 		</div>
 	);
 
-	/*export function GoogleMapsView() {
+  /*export function GoogleMapsView() {
 	return <div>Maps commented out</div>;
 }*/
 
-	function loadedACB() {
-		console.log("Map was loaded");
-		return onSearchArtist();
-	}
+  function loadedACB() {
+    console.log("Map was loaded");
+    return onSearchArtist();
+  }
 
-	function changedCameraACB(event) {
-		/*console.log(
+  function changedCameraACB(event) {
+    /*console.log(
 			"Camera changed:",
 			event.detail.center,
 			"Zoom:",
 			event.detail.zoom
 		);*/
-	}
+  }
 
-	function getMarkerACB(event) {
-		console.log(event);
-		const newPos = event.detail.latLng;
-		console.log("pos:", newPos);
-		setMarkerPosition(newPos);
-		setMarkerState(true);
-	}
+  function getMarkerACB(event) {
+    console.log(event);
+    const newPos = event.detail.latLng;
+    console.log("pos:", newPos);
+    setMarkerPosition(newPos);
+    setMarkerState(true);
+  }
 
-	function showMarker() {
-		if (markerState) {
-			return (
-				<AdvancedMarker
-					position={markerPosition}
-					draggable={true}
-					onDragEnd={dragEndACB}
-				>
-					<Pin
-					/*background={'#0f9d58'}
+  function showMarker() {
+    if (markerState) {
+      return (
+        <AdvancedMarker
+          position={markerPosition}
+          draggable={true}
+          onDragEnd={dragEndACB}
+        >
+          <Pin
+          /*background={'#0f9d58'}
                 borderColor={'#006425'}
                 glyphColor={'#60d98f'}*/
-					></Pin>
-				</AdvancedMarker>
-			);
-		}
-	}
+          ></Pin>
+        </AdvancedMarker>
+      );
+    }
+  }
 
-	function dragEndACB(event) {
-		const newPos = event.latLng.toJSON();
-		setMarkerPosition(newPos);
-	}
+  function dragEndACB(event) {
+    const newPos = event.latLng.toJSON();
+    setMarkerPosition(newPos);
+  }
 
-	function logPositionACB(event) {
-		console.log(event);
-		paused();
-		return onLogPosition(markerPosition);
-	}
+  function logPositionACB(event) {
+    console.log(event);
+    paused();
+    return onLogPosition(markerPosition);
+  }
 }

@@ -6,42 +6,31 @@ import { SpotifyLoginView } from "@/views/spotifyLoginView";
 import { artistsList, artistsListSwe, artistsListUS } from "@/artistsData";
 
 const LogInAndStartGamePresenter = observer(
-    
-    function LogInAndStartGamePresenterRender({ model }) {
-	const navigate = useNavigate();
+  function LogInAndStartGamePresenterRender({ model }) {
+    const navigate = useNavigate();
 
-	return <div>{showLoginOrStart()}</div>;
+    return <div>{showLoginOrStart()}</div>;
 
-	function showLoginOrStart() {
-		if (!model.spotifyApi.isLoggedIn) {
-			return (
-				<SpotifyLoginView
-					model={model}
-				></SpotifyLoginView>
-			);
-		} else {
-			return (
-				<StartGameView
-					onStartClicked={startGameACB}
-				></StartGameView>
-			);
-		}
-	}
+    function showLoginOrStart() {
+      if (!model.spotifyApi.isLoggedIn) {
+        return <SpotifyLoginView model={model}></SpotifyLoginView>;
+      } else {
+        return <StartGameView onStartClicked={startGameACB}></StartGameView>;
+      }
+    }
 
-	function startGameACB(){
-		const gameMode = localStorage.getItem('gameMode');
-		console.log("gamemode in start:", gameMode);
+    function startGameACB() {
+      const gameMode = localStorage.getItem("gameMode");
+      console.log("gamemode in start:", gameMode);
 
-		if(gameMode == 1){
-			selectSwe();
-
-		} else if(gameMode == 2){
-			selectWorld();
-
-		} else if(gameMode == 3){
-			selectUsa();
-		}else return navigate('/');
-	}
+      if (gameMode == 1) {
+        selectSwe();
+      } else if (gameMode == 2) {
+        selectWorld();
+      } else if (gameMode == 3) {
+        selectUsa();
+      } else return navigate("/");
+    }
 
 	function selectSwe() {
 		console.log("selected Sweden");
