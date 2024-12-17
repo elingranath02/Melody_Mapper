@@ -26,39 +26,38 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
 
   return (
     <div className="fixed bottom-0 left-0 w-1/2 z-20 pointer-events-none">
-    <div className="relative flex justify-left p-4 ml-5 pointer-events-auto">
-      {firstSong && (
-        <button onClick={getNewSongACB} className="pointer-events-auto">
-          <img
-            src={playImage}
-            className="max-w-10 max-b-10 mr-8 ml-3 mb-1"
-            alt="Play"
-          />
-        </button>
-      )}
+      <div className="relative flex justify-left p-4 ml-5 pointer-events-auto">
+        {firstSong && (
+          <button onClick={getNewSongACB} className="pointer-events-auto">
+            <img
+              src={playImage}
+              className="max-w-16 max-b-16 mr-8 ml-3 mb-1"
+              alt="Play"
+            />
+          </button>
+        )}
 
-      {isPlaying && (
-        <button onClick={pauseACB} className="pointer-events-auto">
-          <img src={pauseImage} className="max-w-10 max-b-10 mr-8 ml-3 " />
-        </button>
-      )}
+        {isPlaying && (
+          <button onClick={pauseACB} className="pointer-events-auto">
+            <img src={pauseImage} className="max-w-16 max-b-16 mr-8 ml-3 " />
+          </button>
+        )}
 
-      {!firstSong && !isPlaying && (
-        <button onClick={playACB} className="pointer-events-auto">
-          <img src={playImage} className="max-w-10 max-b-10 mr-8 ml-3" />
-        </button>
-      )}
+        {!firstSong && !isPlaying && (
+          <button onClick={playACB} className="pointer-events-auto">
+            <img src={playImage} className="max-w-16 max-b-16 mr-8 ml-3 " />
+          </button>
+        )}
 
-      {!firstSong && (
-        <button
-          onClick={getNewSongACB}
-          className="px-3 py-1 border border-white rounded-3xl text-4xl text-white"
-        >
-          New song
-        </button>
-      )}
-
-    </div>
+        {!firstSong && (
+          <button
+            onClick={getNewSongACB}
+            className="px-6 py-1 border border-white rounded-full rounded-3xl text-4xl text-white"
+          >
+            New song
+          </button>
+        )}
+      </div>
     </div>
   );
 
