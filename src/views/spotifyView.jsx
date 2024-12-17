@@ -49,10 +49,7 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
         </button>
       )}
 
-      {isPlaying && (
-          <img src="https://pixabay.com/gifs/get/g1a394f90285d2789c0a4bf08d84d3151e76f7f3c8e70c82a9171b3873fa704480411ee082b6d7ff427cb0ae8e4005db5_128.gif" 
-          className="max-w-20 max-b-10 mr-8 ml-3" />
-      )}
+     
     </div>
     </div>
   );
