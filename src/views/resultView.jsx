@@ -29,14 +29,14 @@ export function ResultView({ model, getNewSong }) {
 		return (
 			<div className="relative w-full h-screen overflow-hidden">
 				<div className="text-white text-6xl text-center mt-9">You got {model.gameLogic.currentScore} points!</div>
-				<div className="text-white text-2xl text-center mt-9">Total score: {model.gameLogic.totalScore}</div>
+				<div className="text-white text-2xl text-center mt-7 mb-4">Total score: {model.gameLogic.totalScore}</div>
 				<div className="relative w-full h-screen overflow-hidden">{showMap()}</div>
-				<div className="fixed bottom-1 right-0 z-20 w-full pointer-events-none">
-				<div className="text-white">Artist: {model.wikiDataApi.currentArtistName}</div>
-				<div className="text-white">Birth place: {model.wikiDataApi.currentBirthPlaceName}</div>
+				<div className="fixed bottom-1 left-0 z-20 w-full pointer-events-none ml-8 p-4 text-white text-lg">
+				<div className="text-white">Artist: <a className="font-semibold">{model.wikiDataApi.currentArtistName }</a></div>
+				<div className="text-white">Birth place: <a className="font-semibold">{model.wikiDataApi.currentBirthPlaceName}</a></div>
 				<div className="text-white">
 					Distance from {model.wikiDataApi.currentBirthPlaceName}:{" "}
-					{model.gameLogic.currentDistance}{" "}km
+					<a className="font-semibold">{model.gameLogic.currentDistance}{" "}km</a>
 				</div>
 				</div>
 				<div className="fixed bottom-1 right-0 z-20 w-full pointer-events-none">
