@@ -17,7 +17,11 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
   console.log("FIRST SONG: ", firstSong, model.spotifyApi.firstSong);
 
   useLayoutEffect(() => {
-    if (playSong) play();
+    if (playSong) {
+      console.log("Triggering play...");
+      play();
+      setPlaySong(false); // Återställ så att den inte triggar uppspelning flera gånger
+    }
   }, [playSong]);
 
   return (
@@ -63,7 +67,7 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
     model.spotifyApi.firstSong = false;
     model.spotifyApi.isPlaying = true;
 
-    return onNewSong().then(setPlaySong(true));
+    return onNewSong().then(playACB);
   }
 
   function playACB() {
