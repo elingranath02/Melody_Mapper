@@ -1,7 +1,8 @@
+import { aboutData } from "@/aboutData";
 import { AboutView } from "../views/aboutView";
 
 function AboutPresenter() {
-	return <AboutView />;
+  return <AboutView aboutData={aboutData} />;
 }
 
 export default AboutPresenter;
