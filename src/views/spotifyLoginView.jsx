@@ -36,22 +36,24 @@ export function SpotifyLoginView({ model }) {
   }, []);
 
   return (
-    <div className="relative w-full h-screen bg-[#226A81] overflow-hidden place-items-center justify-center">
-      <div className="place-items-center justify-center flex-auto mt-48">
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg"
-          alt="Spotify Logo"
-          className=" "
-        />
-        <div className="">
-          <button className="px-3 py-1 border border-4 border-[#1DB954] rounded-3xl text-xl  ml-56 text-[#1DB954] place-items-center ">
-            <a
-              href={`${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type=${RESPONSE_TYPE}&scope=${SCOPE}`}
-              className="text-3xl bold"
-            >
-              Login to Spotify
-            </a>
-          </button>
+    <div className="justify-center items-center ">
+      <div className=" bg-[#226A81] w-screen h-screen overflow-y-scroll ">
+        <div className=" mt-48 items-center justify-center flex flex-col ">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg"
+            alt="Spotify Logo"
+            className="items-center justify-center "
+          />
+          <div className="">
+            <button className="px-3 py-1 border border-4 border-[#1DB954] rounded-3xl text-xl  ml-56 text-[#1DB954] flex-coljustify-center ">
+              <a
+                href={`${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type=${RESPONSE_TYPE}&scope=${SCOPE}`}
+                className="text-3xl bold"
+              >
+                Login to Spotify
+              </a>
+            </button>
+          </div>
         </div>
       </div>
     </div>
