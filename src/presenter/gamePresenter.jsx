@@ -2,7 +2,7 @@ import { calculateDistanceWithHaversine } from "@/haversineFormula";
 import { calculateScore } from "@/scoreData";
 import { SpotifyView } from "@/views/spotifyView";
 import { observer } from "mobx-react-lite";
-import { useLayoutEffect } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { GoogleMapsView } from "../views/googleMapsView";
 
