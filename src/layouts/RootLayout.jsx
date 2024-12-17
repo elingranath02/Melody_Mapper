@@ -1,9 +1,13 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 
 
 function RootLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const gameOrResult = location.pathname.includes('/game') || location.pathname.includes('/result');
 
   return (
     <div className="">
@@ -11,6 +15,7 @@ function RootLayout() {
         <nav className="flex justify-between">
           {/* Navigation bar for larger screens */}
           <div className="hidden md:flex justify-between flex-auto my-3 mx-6">
+            {!gameOrResult && (<>
             <div className="flex space-x-6 text-white">
               <NavLink to="/">Home</NavLink>
 
@@ -22,10 +27,15 @@ function RootLayout() {
               <NavLink to="/signin">Sign In</NavLink>
               <NavLink to="/signup">Sign Up</NavLink>
             </div>
+            </>)}
+            {gameOrResult &&
+            (<>
+            </>)}
           </div>
 
           {/* Navigation bar for smaller screens */}
           <div className="md:hidden flex justify-between flex-auto">
+            {!gameOrResult && (<>
             <div className="flex space-x-6">
               <NavLink to="/">Home</NavLink>
             </div>
@@ -73,6 +83,9 @@ function RootLayout() {
                 </NavLink>
               </div>
             )}
+            </>)}
+            {gameOrResult &&(<>
+            </>)}
           </div>
         </nav>
       </header>

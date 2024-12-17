@@ -1,16 +1,16 @@
+import { observable } from "mobx";
+import {
+	googleAuthentication,
+	signInWithEmail,
+	signUpWithEmail,
+} from "./firebaseSource";
+import { resolveWikiPromise } from "./wikiResolvePromise";
 import {
 	searchArtistId,
 	searchBirthPlaceId,
 	searchBirthPlaceName,
 	searchLongAndLat,
 } from "./wikiSource";
-import { resolveWikiPromise } from "./wikiResolvePromise";
-import { observable } from "mobx";
-import {
-	googleAuthentication,
-	signUpWithEmail,
-	signInWithEmail,
-} from "./firebaseSource";
 
 export const model = observable({
 	email: null,
