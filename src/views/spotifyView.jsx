@@ -52,7 +52,7 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
         {!firstSong && (
           <button
             onClick={getNewSongACB}
-            className="px-6 py-1 border border-white rounded-full rounded-3xl text-4xl text-white"
+            className="px-3 py-1 border border-white rounded-full rounded-3xl text-4xl text-white"
           >
             New song
           </button>
