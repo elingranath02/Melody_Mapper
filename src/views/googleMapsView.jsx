@@ -10,7 +10,7 @@ export function GoogleMapsView({
   model,
   onSearchArtist,
   onLogPosition,
-  paused,
+  paused,onClose
 }) {
   const startState = false;
   const [markerPosition, setMarkerPosition] = useState(null);
@@ -68,8 +68,7 @@ export function GoogleMapsView({
 
   function closeACB() {
     paused();
-    model.spotifyApi.firstSong = true;
-    window.location.replace("http://localhost:8080/");
+    return onClose();
   }
 
   function loadedACB() {

@@ -5,8 +5,8 @@ import {
   Pin,
 } from "@vis.gl/react-google-maps";
 
-export function ResultView({ model, getNewSong }) {
-  console.log(
+export function ResultView({ model, getNewSong, onClose }) {
+    console.log(
     "in result:",
     model.gameLogic.currentScore,
     model.wikiDataApi.currentBirthPlaceName,
@@ -30,6 +30,16 @@ export function ResultView({ model, getNewSong }) {
   ) {
     return (
       <div className="relative w-full h-screen overflow-hidden">
+		 <div className="fixed top-1 mt-6 right-0 w-full pointer-events-none">
+        <div className="relative flex justify-top p-4 pointer-events-auto">
+          <button
+            className="border border-white rounded-full px-5 py-3 text-white fixed-top-2"
+			onClick={closeACB}
+          >
+            X
+          </button>
+        </div>
+      </div>
         <div className="text-white text-6xl text-center mt-9">
           You got {model.gameLogic.currentScore} points!
         </div>
@@ -139,5 +149,9 @@ export function ResultView({ model, getNewSong }) {
 			"Zoom:",
 			event.detail.zoom
 		);*/
+  }
+
+  function closeACB(){
+	return onClose();
   }
 }
