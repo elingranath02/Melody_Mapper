@@ -196,6 +196,8 @@ export const artistsListSwe = [
 
 export const artistsListUS = [
 	{ name: "Beyoncé", spotifyId: "6vWDO969PvNqNYHIOW5v0m" }, // Född i Houston, Texas, USA
+	{ name: "Mac Miller", spotifyId: "4LLpKhyESsyAXpc4laK94U" }, // 
+	{ name: "Kanye West", spotifyId: "5K4W6rqBFWDnAN6FQUkS6x" }, // 
 	{ name: "Taylor Swift", spotifyId: "06HL4z0CvFAxyc27GXpf02" }, // Född i Reading, Pennsylvania, USA
 	{ name: "Ariana Grande", spotifyId: "66CXWjxzNUsdJxJ2JdwvnR" }, // Född i Boca Raton, Florida, USA
 	{ name: "Billie Eilish", spotifyId: "6qqNVTkY8uBg9cP3Jd7DAH" }, // Född i Los Angeles, California, USA
@@ -257,12 +259,11 @@ export const artistsListUS = [
 	{ name: "Whitney Houston", spotifyId: "6XpaIBNiVzIetEPCWDvAFP" }, // Född i Newark, New Jersey, USA
 	{ name: "Cyndi Lauper", spotifyId: "2BTZIqw0ntH9MvilQ3ewNY" }, // Född i Brooklyn, New York, USA
 	{ name: "Billy Joel", spotifyId: "1GxkXlMwML1oSg5eLPiAz3" }, // Född i The Bronx, New York, USA
-	{ name: "Stevie Nicks", spotifyId: "7x83XhcMbOTl1UdFsYO9kY" }, // Född i Phoenix, Arizona, USA
 	{ name: "Janet Jackson", spotifyId: "4qwGe91Bz9K2T8jXTZ815W" }, // Född i Gary, Indiana, USA
 	{ name: "Tina Turner", spotifyId: "1zuJe6b1roixEKMOtyrEak" }, // Född i Nutbush, Tennessee, USA
 	{ name: "Tupac Shakur", spotifyId: "1ZwdS5xdxEREPySFridCfh" }, // Född i East Harlem, New York, USA
 	{ name: "Notorious B.I.G.", spotifyId: "5me0Irg2ANcsgc93uaYrpb" }, // Född i Brooklyn, New York, USA
-	{ name: "Kurt Cobain", spotifyId: "6olE6TJLqED3rqDCT0FyPh" }, // Född i Aberdeen, Washington, USA
+	{ name: "Kurt Cobain", spotifyId: "6pAuTi6FXi6qFQJ1dzMXQs" }, // Född i Aberdeen, Washington, USA
 	{ name: "Britney Spears", spotifyId: "26dSoYclwsYLMAKD3tpOr4" }, // Född i McComb, Mississippi, USA
 	{ name: "Kesha", spotifyId: "6LqNN22kT3074XbTVUrhzX" }, // Född i Los Angeles, California, USA
 	{ name: "Christina Aguilera", spotifyId: "1l7ZsJRRS8wlW3WfJfPfNS" }, // Född i Staten Island, New York, USA
