@@ -1,12 +1,8 @@
-<<<<<<< HEAD
 import { LeaderboardWorldView } from "@/views/leaderboardWorldView";
 import { LeaderboardView } from "@/views/leaderboardView";
 import { LeaderboardUSAView } from "@/views/leaderboardUSAView";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-=======
-import { LeaderboardView } from "../views/leaderboardView";
->>>>>>> spotifyLoginGameModes
 
 const swedenTest = [
 	{ rank: 1, name: "SWEDEN TEST", score: 1500 },

@@ -13,18 +13,10 @@ function RootLayout() {
       <header className="bg-[#488CA0] sticky top-0 z-50 text-white">
         <nav className="flex">
           {/* Navigation bar for larger screens */}
-<<<<<<< HEAD
           <div className="hidden md:flex flex-row justify-between flex-auto my-3 mx-6 font-bold">
-            <div className="space-x-6">
-              <NavLink to="/" className="baloo-2 text-2xl">
-                MelodyMapper
-              </NavLink>
-=======
-          <div className="hidden md:flex justify-between flex-auto my-3 mx-6">
             {!gameOrResult && (<>
-            <div className="flex space-x-6 text-white">
-              <NavLink to="/">Home</NavLink>
->>>>>>> spotifyLoginGameModes
+            <div className="space-x-6">
+              <NavLink to="/" className="baloo-2 text-2xl">MelodyMapper</NavLink>
 
               <NavLink to="/leaderboard">Leaderboard</NavLink>
               <NavLink to="/howtoplay">How To Play</NavLink>
@@ -41,18 +33,10 @@ function RootLayout() {
           </div>
 
           {/* Navigation bar for smaller screens */}
-<<<<<<< HEAD
           <div className="md:hidden flex flex-row my-2 justify-between flex-auto mx-3">
-            <div className="space-x-6">
-              <NavLink to="/" className="baloo-2 font-bold text-xl">
-                MelodyMapper
-              </NavLink>
-=======
-          <div className="md:hidden flex justify-between flex-auto">
             {!gameOrResult && (<>
-            <div className="flex space-x-6">
-              <NavLink to="/">Home</NavLink>
->>>>>>> spotifyLoginGameModes
+            <div className="space-x-6">
+              <NavLink to="/" className="baloo-2 font-bold text-xl">MelodyMapper</NavLink>
             </div>
 
             {/* Hamburger menu */}
