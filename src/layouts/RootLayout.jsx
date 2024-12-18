@@ -1,19 +1,30 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 
 function RootLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const gameOrResult = location.pathname.includes('/game') || location.pathname.includes('/result');
 
   return (
     <div>
       <header className="bg-[#488CA0] sticky top-0 z-50 text-white">
         <nav className="flex">
           {/* Navigation bar for larger screens */}
+<<<<<<< HEAD
           <div className="hidden md:flex flex-row justify-between flex-auto my-3 mx-6 font-bold">
             <div className="space-x-6">
               <NavLink to="/" className="baloo-2 text-2xl">
                 MelodyMapper
               </NavLink>
+=======
+          <div className="hidden md:flex justify-between flex-auto my-3 mx-6">
+            {!gameOrResult && (<>
+            <div className="flex space-x-6 text-white">
+              <NavLink to="/">Home</NavLink>
+>>>>>>> spotifyLoginGameModes
 
               <NavLink to="/leaderboard">Leaderboard</NavLink>
               <NavLink to="/howtoplay">How To Play</NavLink>
@@ -23,14 +34,25 @@ function RootLayout() {
               <NavLink to="/signin">Sign In</NavLink>
               <NavLink to="/signup">Sign Up</NavLink>
             </div>
+            </>)}
+            {gameOrResult &&
+            (<>
+            </>)}
           </div>
 
           {/* Navigation bar for smaller screens */}
+<<<<<<< HEAD
           <div className="md:hidden flex flex-row my-2 justify-between flex-auto mx-3">
             <div className="space-x-6">
               <NavLink to="/" className="baloo-2 font-bold text-xl">
                 MelodyMapper
               </NavLink>
+=======
+          <div className="md:hidden flex justify-between flex-auto">
+            {!gameOrResult && (<>
+            <div className="flex space-x-6">
+              <NavLink to="/">Home</NavLink>
+>>>>>>> spotifyLoginGameModes
             </div>
 
             {/* Hamburger menu */}
@@ -76,6 +98,9 @@ function RootLayout() {
                 </NavLink>
               </div>
             )}
+            </>)}
+            {gameOrResult &&(<>
+            </>)}
           </div>
         </nav>
       </header>
