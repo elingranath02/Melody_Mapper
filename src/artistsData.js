@@ -136,6 +136,14 @@ export const artistsList = [
 	{ name: "Adele", spotifyId: "4dpARuHxo51G3z768sgnrY" }, // England
 	{ name: "Zayn Malik", spotifyId: "5ZsFI1h6hIdQRw2ti0hz81" }, // England
 	{ name: "Harry Styles", spotifyId: "6KImCVD70vtIoJWnq6nGn3" }, // England
+	{ name: "Noel Gallagher", spotifyId: "7sjttK1WcZeyLPn3IsQ62L" }, // England
+	{ name: "Avicii", spotifyId: "1vCWHaC5f2uS3yhpwWbIA6" }, // Sverige
+	{ name: "Grimes", spotifyId: "053q0ukIDRgzwTr4vNSwab" }, // Canada
+	{ name: "Drake", spotifyId: "3TVXtAsR1Inumwj472S9r4" }, // Finland
+	{ name: "Kygo", spotifyId: "23fqKkggKUBHNkbKtXEls4" }, // Norge
+	{ name: "Käärijä", spotifyId: "6LkMGN0t3HDNL8hIvma70r" }, // Finland
+	{ name: "Kendrick Lamar", spotifyId: "2YZyLoL8N0Wb9xBt1NhZWg" }, //USA
+	
 ];
 
 export const artistsListSwe = [
@@ -192,6 +200,7 @@ export const artistsListSwe = [
 	{ name: "Lill-Babs", spotifyId: "1YlYLkI3GlVDFSQGjMXWbt" },
 	{ name: "Sarah Klang", spotifyId: "6Pm0evhKSUGTGYDxzpGGKf" },
 	{ name: "Yung Lean", spotifyId: "67lytN32YpUxiSeWlKfHJ3" },
+	{ name: "Timbuktu", spotifyId: "4bOG1sx3QHFbOUVLNmMpPe" },
 ];
 
 export const artistsListUS = [
@@ -274,4 +283,6 @@ export const artistsListUS = [
 	{ name: "A$AP Rocky", spotifyId: "13ubrt8QOOCPljQ2FL1Kca" }, // Född i Harlem, New York, USA
 	{ name: "Lionel Richie", spotifyId: "3gMaNLQm7D9MornNILzdSl" }, // Född i Tuskegee, Alabama, USA
 	{ name: "Lady Gaga", spotifyId: "1HY2Jd0NmPuamShAr6KMms" },
+	{ name: "The Notorious B.I.G", spotifyId: "5me0Irg2ANcsgc93uaYrpb" },
+	{ name: "Kendrick Lamar", spotifyId: "2YZyLoL8N0Wb9xBt1NhZWg" },
 ];
