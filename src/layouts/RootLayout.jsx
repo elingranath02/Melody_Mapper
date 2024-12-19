@@ -33,8 +33,10 @@ function RootLayout() {
           </div>
 
           {/* Navigation bar for smaller screens */}
-          <div className="md:hidden flex flex-row my-2 justify-between flex-auto mx-3">
+
+          <div className="md:hidden flex flex-row justify-between my-3 flex-auto mx-3">
             {!gameOrResult && (<>
+
             <div className="space-x-6">
               <NavLink to="/" className="baloo-2 font-bold text-xl">MelodyMapper</NavLink>
             </div>
