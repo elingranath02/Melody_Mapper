@@ -1,5 +1,6 @@
 import backgroundImage from "../img/melodyMapperBackgroundBlaNew.png";
 import backgroundImage2 from "../img/marker.png";
+import markerGreen from "../img/markergreen.png"
 
 export function HomeView({ onStartGame }) {
   return (
@@ -13,6 +14,7 @@ export function HomeView({ onStartGame }) {
       </div>
 
       <div className="absolute z-20 inset-0 flex flex-col mt-14 text-white">
+
         <div className="flex flex-col items-center justify-center font-bold">
           <h2 className="text-[53px] md:text-[120px] md:h-[160px] baloo-2">
             Melody Mapper
@@ -34,7 +36,7 @@ export function HomeView({ onStartGame }) {
                 ></img>
 
                 <button
-                  onClick={playButtonPressedACB}
+                  onClick={playButtonPressedSweACB}
                   className="text-center justify-center mt-4 md:mt-9 px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg  opacity-90 bg-[#053544] 
                   font-bold"
                 >
@@ -56,7 +58,7 @@ export function HomeView({ onStartGame }) {
                   src="https://cdn.pixabay.com/photo/2021/02/08/10/46/world-5994330_1280.png"
                 ></img>
                 <button
-                  onClick={playButtonPressedACB}
+                  onClick={playButtonPressedWorldACB}
                   className="text-center justify-center mt-3 md:mt-9 px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg  opacity-90 bg-[#053544] 
               font-bold"
                 >
@@ -78,7 +80,7 @@ export function HomeView({ onStartGame }) {
                   src="https://cdn.pixabay.com/photo/2017/01/07/16/55/usa-1960922_1280.jpg"
                 ></img>
                 <button
-                  onClick={playButtonPressedACB}
+                  onClick={playButtonPressedUsaACB}
                   className="text-center justify-center mt-4 md:mt-9 px-7 py-3 hover:scale-125 transition-transform  rounded-3xl text-lg  opacity-90 bg-[#053544] 
               font-bold"
                 >
@@ -92,7 +94,18 @@ export function HomeView({ onStartGame }) {
     </div>
   );
 
-  function playButtonPressedACB() {
-    return onStartGame();
+  function playButtonPressedSweACB() {
+    console.log("start game");
+    return onStartGame(1);
+  }
+
+  function playButtonPressedWorldACB() {
+    console.log("start game");
+    return onStartGame(2);
+  }
+
+  function playButtonPressedUsaACB() {
+    console.log("start game");
+    return onStartGame(3);
   }
 }

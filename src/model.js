@@ -1,16 +1,16 @@
+import { observable } from "mobx";
+import {
+	googleAuthentication,
+	signInWithEmail,
+	signUpWithEmail,
+} from "./firebaseSource";
+import { resolveWikiPromise } from "./wikiResolvePromise";
 import {
 	searchArtistId,
 	searchBirthPlaceId,
 	searchBirthPlaceName,
 	searchLongAndLat,
 } from "./wikiSource";
-import { resolveWikiPromise } from "./wikiResolvePromise";
-import { observable } from "mobx";
-import {
-	googleAuthentication,
-	signUpWithEmail,
-	signInWithEmail,
-} from "./firebaseSource";
 
 export const model = observable({
 	email: null,
@@ -62,9 +62,11 @@ export const model = observable({
 
 	wikiDataApi: {
 		artists: {},
-		searchParams: {},
+		searchParams: [],
 		placesNames: [],
 		placesCoordinates: [],
+		indexes: new Set(),
+		currentArtistList: [],
 		currentArtistName: null,
 		currentArtistId: null,
 		currentBirthPlaceId: null,
@@ -85,6 +87,66 @@ export const model = observable({
 			this.placesCoordinates = [...this.placesCoordinates, longAndLat];
 		},
 
+		shiftSearchParams(){
+			this.searchParams.shift();
+		},
+
+		shiftIndexes(){
+			this.indexes = new Set([...this.indexes].slice(1));;
+		},
+
+		generateIndex(number, firstFetch){
+			if(!firstFetch){
+				console.log("error, generate new artist");
+			}
+			const numberOfLoops = this.indexes.size + number;
+			let maxI = 0;
+
+				while (this.indexes.size < numberOfLoops || maxI > 20) {
+			        const randomIndex = Math.floor(Math.random() * this.currentArtistList.length);
+					console.log("index:", randomIndex);
+					maxI++;
+					if (!this.indexes.has(randomIndex)) {
+						this.indexes.add(randomIndex);
+					}
+				}
+
+		console.log("set:", this.indexes);
+		const arrayIndexes = Array.from(this.indexes);
+
+		this.artists = arrayIndexes.map(
+			(index) => this.currentArtistList[index].name
+		);
+
+		this.searchParams = this.artists;
+
+		model.spotifyApi.spotifyIds = arrayIndexes.map(
+			(index) => this.currentArtistList[index].spotifyId
+		);
+
+		if(!firstFetch){
+			this.nextArtistAndId();
+			this.doSearch();
+			return;
+		}else if(firstFetch){
+			this.nextArtistAndId();
+			return
+		}
+		},
+
+		nextArtistAndId(){
+			this.currentArtistName = this.searchParams[0];
+			model.spotifyApi.currentSpotifyId = model.spotifyApi.spotifyIds[0];
+			console.log(
+				"new current artist and spotifyId",
+			model.spotifyApi.currentSpotifyId
+		);
+		this.shiftSearchParams();
+		model.spotifyApi.shiftSpotifyIds();
+		this.shiftIndexes();
+		console.log("removed that artist and id from searchparams");
+		},
+
 		async doSearch() {
 			console.log("Search for artist: ", this.currentArtistName);
 			await resolveWikiPromise(
@@ -92,6 +154,10 @@ export const model = observable({
 				this.searchArtistIdPromiseState
 			);
 			console.log("first fetch done!", this.searchArtistIdPromiseState.data);
+			if(!this.searchArtistIdPromiseState.data){
+				this.generateIndex(1, false);
+				return;
+			}
 			this.currentArtistId = this.searchArtistIdPromiseState.data;
 
 			await resolveWikiPromise(
@@ -102,6 +168,10 @@ export const model = observable({
 				"second fetch done!",
 				this.searchBirthPlaceIdPromiseState.data
 			);
+			if(!this.searchBirthPlaceIdPromiseState.data){
+				this.generateIndex(1, false);
+				return;
+			}
 			this.currentBirthPlaceId = this.searchBirthPlaceIdPromiseState.data;
 
 			await resolveWikiPromise(
@@ -112,6 +182,10 @@ export const model = observable({
 				"third fetch done!",
 				this.searchBirthPlaceNamePromiseState.data
 			);
+			if(!this.searchBirthPlaceNamePromiseState.data){
+				this.generateIndex(1, false);
+				return;
+			}
 			this.currentBirthPlaceNameId =
 				this.searchBirthPlaceNamePromiseState.data.id;
 			this.currentBirthPlaceName =
@@ -123,6 +197,11 @@ export const model = observable({
 				searchLongAndLat(this.currentBirthPlaceNameId),
 				this.searchLongAndLatPromiseState
 			);
+			if(!this.searchLongAndLatPromiseState.data){
+				this.generateIndex(1, false);
+				return;
+			}
+			
 			console.log("fourth fetch done!", this.searchLongAndLatPromiseState.data);
 			this.currentLongAndLat.lat = this.searchLongAndLatPromiseState.data.lat;
 			this.currentLongAndLat.lng = this.searchLongAndLatPromiseState.data.long;
@@ -200,6 +279,10 @@ export const model = observable({
 		updateNewSong(song) {
 			this.newSong = song;
 		},
+
+		shiftSpotifyIds(){
+			this.spotifyIds.shift();
+		}
 	},
 
 	firebase: {

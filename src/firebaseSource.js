@@ -65,4 +65,4 @@ function signOutUser() {
 		});
 }
 
-export { signUpWithEmail, signInWithEmail, googleAuthentication, signOutUser };
+export { googleAuthentication, signInWithEmail, signOutUser, signUpWithEmail };

@@ -1,13 +1,13 @@
-import { GoogleMapsView } from "../views/googleMapsView";
-import { observer } from "mobx-react-lite";
 import { calculateDistanceWithHaversine } from "@/haversineFormula";
-import { SpotifyView } from "@/views/spotifyView";
-import React, { useEffect, useState } from "react";
 import { calculateScore } from "@/scoreData";
+import { SpotifyView } from "@/views/spotifyView";
+import { observer } from "mobx-react-lite";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { GoogleMapsView } from "../views/googleMapsView";
 
 const GamePresenter = observer(({ model }) => {
-	const navigate = useNavigate();
+  const navigate = useNavigate();
 
 	useEffect(() => {
 		window.onSpotifyWebPlaybackSDKReady = () => {
@@ -19,122 +19,118 @@ const GamePresenter = observer(({ model }) => {
 				volume: 0.5,
 			});
 
-			model.spotifyApi.playerInstance = playerInstance;
+      model.spotifyApi.playerInstance = playerInstance;
 
-			console.log("player instance:", model.spotifyApi.playerInstance);
+      console.log("player instance:", model.spotifyApi.playerInstance);
 
-			model.spotifyApi.player = model.spotifyApi.playerInstance;
+      model.spotifyApi.player = model.spotifyApi.playerInstance;
 
-			model.spotifyApi.playerInstance.addListener("ready", ({ device_id }) => {
-				console.log("Ready with Device ID", device_id);
-				model.spotifyApi.device_id = device_id;
-			});
+      model.spotifyApi.playerInstance.addListener("ready", ({ device_id }) => {
+        console.log("Ready with Device ID", device_id);
+        model.spotifyApi.device_id = device_id;
+      });
 
-			model.spotifyApi.playerInstance.addListener(
-				"not_ready",
-				({ device_id }) => {
-					console.log("Device ID has gone offline", device_id);
-				}
-			);
+      model.spotifyApi.playerInstance.addListener(
+        "not_ready",
+        ({ device_id }) => {
+          console.log("Device ID has gone offline", device_id);
+        }
+      );
 
-			model.spotifyApi.playerInstance.addListener(
-				"player_state_changed",
-				(state) => {
-					if (state) {
-						model.spotifyApi.isPlaying = !state.paused;
-					}
-				}
-			);
+      model.spotifyApi.playerInstance.addListener(
+        "player_state_changed",
+        (state) => {
+          if (state) {
+            model.spotifyApi.isPlaying = !state.paused;
+          }
+        }
+      );
 
-			model.spotifyApi.playerInstance.connect();
-		}
+      model.spotifyApi.playerInstance.connect();
+    };
 
     const script = document.createElement("script");
-		script.src = "https://sdk.scdn.co/spotify-player.js";
-		script.async = true;
-		document.body.appendChild(script);
+    script.src = "https://sdk.scdn.co/spotify-player.js";
+    script.async = true;
+    document.body.appendChild(script);
 
-		return () => {
-			document.body.removeChild(script);
-		};
-	}, [model.spotifyApi.spotifyToken]);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, [model.spotifyApi.spotifyToken]);
 
-	return <GamePresenterRender />;
+  return <GamePresenterRender />;
 
+  function GamePresenterRender() {
+    return <div className="bg-[#226A81]">{showSpotifyAndMap()}</div>;
 
-
-	function GamePresenterRender() {
-		return <div className="bg-[#1A2B42]">{showSpotifyAndMap()}</div>;
-
-    function settingFirstSong() {
-      model.spotifyApi.firstSong = true;
+    function showSpotifyAndMap() {
+      if (model.spotifyApi.currentSpotifyId && model.spotifyApi.isActive) {
+        return (
+          <div className="flex flex-col items-center">
+            <div className="w-full flex justify-between mt-4 px-8">
+              <SpotifyView
+                model={model}
+                //isPlaying={model.spotifyApi.isPlaying}
+                onNewSong={getTopTracksACB}
+                play={playACB}
+                paused={pauseACB}
+              ></SpotifyView>
+              {conditionsForShowingMap()}
+            </div>
+          </div>
+        );
+      } else return <img src="https://i.gifer.com/ZC9Y.gif" />;
     }
 
-
-		function showSpotifyAndMap() {
-			if (model.spotifyApi.currentSpotifyId && model.spotifyApi.isActive) {
-				return (
-					<div>
-						<SpotifyView
-							model={model}
-							//isPlaying={model.spotifyApi.isPlaying}
-							onNewSong={getTopTracksACB}
-                            play={playACB}
-                            paused={pauseACB}
-						></SpotifyView>
-						{conditionsForShowingMap()}
-					</div>
-				);
-			} else return <img src="https://i.gifer.com/ZC9Y.gif" />;
-		}
-
-		function conditionsForShowingMap() {
-
-			if (!model.wikiDataApi.searchParams) {
-				return <img src="https://i.gifer.com/ZC9Y.gif" />;
-			} else if (model.wikiDataApi.searchParams) {
-				console.log("Returnerar GoogleMapsView.");
-				return (
-					<GoogleMapsView
-						onSearchArtist={searchForCoordinatesACB}
-						onLogPosition={calculateScoreACB}
-						paused={pauseACB}
-						model={model}
-						//startPosition={model.googleMapsApi.startPosition}
-						//zoomLevel={model.googleMapsApi.zoomLevel}
-					/>
-				);
-			}
-		}
+    function conditionsForShowingMap() {
+      if (!model.wikiDataApi.searchParams) {
+        return <img src="https://i.gifer.com/ZC9Y.gif" />;
+      } else if (model.wikiDataApi.searchParams) {
+        console.log("Returnerar GoogleMapsView.");
+        return (
+          <GoogleMapsView
+            onSearchArtist={searchForCoordinatesACB}
+            onLogPosition={calculateScoreACB}
+            paused={pauseACB}
+            model={model}
+			onClose={navToHomeACB}
+            //startPosition={model.googleMapsApi.startPosition}
+            //zoomLevel={model.googleMapsApi.zoomLevel}
+          />
+        );
+      }
+    }
 
     function playACB() {
-    
-        model.spotifyApi.player.resume().then(() => {
-            console.log('Resumed!');
-            model.spotifyApi.isPlaying = true;
-            console.log("Play: ", model.spotifyApi.isPlaying)
-        });
-        }
+      model.spotifyApi.player.resume().then(() => {
+        console.log("Resumed!");
+        model.spotifyApi.isPlaying = true;
+        console.log("Play: ", model.spotifyApi.isPlaying);
+      });
+    }
 
-        function pauseACB() {
-    
-            fetch(`https://api.spotify.com/v1/me/player/pause?device_id=${model.spotifyApi.device_id}`, {
-                method: "PUT",
-                headers: {
-                    Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    device_ids: [model.spotifyApi.device_id],
-                    play: false,
-                })
-                }).then(() => {
-                    console.log("Playback paused!");
-                    console.log("FirstSong: ", model.spotifyApi.firstSong )
-                    // model.spotifyApi.isPlaying = false;
-                    console.log("ISPLAYING: ", model.spotifyApi.isPlaying)
-                });
-            }
+    function pauseACB() {
+      fetch(
+        `https://api.spotify.com/v1/me/player/pause?device_id=${model.spotifyApi.device_id}`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            device_ids: [model.spotifyApi.device_id],
+            play: false,
+          }),
+        }
+      ).then(() => {
+        console.log("Playback paused!");
+        console.log("FirstSong: ", model.spotifyApi.firstSong);
+        // model.spotifyApi.isPlaying = false;
+        console.log("ISPLAYING: ", model.spotifyApi.isPlaying);
+      });
+    }
 
 		function calculateScoreACB(position) {
 			model.wikiDataApi.currentPlayerLongAndLat = position;
@@ -143,34 +139,37 @@ const GamePresenter = observer(({ model }) => {
 			console.log("Player latitude:", position.lat);
 			console.log("Player longitude:", position.lng);
 
-			if (model.wikiDataApi.currentLongAndLat) {
-				console.log(
-					"real long and lat was:",
-					model.wikiDataApi.currentLongAndLat
-				);
-				const distance = calculateDistanceWithHaversine(
-					model.wikiDataApi.currentPlayerLongAndLat,
-					model.wikiDataApi.currentLongAndLat
-				);
-				model.gameLogic.currentDistance = distance;
-				model.gameLogic.currentScore = calculateScore(
-					model.gameLogic.currentDistance,
-					model.gameLogic.currentGameMode
-				);
-				model.gameLogic.updateTotalScore(model.gameLogic.currentScore);
-				console.log("distance:", distance);
-			}
-			navigate("/result");
-		}
+      if (model.wikiDataApi.currentLongAndLat) {
+        console.log(
+          "real long and lat was:",
+          model.wikiDataApi.currentLongAndLat
+        );
+        const distance = calculateDistanceWithHaversine(
+          model.wikiDataApi.currentPlayerLongAndLat,
+          model.wikiDataApi.currentLongAndLat
+        );
+        model.gameLogic.currentDistance = distance;
+        model.gameLogic.currentScore = calculateScore(
+          model.gameLogic.currentDistance,
+          model.gameLogic.currentGameMode
+        );
+        model.gameLogic.updateTotalScore(model.gameLogic.currentScore);
+        console.log("distance:", distance);
+      }
+      navigate("/result");
+    }
 
-		function searchForCoordinatesACB() {
-			console.log("searching for currentName");
-			if (model.wikiDataApi.currentArtistName) {
-				console.log("search for artist:", model.wikiDataApi.currentArtistName);
-				model.wikiDataApi.doSearch();
-			}
-		}
+    function searchForCoordinatesACB() {
+      console.log("searching for currentName");
+      if (model.wikiDataApi.currentArtistName) {
+        console.log("search for artist:", model.wikiDataApi.currentArtistName);
+        model.wikiDataApi.doSearch();
+      }
+    }
 
+	function navToHomeACB(){
+		return navigate('/');
+	}
 
 		function getTopTracksACB() {
 			console.log("Getting top tracks");

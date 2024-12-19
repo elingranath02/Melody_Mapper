@@ -1,8 +1,12 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 
 function RootLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const gameOrResult = location.pathname.includes('/game') || location.pathname.includes('/result');
 
   return (
     <div>
@@ -10,10 +14,9 @@ function RootLayout() {
         <nav className="flex">
           {/* Navigation bar for larger screens */}
           <div className="hidden md:flex flex-row justify-between flex-auto my-3 mx-6 font-bold">
+            {!gameOrResult && (<>
             <div className="space-x-6">
-              <NavLink to="/" className="baloo-2 text-2xl">
-                MelodyMapper
-              </NavLink>
+              <NavLink to="/" className="baloo-2 text-2xl">MelodyMapper</NavLink>
 
               <NavLink to="/leaderboard">Leaderboard</NavLink>
               <NavLink to="/howtoplay">How To Play</NavLink>
@@ -23,14 +26,19 @@ function RootLayout() {
               <NavLink to="/signin">Sign In</NavLink>
               <NavLink to="/signup">Sign Up</NavLink>
             </div>
+            </>)}
+            {gameOrResult &&
+            (<>
+            </>)}
           </div>
 
           {/* Navigation bar for smaller screens */}
+
           <div className="md:hidden flex flex-row justify-between my-3 flex-auto mx-3">
+            {!gameOrResult && (<>
+
             <div className="space-x-6">
-              <NavLink to="/" className="baloo-2 font-bold text-xl">
-                MelodyMapper
-              </NavLink>
+              <NavLink to="/" className="baloo-2 font-bold text-xl">MelodyMapper</NavLink>
             </div>
 
             {/* Hamburger menu */}
@@ -76,6 +84,9 @@ function RootLayout() {
                 </NavLink>
               </div>
             )}
+            </>)}
+            {gameOrResult &&(<>
+            </>)}
           </div>
         </nav>
       </header>

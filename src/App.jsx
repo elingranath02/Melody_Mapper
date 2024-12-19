@@ -14,12 +14,12 @@ import LeaderboardPresenter from "./presenter/LeaderboardPresenter";
 import HowToPlayPresenter from "./presenter/HowToPlayPresenter";
 import GamePresenter from "./presenter/gamePresenter";
 import ResultPresenter from "./presenter/resultPresenter";
+import LogInAndStartGamePresenter from "./presenter/logInAndStartGamePresenter";
 
 // Layout
 import RootLayout from "./layouts/RootLayout";
 import { model } from "./model";
 import { observable } from "mobx";
-import GameModesPresenter from "./presenter/gameModesPresenter";
 
 const reactiveModel = observable(model);
 
@@ -33,7 +33,7 @@ const router = createBrowserRouter(
 			<Route path="leaderboard" element={<LeaderboardPresenter />} />
 			<Route path="howtoplay" element={<HowToPlayPresenter />} />
 			<Route
-				path="realgame"
+				path="game"
 				element={<GamePresenter model={reactiveModel} />}
 			/>
 			<Route
@@ -41,8 +41,8 @@ const router = createBrowserRouter(
 				element={<ResultPresenter model={reactiveModel} />}
 			/>
 			<Route
-				path="game"
-				element={<GameModesPresenter model={reactiveModel} />}
+				path="loginandstart"
+				element={<LogInAndStartGamePresenter model={reactiveModel} />}
 			/>
 			<Route
 				path="worldLeaderboard"

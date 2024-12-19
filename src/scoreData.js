@@ -1,5 +1,5 @@
 export function calculateScore(distance, gameMode) {
-	if (gameMode === 1) {
+	if (gameMode === 2) {
 		if (distance < 20) {
 			return 5000;
 		} else if (distance < 100) {
@@ -19,8 +19,8 @@ export function calculateScore(distance, gameMode) {
 		} else if (distance < 13000) {
 			return 100;
 		} else if (distance < 20000) {
-			return 0;
-		} else return 0;
+			return 1;
+		} else return 1;
 	} else if (gameMode === 2) {
 		if (distance < 2) {
 			return 5000;
@@ -44,7 +44,7 @@ export function calculateScore(distance, gameMode) {
 			return 100;
 		} else if (distance < 1430) {
 			return 10;
-		} else return 0;
+		} else return 1;
 	} else {
 		if (distance < 10) {
 			return 5000;
@@ -76,6 +76,6 @@ export function calculateScore(distance, gameMode) {
 			return 50;
 		} else if (distance < 5000) {
 			return 10;
-		} else return 0;
+		} else return 1;
 	}
 }
