@@ -66,7 +66,6 @@ export const artistsList = [
 	{ name: "Dua Lipa", spotifyId: "6M2wZ9GZgrQXHCFfjv46we" }, // Kosovo
 	{ name: "Severina", spotifyId: "2o4SmIGKjHlvB8NpkaWGSS" }, // Kroatien
 	{ name: "Nawal El Kuwaitia", spotifyId: "4iqSvJYU2R6IbLbMVhk7gQ" }, // Kuwait
-	{ name: "Alexandra Bounxouei", spotifyId: "69rZKXiexe7G5TjeZQG8C1" }, // Laos
 	{ name: "Bhudaza", spotifyId: "4s6y3rNifHuzfWFCDEX0pg" }, // Lesotho
 	{ name: "Fairuz", spotifyId: "0dwFxqYkvZLSA6U6XfQcDV" }, // Libanon
 	{ name: "Miatta Fahnbulleh", spotifyId: "73IMQDFatXABBb3ndyRrWr" }, // Liberia
