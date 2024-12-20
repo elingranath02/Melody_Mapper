@@ -65,6 +65,7 @@ export const model = observable({
 		searchParams: [],
 		placesNames: [],
 		placesCoordinates: [],
+		startIndexes: new Set(),
 		indexes: new Set(),
 		currentArtistList: [],
 		currentArtistName: null,
@@ -106,12 +107,17 @@ export const model = observable({
 			        const randomIndex = Math.floor(Math.random() * this.currentArtistList.length);
 					console.log("index:", randomIndex);
 					maxI++;
-					if (!this.indexes.has(randomIndex)) {
+					if (!this.startIndexes.has(randomIndex)) {
 						this.indexes.add(randomIndex);
 					}
 				}
 
 		console.log("set:", this.indexes);
+
+		if(firstFetch){
+			this.startIndexes = this.indexes;
+		}
+		
 		const arrayIndexes = Array.from(this.indexes);
 
 		this.artists = arrayIndexes.map(
