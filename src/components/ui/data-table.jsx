@@ -26,13 +26,13 @@ export function DataTable({ columns, data }) {
   });
 
   return (
-    <div className="rounded-md border">
+    <div className="rounded-md border text-[#488CA0]">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead key={header.id} className="text-center p-2 bg-gray-200">
+                <TableHead key={header.id} className="text-center p-2 bg-[#488CA0] text-white font-bold">
                   {header.isPlaceholder
                     ? null
                     : flexRender(
@@ -44,7 +44,7 @@ export function DataTable({ columns, data }) {
             </TableRow>
           ))}
         </TableHeader>
-        <TableBody>
+        <TableBody className="bg-[#86B8C7]">
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row) => (
               <TableRow
@@ -52,7 +52,7 @@ export function DataTable({ columns, data }) {
                 data-state={row.getIsSelected() && "selected"}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
+                  <TableCell key={cell.id} className="text-white font-bold">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}

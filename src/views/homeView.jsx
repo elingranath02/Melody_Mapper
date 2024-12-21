@@ -1,10 +1,9 @@
 import backgroundImage from "../img/melodyMapperBackgroundBlaNew.png";
 import backgroundImage2 from "../img/marker.png";
-import markerGreen from "../img/markergreen.png"
 
 export function HomeView({ onStartGame }) {
   return (
-    <div className="relative w-full min-h-screen bg-[#226A81] overflow-auto -top-2">
+    <div className="relative w-full min-h-screen bg-[#226A81] overflow-hidden -top-2">
       <div className="md:flex md:flex-row flex flex-col md:items-center md:justify-center md:gap-72 gap-20 md:mr-40 mt-20 md:mt-8">
         <img className="w-[800px] md:w-[800px] opacity-100" src={backgroundImage} />
         <img
@@ -19,7 +18,10 @@ export function HomeView({ onStartGame }) {
           <h2 className="text-[53px] md:text-[120px] md:h-[160px] baloo-2">
             Melody Mapper
           </h2>
+          <div className="typewriter0">
+
           <h3 className="text-[18px] md:text-[23px]">Choose game mode</h3>
+          </div>
         </div>
         <div className="flex flex-col md:flex-row justify-center mt-3 items-center gap-7 md:gap-10">
           <div className="text-center justify-center rounded-3xl w-64 md:w-[213px] h-[200px] md:h-80 p-2 md:p-10  bg-[#86B8C7]">
