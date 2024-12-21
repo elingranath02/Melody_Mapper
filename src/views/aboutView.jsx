@@ -6,8 +6,8 @@ import {
 
 export function AboutView({ aboutData }) {
   return (
-    <div className="bg-[#226A81]">
-      <h2 className="text-center text-[85px] text-white">About us</h2>
+    <div className="bg-[#226A81] min-h-screen">
+      <h2 className="text-center text-[75px] text-white baloo-2">About us</h2>
       <div className="md:px-11 mx-4 text-center text-2xl text-white">
         Melody Mapper has been created as a project in the course "Interaction
         Programming and the Dynamic Web, DH2642" at KTH Royal Institute of
@@ -29,7 +29,7 @@ export function AboutView({ aboutData }) {
               src={person.imgSource}
               className="mt-4 rounded-full object-cover object-top md:h-72 h-72 w-72 mx-auto hover:scale-110 bg-white"
             />
-            <p className="text-center md:mt-3 text-4xl mb-20 mx-auto">
+            <p className="text-center mt-3 text-4xl mb-20 mx-auto">
               {person.name}
             </p>
           </PopoverTrigger>

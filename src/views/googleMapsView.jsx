@@ -55,7 +55,7 @@ export function GoogleMapsView({
               onClick={logPositionACB}
               className="px-3 py-1 border border-white rounded-3xl text-white text-4xl mr-8"
             >
-              End
+              Submit
             </button>
           </div>
         </div>
