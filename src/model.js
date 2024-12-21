@@ -16,8 +16,8 @@ export const model = observable({
 	email: null,
 	accessToken: null,
 	highScores: {
-		world: null,
 		swe: null,
+		world: null,
 		usa: null,
 	},
 
@@ -25,7 +25,23 @@ export const model = observable({
 		this.email = email;
 	},
 
-	clearUser() {
+	setCurrentAccessToken(accessToken) {
+		this.accessToken = accessToken;
+	},
+
+	setHighScore(highScore, country) {
+		if (country === "swe") {
+			this.highScore.swe = highScore;
+		} else if (country === "usa") {
+			this.highScores.usa = highScore;
+		} else if (country === "world") {
+			this.highScores.world = highScore;
+		}
+
+		console.log("Highscore" + country + " set: " + score);
+	},
+
+	logOutUser() {
 		this.email = null;
 		this.accessToken = null;
 		this.highScore = {
@@ -33,15 +49,6 @@ export const model = observable({
 			swe: null,
 			usa: null,
 		};
-	},
-
-	setCurrentAccessToken(accessToken) {
-		this.accessToken = accessToken;
-	},
-
-	setHighScore(highScore) {
-		this.highScore = highScore;
-		console.log("Highscore set: " + score);
 	},
 
 	gameLogic: {
@@ -88,69 +95,71 @@ export const model = observable({
 			this.placesCoordinates = [...this.placesCoordinates, longAndLat];
 		},
 
-		shiftSearchParams(){
+		shiftSearchParams() {
 			this.searchParams.shift();
 		},
 
-		shiftIndexes(){
-			this.indexes = new Set([...this.indexes].slice(1));;
+		shiftIndexes() {
+			this.indexes = new Set([...this.indexes].slice(1));
 		},
 
-		generateIndex(number, firstFetch){
-			if(!firstFetch){
+		generateIndex(number, firstFetch) {
+			if (!firstFetch) {
 				console.log("error, generate new artist");
 			}
 			const numberOfLoops = this.indexes.size + number;
 			let maxI = 0;
 
-				while (this.indexes.size < numberOfLoops || maxI > 20) {
-			        const randomIndex = Math.floor(Math.random() * this.currentArtistList.length);
-					console.log("index:", randomIndex);
-					maxI++;
-					if (!this.startIndexes.has(randomIndex)) {
-						this.indexes.add(randomIndex);
-					}
+			while (this.indexes.size < numberOfLoops || maxI > 20) {
+				const randomIndex = Math.floor(
+					Math.random() * this.currentArtistList.length
+				);
+				console.log("index:", randomIndex);
+				maxI++;
+				if (!this.startIndexes.has(randomIndex)) {
+					this.indexes.add(randomIndex);
 				}
+			}
 
-		console.log("set:", this.indexes);
+			console.log("set:", this.indexes);
 
-		if(firstFetch){
-			this.startIndexes = this.indexes;
-		}
-		
-		const arrayIndexes = Array.from(this.indexes);
+			if (firstFetch) {
+				this.startIndexes = this.indexes;
+			}
 
-		this.artists = arrayIndexes.map(
-			(index) => this.currentArtistList[index].name
-		);
+			const arrayIndexes = Array.from(this.indexes);
 
-		this.searchParams = this.artists;
+			this.artists = arrayIndexes.map(
+				(index) => this.currentArtistList[index].name
+			);
 
-		model.spotifyApi.spotifyIds = arrayIndexes.map(
-			(index) => this.currentArtistList[index].spotifyId
-		);
+			this.searchParams = this.artists;
 
-		if(!firstFetch){
-			this.nextArtistAndId();
-			this.doSearch();
-			return;
-		}else if(firstFetch){
-			this.nextArtistAndId();
-			return
-		}
+			model.spotifyApi.spotifyIds = arrayIndexes.map(
+				(index) => this.currentArtistList[index].spotifyId
+			);
+
+			if (!firstFetch) {
+				this.nextArtistAndId();
+				this.doSearch();
+				return;
+			} else if (firstFetch) {
+				this.nextArtistAndId();
+				return;
+			}
 		},
 
-		nextArtistAndId(){
+		nextArtistAndId() {
 			this.currentArtistName = this.searchParams[0];
 			model.spotifyApi.currentSpotifyId = model.spotifyApi.spotifyIds[0];
 			console.log(
 				"new current artist and spotifyId",
-			model.spotifyApi.currentSpotifyId
-		);
-		this.shiftSearchParams();
-		model.spotifyApi.shiftSpotifyIds();
-		this.shiftIndexes();
-		console.log("removed that artist and id from searchparams");
+				model.spotifyApi.currentSpotifyId
+			);
+			this.shiftSearchParams();
+			model.spotifyApi.shiftSpotifyIds();
+			this.shiftIndexes();
+			console.log("removed that artist and id from searchparams");
 		},
 
 		async doSearch() {
@@ -160,7 +169,7 @@ export const model = observable({
 				this.searchArtistIdPromiseState
 			);
 			console.log("first fetch done!", this.searchArtistIdPromiseState.data);
-			if(!this.searchArtistIdPromiseState.data){
+			if (!this.searchArtistIdPromiseState.data) {
 				this.generateIndex(1, false);
 				return;
 			}
@@ -174,7 +183,7 @@ export const model = observable({
 				"second fetch done!",
 				this.searchBirthPlaceIdPromiseState.data
 			);
-			if(!this.searchBirthPlaceIdPromiseState.data){
+			if (!this.searchBirthPlaceIdPromiseState.data) {
 				this.generateIndex(1, false);
 				return;
 			}
@@ -188,7 +197,7 @@ export const model = observable({
 				"third fetch done!",
 				this.searchBirthPlaceNamePromiseState.data
 			);
-			if(!this.searchBirthPlaceNamePromiseState.data){
+			if (!this.searchBirthPlaceNamePromiseState.data) {
 				this.generateIndex(1, false);
 				return;
 			}
@@ -203,11 +212,11 @@ export const model = observable({
 				searchLongAndLat(this.currentBirthPlaceNameId),
 				this.searchLongAndLatPromiseState
 			);
-			if(!this.searchLongAndLatPromiseState.data){
+			if (!this.searchLongAndLatPromiseState.data) {
 				this.generateIndex(1, false);
 				return;
 			}
-			
+
 			console.log("fourth fetch done!", this.searchLongAndLatPromiseState.data);
 			this.currentLongAndLat.lat = this.searchLongAndLatPromiseState.data.lat;
 			this.currentLongAndLat.lng = this.searchLongAndLatPromiseState.data.long;
@@ -286,14 +295,22 @@ export const model = observable({
 			this.newSong = song;
 		},
 
-		shiftSpotifyIds(){
+		shiftSpotifyIds() {
 			this.spotifyIds.shift();
-		}
+		},
 	},
 
 	firebase: {
 		signUpWithEmailAndPassword(email, password) {
-			signUpWithEmail(email, password);
+			signUpWithEmail(email, password)
+				.then((promise) => {
+					this.signInWithEmailAndPassword(email, password);
+				})
+				.catch((error) => {
+					const errorCode = error.code;
+					const errorMessage = error.message;
+					console.log(errorCode, errorMessage);
+				});
 		},
 
 		signInWithEmailAndPassword(email, password) {

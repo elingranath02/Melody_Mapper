@@ -27,7 +27,6 @@ export function SignInView({ onSubmitForm }) {
     defaultValues: {
       emailAddress: "",
       password: "",
-      passwordConfirm: "",
     },
   });
 
@@ -40,7 +39,7 @@ export function SignInView({ onSubmitForm }) {
   }
 
   return (
-    <main className="flex flex-col items-center justify-between">
+    <main className="flex flex-col items-center bg-[#226A81] min-h-screen">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmitFormACB)}
@@ -76,7 +75,8 @@ export function SignInView({ onSubmitForm }) {
               </FormItem>
             )}
           />
-          <Button type="submit" className="w-full">
+          <Button type="submit" className="text-center justify-center mt-4 md:mt-9 px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
+              font-bold">
             Submit
           </Button>
         </form>
@@ -87,11 +87,12 @@ export function SignInView({ onSubmitForm }) {
       <div className="space-y-8 gap-4 max-w-md w-full">
         <Button
           onClick={onGoogleAuthenticationACB}
-          className="w-full flex items-center gap-2"
+          className="w-full flex items-center gap-2 text-center justify-center mt-4 md:mt-9 px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
+              font-bold"
         >
           <img
             src={googleIcon}
-            className="h-6 inline-block mr-1 w-5"
+            className="h-6 inline-block mr-1 w-5 "
             alt="Google Logo"
           />
           Sign in with Google
