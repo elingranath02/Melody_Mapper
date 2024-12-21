@@ -90,12 +90,26 @@ const RootLayout = observer(function RootLayoutRender({ model }) {
 									<NavLink to="/about" onClick={() => setMenuOpen(false)}>
 										About Us
 									</NavLink>
-									<NavLink to="/signin" onClick={() => setMenuOpen(false)}>
-										Sign In
-									</NavLink>
-									<NavLink to="/signup" onClick={() => setMenuOpen(false)}>
-										Sign Up
-									</NavLink>
+									{model.email && model.accessToken ? (
+										<a
+											href="/"
+											onClick={() => {
+												signOutClickedACB;
+												setMenuOpen(false);
+											}}
+										>
+											Sign Out
+										</a>
+									) : (
+										<>
+											<NavLink to="/signin" onClick={() => setMenuOpen(false)}>
+												Sign In
+											</NavLink>
+											<NavLink to="/signup" onClick={() => setMenuOpen(false)}>
+												Sign Up
+											</NavLink>
+										</>
+									)}
 								</div>
 							)}
 						</div>
