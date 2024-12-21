@@ -1,7 +1,11 @@
 import React from "react";
 import { columns } from "@/components/ui/columns";
 import { DataTable } from "@/components/ui/data-table";
-export function LeaderboardUSAView({ data, onWorldButtonClicked, onSwedenButtonClicked }) {
+export function LeaderboardUSAView({
+  data,
+  onWorldButtonClicked,
+  onSwedenButtonClicked,
+}) {
   function clickedWorldACB() {
     onWorldButtonClicked();
   }

@@ -17,7 +17,7 @@ export function AboutView({ aboutData }) {
       <div className="flex justify-center md:mt-14 flex-col md:flex-row md:flex-wrap items-center text-white">
         {aboutData.map(personLineUpCB)}
       </div>
-    </div> 
+    </div>
   );
 
   function personLineUpCB(person) {
