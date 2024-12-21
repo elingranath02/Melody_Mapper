@@ -25,12 +25,22 @@ const reactiveModel = observable(model);
 
 const router = createBrowserRouter(
 	createRoutesFromElements(
-		<Route path="/" element={<RootLayout />}>
+		<Route path="/" element={<RootLayout model={reactiveModel} />}>
 			<Route index element={<HomePresenter model={reactiveModel} />} />
 			<Route path="about" element={<AboutPresenter />} />
 			<Route path="signin" element={<SignInPresenter model={reactiveModel}/>} />
 			<Route path="signup" element={<SignUpPresenter />} />
-			<Route path="leaderboard" element={<LeaderboardPresenter />} />
+			<Route 
+				path="leaderboard" 
+				element={<LeaderboardPresenter model={reactiveModel} />} />
+			<Route
+				path="worldLeaderboard"
+				element={<LeaderboardPresenter model={reactiveModel} view="world"/>}
+			/>
+			<Route
+				path="USALeaderboard"
+				element={<LeaderboardPresenter model={reactiveModel} view="USA"/>}
+			/>
 			<Route path="howtoplay" element={<HowToPlayPresenter />} />
 			<Route
 				path="game"
@@ -43,14 +53,6 @@ const router = createBrowserRouter(
 			<Route
 				path="loginandstart"
 				element={<LogInAndStartGamePresenter model={reactiveModel} />}
-			/>
-			<Route
-				path="worldLeaderboard"
-				element={<LeaderboardPresenter view="world"/>}
-			/>
-			<Route
-				path="USALeaderboard"
-				element={<LeaderboardPresenter view="USA"/>}
 			/>
 		</Route>
 	)
