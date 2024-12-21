@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 
-import { signUpWithEmail, googleAuthentication } from "@/firebaseSource";
 import googleIcon from "@/img/googleIcon.svg";
 
 const formSchema = z
@@ -31,7 +30,7 @@ function verifyPasswordsACB(data) {
 	return data.password === data.passwordConfirm;
 }
 
-export function SignUpView({ onSubmitForm }) {
+export function SignUpView({ onSubmitForm, onGoogleAuth }) {
 	const form = useForm({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
@@ -41,9 +40,12 @@ export function SignUpView({ onSubmitForm }) {
 		},
 	});
 
-	async function onSubmitFormACB(values) {
-		const { emailAddress, password } = values;
-		await signUpWithEmail(emailAddress, password);
+	function onSubmitFormACB(values) {
+		onSubmitForm(values);
+	}
+
+	function onGoogleAuthACB() {
+		onGoogleAuth();
 	}
 
 	return (
@@ -114,7 +116,7 @@ export function SignUpView({ onSubmitForm }) {
 
 			<div className="space-y-8 gap-4 max-w-md w-full">
 				<Button
-					onClick={googleAuthentication}
+					onClick={onGoogleAuthACB}
 					className="w-full flex items-center gap-2 text-center justify-center mt-4 md:mt-9 px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
               font-bold"
 				>

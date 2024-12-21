@@ -32,11 +32,9 @@ export const model = observable({
 	setHighScore(highScore, country) {
 		if (country === "swe") {
 			this.highScore.swe = highScore;
-		}
-		else if (country === "usa") {
+		} else if (country === "usa") {
 			this.highScores.usa = highScore;
-		}
-		else if (country === "world") {
+		} else if (country === "world") {
 			this.highScores.world = highScore;
 		}
 
@@ -52,8 +50,6 @@ export const model = observable({
 			usa: null,
 		};
 	},
-
-
 
 	gameLogic: {
 		currentDistance: null,
@@ -306,7 +302,15 @@ export const model = observable({
 
 	firebase: {
 		signUpWithEmailAndPassword(email, password) {
-			signUpWithEmail(email, password);
+			signUpWithEmail(email, password)
+				.then((promise) => {
+					this.signInWithEmailAndPassword(email, password);
+				})
+				.catch((error) => {
+					const errorCode = error.code;
+					const errorMessage = error.message;
+					console.log(errorCode, errorMessage);
+				});
 		},
 
 		signInWithEmailAndPassword(email, password) {

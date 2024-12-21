@@ -1,8 +1,9 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { observer } from "mobx-react-lite";
 
-function RootLayout({ model }) {
+const RootLayout = observer(function RootLayoutRender({ model }) {
 	const [menuOpen, setMenuOpen] = useState(false);
 	const location = useLocation();
 
@@ -33,12 +34,10 @@ function RootLayout({ model }) {
 								<NavLink to="/about">About Us</NavLink>
 							</div>
 							<div className="space-x-6 my-1">
-								{console.log("EMAIL:", model.email)}
-								{console.log("TOKEN:", model.accessToken)}
 								{model.email && model.accessToken ? (
-									<NavLink to="/" onClick={signOutClickedACB()}>
+									<a href="/" onClick={signOutClickedACB}>
 										Sign Out
-									</NavLink>
+									</a>
 								) : (
 									<>
 										<NavLink to="/signin">Sign In</NavLink>
@@ -109,6 +108,6 @@ function RootLayout({ model }) {
 			</main>
 		</div>
 	);
-}
+});
 
 export default RootLayout;
