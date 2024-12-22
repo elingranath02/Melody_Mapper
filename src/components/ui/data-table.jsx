@@ -24,7 +24,7 @@ export function DataTable({ columns, data }) {
   });
 
   return (
-    <div className="rounded-md border mx-20 my-10 text-[#488CA0]">
+    <div className="rounded-md border mx-10 md:mx-20 my-10 text-[#488CA0]">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
