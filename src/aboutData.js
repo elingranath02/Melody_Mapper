@@ -1,6 +1,7 @@
 import emma from "./img/emma.png";
 import simon from "./img/simon.png";
 import elin from "./img/elin.png";
+import flora from "./img/flora.png";
 
 
 export const aboutData = [
@@ -22,7 +23,7 @@ export const aboutData = [
     id: 3,
     name: "Flora Lindberg",
     imgSource:
-      "https://upload.wikimedia.org/wikipedia/commons/a/af/Basic_square.svg",
+      flora,
     git: "https://github.com/floralindberg",
     linkedIn: null,
   },
