@@ -38,16 +38,15 @@ export function SpotifyLoginView({ model, redirectPage }) {
   const SPOTIFY_REDIRECT = REDIRECT_URI + redirectPage;
 
 	return (
-		<div className="justify-center items-center ">
-			<div className=" bg-[#226A81] w-screen h-screen overflow-y-scroll ">
-				<div className=" mt-48 items-center justify-center flex flex-col ">
+		
+			<div className="bg-[#226A81] h-screen overflow-y-scroll ">
+				<div className="mt-48 items-center justify-center flex flex-col w-[90%] md:w-full mx-auto">
 					<img
 						src="https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg"
 						alt="Spotify Logo"
-						className="items-center justify-center "
 					/>
-					<div className="">
-						<button className="px-3 py-1 border border-4 border-[#1DB954] rounded-3xl text-xl  ml-56 text-[#1DB954] flex-coljustify-center ">
+					<div>
+						<button className="mt-3 px-3 py-1 border-4 border-[#1DB954] rounded-3xl text-[#1DB954]">
 							<a
 								href={`${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${SPOTIFY_REDIRECT}&response_type=${RESPONSE_TYPE}&scope=${SCOPE}`}
 								className="text-3xl bold"
@@ -58,6 +57,6 @@ export function SpotifyLoginView({ model, redirectPage }) {
 					</div>
 				</div>
 			</div>
-		</div>
+		
 	);
 }

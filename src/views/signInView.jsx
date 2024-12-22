@@ -39,23 +39,25 @@ export function SignInView({ onSubmitForm, onGoogleAuth }) {
   }
 
   return (
-    <main className="flex flex-col items-center bg-[#226A81] min-h-screen">
+    <main className="flex flex-col items-center bg-[#226A81] min-h-screen text-white font-semibold">
+      <h2 className="text-center text-[75px] text-white baloo-2 mt-10">Sign in</h2>
       <Form {...form}>
         <form
-          onSubmit={form.handleSubmit(onSubmitFormACB)}
-          className="space-y-8 gap-4 max-w-md w-full"
+          onSubmit={form.handleSubmit(onSubmitFormACB)}r
+          className="space-y-8 gap-4 mt-5 max-w-sm md:max-w-md w-full"
         >
           <FormField
             control={form.control}
             name="emailAddress"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email address</FormLabel>
+                <FormLabel className="font-bold">Email address</FormLabel>
                 <FormControl>
                   <Input
                     placeholder="john.doe@example.com"
                     type="email"
                     {...field}
+                    className="bg-[#86B8C7] border-transparent"
                   />
                 </FormControl>
                 <FormMessage />
@@ -67,28 +69,36 @@ export function SignInView({ onSubmitForm, onGoogleAuth }) {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Password</FormLabel>
+                <FormLabel className="font-bold">Password</FormLabel>
                 <FormControl>
-                  <Input placeholder="Password" type="password" {...field} />
+                  <Input 
+                  placeholder="Password" 
+                  type="password" 
+                  {...field} 
+                  className="bg-[#86B8C7] border-transparent"
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-          <Button type="submit" className="text-center justify-center mt-4 md:mt-9 px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
-              font-bold">
+          <Button
+            type="submit"
+            className="flex items-center text-center justify-center mt-4 md:mt-9 px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
+              font-bold mx-auto"
+          >
             Submit
           </Button>
         </form>
       </Form>
 
-      <p className="mb-3">OR</p>
+      <p className="my-5">OR</p>
 
       <div className="space-y-8 gap-4 max-w-md w-full">
         <Button
           onClick={onGoogleAuthenticationACB}
-          className="w-full flex items-center gap-2 text-center justify-center mt-4 md:mt-9 px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
-              font-bold"
+          className="w-72 flex items-center gap-2 text-center justify-center px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
+              font-bold mx-auto"
         >
           <img
             src={googleIcon}
