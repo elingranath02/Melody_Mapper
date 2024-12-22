@@ -20,7 +20,7 @@ export function HomeView({ onStartGame }) {
           <h2 className="text-[53px] md:text-[120px] md:h-[160px] baloo-2">
             Melody Mapper
           </h2>
-          <div className="typewriter0">
+          <div className="typewriter0 whitespace-nowrap">
             <h3 className="text-[18px] md:text-[23px]">Choose game mode</h3>
           </div>
         </div>
@@ -48,7 +48,7 @@ export function HomeView({ onStartGame }) {
             </div>
           </div>
 
-          <div className="text-center justify-center rounded-3xl h-[210px] w-72 md:w-[213px] md:h-[345px] p-3 md:p-8 bg-[#86B8C7]">
+          <div className="text-center justify-center rounded-3xl h-[210px] w-64 md:w-[213px] md:h-[345px] p-3 md:p-8 bg-[#86B8C7]">
             <div className="md:flex md:flex-col items-center">
               <div className="flex flex-col items-center">
                 <div className="text-3xl font-bold md:mt-1">WORLD</div>

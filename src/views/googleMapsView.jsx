@@ -17,7 +17,7 @@ export function GoogleMapsView({
   const [markerState, setMarkerState] = useState(startState);
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div className="relative w-full min-h-screen overflow-hidden">
       <div className="fixed top-1 mt-4 right-0 w-full pointer-events-none">
         <div className="relative flex justify-top p-4 pointer-events-auto">
           <button
@@ -32,7 +32,7 @@ export function GoogleMapsView({
         apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"
         onLoad={loadedACB}
       >
-        <div className="h-3/4 w-3/4 mx-auto mt-7">
+        <div className="h-3/4 md:w-3/4 mx-auto mt-24 md:mt-7">
           <Map
             defaultZoom={model.googleMapsApi.zoomLevel}
             defaultCenter={model.googleMapsApi.startPosition}
@@ -48,7 +48,7 @@ export function GoogleMapsView({
             {showMarker(markerState)}
           </Map>
         </div>
-        <div className="fixed bottom-1 right-0 w-full pointer-events-none">
+        <div className="fixed -bottom-1 right-0 w-full pointer-events-none">
           <div className="relative flex justify-end p-4 pointer-events-auto">
             <button
               disabled={!markerState}

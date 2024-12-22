@@ -24,7 +24,7 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
 
   return (
     <div className="fixed bottom-0 left-0 w-4/6 z-20">
-      <div className="relative z-0 flex justify-left p-4 ml-5">
+      <div className="relative z-0 flex justify-left p-4 ml-2">
         {firstSong && (
           <button onClick={getNewSongACB}>
             <img
