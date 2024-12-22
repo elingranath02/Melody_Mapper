@@ -2,6 +2,7 @@ import { observable } from "mobx";
 import {
 	googleAuthentication,
 	signInWithEmail,
+	signOutUser,
 	signUpWithEmail,
 } from "./firebaseSource";
 import { resolveWikiPromise } from "./wikiResolvePromise";
@@ -49,6 +50,8 @@ export const model = observable({
 			swe: null,
 			usa: null,
 		};
+		this.spotifyApi.isLoggedIn = false,
+		signOutUser();
 	},
 
 	gameLogic: {
@@ -326,7 +329,14 @@ export const model = observable({
 		},
 
 		initiateGoogleAuthentication() {
-			googleAuthentication();
+			googleAuthentication()
+				.then(({ email, accessToken }) => {
+					model.setCurrentAccessToken(accessToken);
+					model.setCurrentEmail(email);
+				})
+				.catch((error) => {
+					console.error("Failed to initiate Google authentication:", error);
+				});
 		},
 	},
 });

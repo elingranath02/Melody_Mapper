@@ -1,5 +1,6 @@
 import {
 	createUserWithEmailAndPassword,
+	getAdditionalUserInfo,
 	GoogleAuthProvider,
 	signInWithEmailAndPassword,
 	signInWithPopup,
@@ -13,15 +14,10 @@ const signUpWithEmail = async (email, password) => {
 		email,
 		password
 	)
-		.then((userCredential) => {
-			// Logged in automatically if successful
-			const user = userCredential.user;
-			console.log(user);
-			// ...
-		})
 		.catch((error) => {
 			const errorCode = error.code;
 			const errorMessage = error.message;
+			console.log(errorCode, errorMessage);
 		});
 };
 
@@ -30,36 +26,34 @@ const signInWithEmail = async (email, password) => {
 		auth,
 		email,
 		password
-	)
-		.catch((error) => {
-			const errorCode = error.code;
-			const errorMessage = error.message;
-			console.log(errorCode, errorMessage);
-		});
+	).catch((error) => {
+		const errorCode = error.code;
+		const errorMessage = error.message;
+		console.log(errorCode, errorMessage);
+	});
 	return userCredentials;
 };
 
 const googleAuthentication = async () => {
-	const provider = new GoogleAuthProvider();
-	signInWithPopup(auth, provider)
-		.then((result) => {
-			const credential = GoogleAuthProvider.credentialFromResult(result);
-			const token = credential.accessToken;
-			const email = result.customData.email;
-		})
-		.catch((error) => {
-			const errorCode = error.code;
-			const errorMessage = error.message;
-			const email = error.customData.email;
-			const credential = GoogleAuthProvider.credentialFromError(error);
-		});
+	try {
+		const provider = new GoogleAuthProvider();
+		const result = await signInWithPopup(auth, provider);
+
+		const user = result.user;
+		const email = user.email;
+
+		const credential = GoogleAuthProvider.credentialFromResult(result);
+		const accessToken = credential.accessToken;
+
+		return { email, accessToken }; // Ensure you return the email and access token
+	} catch (error) {
+		console.error("Authentication error:", error);
+		throw new Error(`Failed to authenticate: ${error.message}`);
+	}
 };
 
 function signOutUser() {
 	signOut(auth)
-		.then(() => {
-			console.log("User is signed out!");
-		})
 		.catch((error) => {
 			console.log("Could not log out", error.code, error.message);
 		});
