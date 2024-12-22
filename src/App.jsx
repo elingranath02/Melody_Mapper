@@ -4,6 +4,7 @@ import {
 	createRoutesFromElements,
 	RouterProvider,
 } from "react-router-dom";
+import { observer } from "mobx-react-lite";
 
 // Presenters
 import HomePresenter from "./presenter/HomePresenter";
@@ -19,7 +20,7 @@ import LogInAndStartGamePresenter from "./presenter/logInAndStartGamePresenter";
 // Layout
 import RootLayout from "./layouts/RootLayout";
 
-function App({ reactiveModel }) {
+const App = observer(({ reactiveModel }) => {
 	const router = createBrowserRouter(
 		createRoutesFromElements(
 			<Route path="/" element={<RootLayout model={reactiveModel} />}>
@@ -61,6 +62,6 @@ function App({ reactiveModel }) {
 		)
 	);
 	return <RouterProvider router={router} />;
-}
+});
 
 export default App;

@@ -1,6 +1,5 @@
 import {
 	createUserWithEmailAndPassword,
-	getAdditionalUserInfo,
 	GoogleAuthProvider,
 	signInWithEmailAndPassword,
 	signInWithPopup,
@@ -9,16 +8,11 @@ import {
 import { auth } from "./firebaseConfig";
 
 const signUpWithEmail = async (email, password) => {
-	const userCredentials = await createUserWithEmailAndPassword(
-		auth,
-		email,
-		password
-	)
-		.catch((error) => {
-			const errorCode = error.code;
-			const errorMessage = error.message;
-			console.log(errorCode, errorMessage);
-		});
+	await createUserWithEmailAndPassword(auth, email, password).catch((error) => {
+		const errorCode = error.code;
+		const errorMessage = error.message;
+		console.log(errorCode, errorMessage);
+	});
 };
 
 const signInWithEmail = async (email, password) => {
@@ -45,7 +39,7 @@ const googleAuthentication = async () => {
 		const credential = GoogleAuthProvider.credentialFromResult(result);
 		const accessToken = credential.accessToken;
 
-		return { email, accessToken }; // Ensure you return the email and access token
+		return { email, accessToken };
 	} catch (error) {
 		console.error("Authentication error:", error);
 		throw new Error(`Failed to authenticate: ${error.message}`);
@@ -53,10 +47,19 @@ const googleAuthentication = async () => {
 };
 
 function signOutUser() {
-	signOut(auth)
-		.catch((error) => {
-			console.log("Could not log out", error.code, error.message);
-		});
+	signOut(auth).catch((error) => {
+		console.log("Could not log out", error.code, error.message);
+	});
 }
 
-export { googleAuthentication, signInWithEmail, signOutUser, signUpWithEmail };
+function convertEmailToFirebaseId(email) {
+	return email.replace(/\./g, "_");
+}
+
+export {
+	googleAuthentication,
+	signInWithEmail,
+	signOutUser,
+	signUpWithEmail,
+	convertEmailToFirebaseId,
+};
