@@ -1,5 +1,5 @@
 import backgroundImage from "../img/melodyMapperBackgroundBlaNew.png";
-import backgroundImage2 from "../img/marker.png";
+import backgroundImage2 from "../img/markerRed.png";
 
 export function HomeView({ onStartGame }) {
   return (
