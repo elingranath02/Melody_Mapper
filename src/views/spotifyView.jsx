@@ -1,5 +1,5 @@
 
-import React, { useState, useLayoutEffect, useEffect } from "react";
+import { useState, useLayoutEffect, useEffect } from "react";
 import playImage from "../img/play.png";
 import pauseImage from "../img/pause.png";
 export function SpotifyView({ model, onNewSong, play, paused }) {

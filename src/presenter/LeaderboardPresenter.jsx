@@ -2,99 +2,97 @@ import { LeaderboardView } from "@/views/leaderboardView";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const swedenTest = [
-  { rank: 1, name: "SWEDEN TEST", score: 1500 },
-  { rank: 2, name: "Jane Smith", score: 1450 },
-  { rank: 3, name: "Alex Johnson", score: 1400 },
-  { rank: 4, name: "Alice Brown", score: 1300 },
-  { rank: 5, name: "Alice Brown", score: 1200 },
-  { rank: 6, name: "Alice Brown", score: 1100 },
-  { rank: 7, name: "Alice Brown", score: 1000 },
-  { rank: 8, name: "Alice Brown", score: 900 },
-  { rank: 9, name: "Alice Brown", score: 800 },
-  { rank: 10, name: "Alice Brown", score: 700 },
-];
+function LeaderboardPresenter({ view, model }) {
+	const navigate = useNavigate();
 
-const worldTest = [
-  { rank: 1, name: "WORLD TEST", score: 1500 },
-  { rank: 2, name: "Jane Smith", score: 1450 },
-  { rank: 3, name: "Alex Johnson", score: 1400 },
-  { rank: 4, name: "Alice Brown", score: 1300 },
-  { rank: 5, name: "Alice Brown", score: 1200 },
-  { rank: 6, name: "Alice Brown", score: 1100 },
-  { rank: 7, name: "Alice Brown", score: 1000 },
-  { rank: 8, name: "Alice Brown", score: 900 },
-  { rank: 9, name: "Alice Brown", score: 800 },
-  { rank: 10, name: "Alice Brown", score: 700 },
-];
+	const [userData, setUserData] = useState({});
 
-const USATest = [
-  { rank: 1, name: "USA TEST", score: 1500 },
-  { rank: 2, name: "Jane Smith", score: 1450 },
-  { rank: 3, name: "Alex Johnson", score: 1400 },
-  { rank: 4, name: "Alice Brown", score: 1300 },
-  { rank: 5, name: "Alice Brown", score: 1200 },
-  { rank: 6, name: "Alice Brown", score: 1100 },
-  { rank: 7, name: "Alice Brown", score: 1000 },
-  { rank: 8, name: "Alice Brown", score: 900 },
-  { rank: 9, name: "Alice Brown", score: 800 },
-  { rank: 10, name: "Alice Brown", score: 700 },
-];
+	useEffect(() => {
+		const fetchData = async () => {
+			try {
+				const data = await model.firebase.readAllUsersFromFirebase();
 
-function LeaderboardPresenter({ view }) {
-  const navigate = useNavigate();
-  // const [data, setData] = useState([]);
-  // useEffect(() => {
-  //   async function fetchData() {
-  //     const result = await fetchLeaderboardData();
-  //     setData(result);
-  //   }
+				if (data) {
+					setUserData(data);
+				} else {
+					setUserData({});
+				}
+			} catch (error) {
+				console.error("Error fetching user data:", error);
+				setUserData({});
+			}
+		};
 
-  //   fetchData();
-  // }, []);
+		fetchData();
+	}, [view, model]);
 
-  if (view === "world") {
-    return (
-      <LeaderboardView
-        data={worldTest}
-        onUSAButtonClicked={navToUSALeaderboardACB}
-        onSwedenButtonClicked={navToSwedenLeaderboardACB}
-        disabledButton="WORLD"
-      />
-    );
-  }
+	function fetchTopScores(country) {
+		function sortScoresCB(a, b) {
+			return b.score - a.score;
+		}
 
-  if (view === "USA") {
-    return (
-      <LeaderboardView
-        data={USATest}
-        onWorldButtonClicked={navToWorldLeaderboardACB}
-        onSwedenButtonClicked={navToSwedenLeaderboardACB}
-        disabledButton="USA"
-      />
-    );
-  }
+		const topScores = [];
 
-  return (
-    <LeaderboardView
-      data={swedenTest}
-      onWorldButtonClicked={navToWorldLeaderboardACB}
-      onUSAButtonClicked={navToUSALeaderboardACB}
-      disabledButton="SWEDEN"
-    />
-  );
+		Object.entries(userData).forEach(([key, user]) => {
+			const score = user.topScores[country];
 
-  function navToWorldLeaderboardACB() {
-    navigate("/worldLeaderboard");
-  }
+			if (score) {
+				topScores.push({
+					name: user.userAlias,
+					score: score,
+				});
+			}
+		});
+		topScores.sort(sortScoresCB);
+		topScores.forEach((entry, index) => {
+			entry.rank = index + 1;
+		});
 
-  function navToUSALeaderboardACB() {
-    navigate("/USALeaderboard");
-  }
+		return topScores.slice(0, 10);
+	}
 
-  function navToSwedenLeaderboardACB() {
-    navigate("/leaderboard");
-  }
+	if (view === "world") {
+		return (
+			<LeaderboardView
+				data={fetchTopScores("world")}
+				onUSAButtonClicked={navToUSALeaderboardACB}
+				onSwedenButtonClicked={navToSwedenLeaderboardACB}
+				disabledButton="WORLD"
+			/>
+		);
+	}
+
+	if (view === "USA") {
+		return (
+			<LeaderboardView
+				data={fetchTopScores("usa")}
+				onWorldButtonClicked={navToWorldLeaderboardACB}
+				onSwedenButtonClicked={navToSwedenLeaderboardACB}
+				disabledButton="USA"
+			/>
+		);
+	}
+
+	return (
+		<LeaderboardView
+			data={fetchTopScores("swe")}
+			onWorldButtonClicked={navToWorldLeaderboardACB}
+			onUSAButtonClicked={navToUSALeaderboardACB}
+			disabledButton="SWEDEN"
+		/>
+	);
+
+	function navToWorldLeaderboardACB() {
+		navigate("/worldLeaderboard");
+	}
+
+	function navToUSALeaderboardACB() {
+		navigate("/USALeaderboard");
+	}
+
+	function navToSwedenLeaderboardACB() {
+		navigate("/leaderboard");
+	}
 }
 
 export default LeaderboardPresenter;
