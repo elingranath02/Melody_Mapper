@@ -29,7 +29,7 @@ function isSingerCB(result){
 }
 
 function filterKeywords(description){
-    const keywords = ["singer", "musician", "songwriter", "rapper", "songwriter"];
+    const keywords = ["singer", "musician", "songwriter", "rapper", "songwriter", "DJ"];
     return keywords.some(function (keyword){
         return description.includes(keyword);
     });

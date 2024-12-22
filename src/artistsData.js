@@ -138,10 +138,14 @@ export const artistsList = [
 	{ name: "Noel Gallagher", spotifyId: "7sjttK1WcZeyLPn3IsQ62L" }, // England
 	{ name: "Avicii", spotifyId: "1vCWHaC5f2uS3yhpwWbIA6" }, // Sverige
 	{ name: "Grimes", spotifyId: "053q0ukIDRgzwTr4vNSwab" }, // Canada
-	{ name: "Drake", spotifyId: "3TVXtAsR1Inumwj472S9r4" }, // Finland
+	{ name: "Drake", spotifyId: "3TVXtAsR1Inumwj472S9r4" }, // Canada
 	{ name: "Kygo", spotifyId: "23fqKkggKUBHNkbKtXEls4" }, // Norge
 	{ name: "Käärijä", spotifyId: "6LkMGN0t3HDNL8hIvma70r" }, // Finland
 	{ name: "Kendrick Lamar", spotifyId: "2YZyLoL8N0Wb9xBt1NhZWg" }, //USA
+	{ name: "Nena", spotifyId: "6Tz0QRoe083BcOo2YbG9lV" }, //Tyskland
+	{ name: "David Guetta", spotifyId: "1Cs0zKBU1kc0i8ypK3B9ai" }, //Frankrike
+	{ name: "Hozier", spotifyId: "2FXC3k01G6Gw61bmprjgqS" }, //Irland
+	{ name: "Gotye", spotifyId: "2AsusXITU8P25dlRNhcAbG" }, //Belgien
 	
 ];
 
