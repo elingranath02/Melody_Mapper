@@ -29,19 +29,19 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
           <button onClick={getNewSongACB}>
             <img
               src={playImage}
-              className="max-w-10 max-b-10 mr-8 ml-3"
+              className="max-w-12 max-b-12 mr-8 ml-3"
               alt="Play"
             />
           </button>
         )}
         {isPlaying && (
           <button onClick={pauseACB}>
-            <img src={pauseImage} className="max-w-10 max-b-10 mr-8 ml-3" />
+            <img src={pauseImage} className="max-w-12 max-b-12 mr-8 ml-3" />
           </button>
         )}
         {!firstSong && !isPlaying && (
           <button onClick={playACB}>
-            <img src={playImage} className="max-w-10 max-b-10 mr-8 ml-3" />
+            <img src={playImage} className="max-w-12 max-b-12 mr-8 ml-3" />
           </button>
         )}
         {!firstSong && (

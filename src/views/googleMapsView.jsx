@@ -21,7 +21,7 @@ export function GoogleMapsView({
       <div className="fixed top-1 mt-4 right-0 w-full pointer-events-none">
         <div className="relative flex justify-top p-4 pointer-events-auto">
           <button
-            className="border border-white rounded-full px-5 py-3 text-white fixed-top-2"
+            className="border border-white rounded-full px-4 py-2 text-white fixed-top-2"
             onClick={closeACB}
           >
             X
