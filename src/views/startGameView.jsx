@@ -1,7 +1,7 @@
 export function StartGameView({ onStartClicked }) {
   return (
     <div className="flex flex-wrap md:whitespace-nowrap items-center justify-center px-4 overflow-x-hidden">
-      <div className="space-y-8 text-white mb-48 font-bold text-xs md:text-xl text-center">
+      <div className="space-y-8 text-white mb-48 mt-56 font-bold text-xs md:text-xl text-center">
         <div className="typewriter">
           <h1>
             Don't forget to double click to place the pin.
