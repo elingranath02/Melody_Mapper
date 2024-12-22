@@ -2,7 +2,8 @@ import { ResultView } from "@/views/resultView";
 import { FinalResultView } from "@/views/finalResultView";
 import { observer } from "mobx-react-lite";
 import { useNavigate } from "react-router-dom";
-import React, { useState } from "react";
+import { useState } from "react";
+import { LoadingView } from "@/views/loadingView";
 
 const ResultPresenter = observer(function ResultPresenterRender({ model }) {
 	const navigate = useNavigate();
@@ -37,9 +38,7 @@ const ResultPresenter = observer(function ResultPresenterRender({ model }) {
 		);
 	} else {
 		return (
-			<div className="bg-[#226A81] relative w-full h-screen overflow-hidden">
-				<img src="https://i.gifer.com/ZC9Y.gif" />
-			</div>
+			<LoadingView />
 		);
 	}
 

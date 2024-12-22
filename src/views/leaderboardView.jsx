@@ -1,4 +1,3 @@
-import React from "react";
 import { columns } from "@/components/ui/columns";
 import { DataTable } from "@/components/ui/data-table";
 import { LeaderboardButton } from "../leaderboardButton";

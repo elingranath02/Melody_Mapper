@@ -1,6 +1,5 @@
 import { observer } from "mobx-react-lite";
 import { useNavigate } from "react-router-dom";
-import React from "react";
 import { StartGameView } from "@/views/startGameView.jsx";
 import { SpotifyLoginView } from "@/views/spotifyLoginView";
 import { artistsList, artistsListSwe, artistsListUS } from "@/artistsData";

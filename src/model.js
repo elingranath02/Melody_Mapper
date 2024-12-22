@@ -391,6 +391,16 @@ export const model = observable({
 				});
 		},
 
+		readAllUsersFromFirebase() {
+			return get(ref(db, this.PATH)).then((snapshot) => {
+				if (snapshot.exists()) {
+					return snapshot.val();
+				} else {
+					return null;
+				}
+			});
+		},
+
 		async persistanceToModel() {
 			const data = await this.readUserDataFromFirebase();
 			model.setAlias(data.userAlias);
