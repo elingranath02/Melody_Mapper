@@ -1,5 +1,3 @@
-
-
 import PropTypes from "prop-types";
 import {
   flexRender,
@@ -26,13 +24,16 @@ export function DataTable({ columns, data }) {
   });
 
   return (
-    <div className="rounded-md border text-[#488CA0]">
+    <div className="rounded-md border mx-20 my-10 text-[#488CA0]">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead key={header.id} className="text-center p-2 bg-[#488CA0] text-white font-bold">
+                <TableHead
+                  key={header.id}
+                  className="text-center p-2 bg-[#488CA0] text-white font-bold"
+                >
                   {header.isPlaceholder
                     ? null
                     : flexRender(

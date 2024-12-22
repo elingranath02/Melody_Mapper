@@ -1,11 +1,18 @@
 import React from "react";
 import { columns } from "@/components/ui/columns";
 import { DataTable } from "@/components/ui/data-table";
+import { LeaderboardButton } from "../leaderboardButton";
 export function LeaderboardView({
   data,
   onWorldButtonClicked,
   onUSAButtonClicked,
+  onSwedenButtonClicked,
+  disabledButton,
 }) {
+  function clickedSwedenACB() {
+    onSwedenButtonClicked();
+  }
+
   function clickedWorldACB() {
     onWorldButtonClicked();
   }
@@ -15,29 +22,29 @@ export function LeaderboardView({
   }
 
   return (
-    <div className="bg-[#226A81] h-screen">
-      <div className="flex flex-row ml-[475px]  gap-5 text-white font-bold">
-        <button
-          disabled
-          className="text-center  mt-10 px-[25px] py-3 rounded-3xl text-lg  opacity-60 bg-[#053544]"
-        >
-          SWEDEN
-        </button>
-        <button
-          onClick={clickedWorldACB}
-          className="text-center  mt-10 px-[30px] py-3 hover:scale-125 transition-transform  rounded-3xl text-lg  opacity-90 bg-[#053544]"
-        >
-          WORLD
-        </button>
-        <button
-          onClick={clickedUsaACB}
-          className="text-center mt-10 px-[40px] py-3 hover:scale-125 transition-transform  rounded-3xl text-lg  opacity-90 bg-[#053544]"
-        >
-          USA
-        </button>
-      </div>
-      <div className="relative max-w-full mx-4 md:mx-20 top-10 ">
-        <DataTable columns={columns} data={data} />
+    <div className="bg-[#226A81] min-h-screen">
+      <div className="flex flex-col items-center">
+        <h2 className="text-[75px] text-white baloo-2 mt-10">Leaderboard</h2>
+        <div className="flex flex-row gap-5 text-white font-bold">
+          <LeaderboardButton
+            disabled={disabledButton === "SWEDEN"}
+            onClick={clickedSwedenACB}
+            country={"SWEDEN"}
+          />
+          <LeaderboardButton
+            disabled={disabledButton === "WORLD"}
+            onClick={clickedWorldACB}
+            country={"WORLD"}
+          />
+          <LeaderboardButton
+            disabled={disabledButton === "USA"}
+            onClick={clickedUsaACB}
+            country={"USA"}
+          />
+        </div>
+        <div className="w-full">
+          <DataTable columns={columns} data={data} />
+        </div>
       </div>
     </div>
   );
