@@ -1,5 +1,7 @@
 import emma from "./img/emma.png";
 import simon from "./img/simon.png";
+import elin from "./img/elin.png";
+
 
 export const aboutData = [
   {
@@ -12,8 +14,7 @@ export const aboutData = [
   {
     id: 2,
     name: "Elin Granath",
-    imgSource:
-      "https://upload.wikimedia.org/wikipedia/commons/a/af/Basic_square.svg",
+    imgSource: elin,
     git: "https://github.com/elingranath02",
     linkedIn: "https://se.linkedin.com/in/elin-granath-491b94207",
   },
