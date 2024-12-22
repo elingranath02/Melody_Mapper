@@ -49,6 +49,13 @@ export const model = observable({
 		this.highScores[country] = highScore;
 	},
 
+	verifyNewHighScore(newScore, country) {
+		if (newScore > this.highScores[country]) {
+			return true;
+		}
+		return false;
+	},
+
 	logOutUser() {
 		this.email = null;
 		this.accessToken = null;
