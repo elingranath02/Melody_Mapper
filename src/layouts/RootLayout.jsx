@@ -117,7 +117,7 @@ const RootLayout = observer(function RootLayoutRender({ model }) {
 				</header>
 			) : null}
 
-			<main>
+			<main className="bg-[#226A81] min-h-screen">
 				<Outlet />
 			</main>
 		</div>

@@ -49,8 +49,10 @@ export function SignUpView({ onSubmitForm, onGoogleAuth }) {
 	}
 
 	return (
-		<main className="flex flex-col items-center bg-[#226A81] min-h-screen text-white font-semibold">
-			<h2 className="text-center text-[75px] text-white baloo-2 mt-10">Sign up</h2>
+		<main className="flex flex-col items-center text-white font-semibold">
+			<h2 className="text-center text-[75px] text-white baloo-2 mt-10">
+				Sign up
+			</h2>
 			<Form {...form}>
 				<form
 					onSubmit={form.handleSubmit(onSubmitFormACB)} // Use the handler
@@ -81,10 +83,11 @@ export function SignUpView({ onSubmitForm, onGoogleAuth }) {
 							<FormItem>
 								<FormLabel className="font-bold">Password</FormLabel>
 								<FormControl>
-									<Input placeholder="Password" 
-									type="password" 
-									{...field}
-									className="bg-[#86B8C7] border-transparent"
+									<Input
+										placeholder="Password"
+										type="password"
+										{...field}
+										className="bg-[#86B8C7] border-transparent"
 									/>
 								</FormControl>
 								<FormMessage />

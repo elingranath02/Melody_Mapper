@@ -9,7 +9,7 @@ import {
 
 export function HowToPlayView({ howToPlayData }) {
   return (
-    <div className="bg-[#226A81] h-screen py-8 flex flex-col">
+    <div className="py-8 flex flex-col">
       <h2 className="text-center text-[75px] text-white baloo-2">
         How To Play
       </h2>

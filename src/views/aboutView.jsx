@@ -6,7 +6,7 @@ import {
 
 export function AboutView({ aboutData }) {
   return (
-    <div className="bg-[#226A81] min-h-screen">
+    <div>
       <h2 className="text-center text-[75px] text-white baloo-2">About us</h2>
       <div className="md:px-11 mx-4 text-center text-2xl text-white">
         Melody Mapper has been created as a project in the course "Interaction
@@ -22,14 +22,14 @@ export function AboutView({ aboutData }) {
 
   function personLineUpCB(person) {
     return (
-      <div className="mx-12 max-w-96" key={person.id}>
+      <div className="m-12 max-w-96" key={person.id}>
         <Popover>
           <PopoverTrigger>
             <img
               src={person.imgSource}
               className="mt-4 rounded-full object-cover object-top md:h-72 h-72 w-72 mx-auto hover:scale-110 bg-white"
             />
-            <p className="text-center mt-3 text-4xl mb-20 mx-auto">
+            <p className="text-center mt-3 text-4xl mx-auto">
               {person.name}
             </p>
           </PopoverTrigger>

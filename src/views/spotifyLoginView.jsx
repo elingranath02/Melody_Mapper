@@ -39,7 +39,7 @@ export function SpotifyLoginView({ model, redirectPage }) {
 
 	return (
 		
-			<div className="bg-[#226A81] h-screen overflow-y-scroll ">
+			<div className="overflow-y-scroll">
 				<div className="mt-48 items-center justify-center flex flex-col w-[90%] md:w-full mx-auto">
 					<img
 						src="https://upload.wikimedia.org/wikipedia/commons/2/26/Spotify_logo_with_text.svg"

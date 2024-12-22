@@ -3,7 +3,7 @@ import backgroundImage2 from "../img/markerRed.png";
 
 export function HomeView({ onStartGame }) {
   return (
-    <div className="relative w-full min-h-screen bg-[#226A81] overflow-hidden -top-2">
+    <div className="relative w-full overflow-hidden -top-2">
       <div className="md:flex md:flex-row flex flex-col md:items-center md:justify-center md:gap-72 gap-20 md:mr-40 mt-20 md:mt-8">
         <img
           className="w-[800px] md:w-[800px] opacity-100"

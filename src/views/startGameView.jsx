@@ -1,6 +1,6 @@
 export function StartGameView({ onStartClicked }) {
   return (
-    <div className="min-h-screen bg-[#226A81] flex flex-wrap md:whitespace-nowrap items-center justify-center px-4 overflow-x-hidden">
+    <div className="flex flex-wrap md:whitespace-nowrap items-center justify-center px-4 overflow-x-hidden">
       <div className="space-y-8 text-white mb-48 font-bold text-xs md:text-xl text-center">
         <div className="typewriter">
           <h1>

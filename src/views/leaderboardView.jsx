@@ -21,7 +21,7 @@ export function LeaderboardView({
   }
 
   return (
-    <div className="bg-[#226A81] min-h-screen">
+    <div>
       <div className="flex flex-col items-center">
         <h2 className="text-[65px] md:text-[75px] text-white baloo-2 mt-10">Leaderboard</h2>
         <div className="flex flex-row gap-1 md:gap-5 text-white font-bold">
