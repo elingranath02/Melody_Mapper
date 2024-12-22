@@ -11,10 +11,7 @@ const HomePresenter = observer(
 	function navToGameModesACB(gameMode) {
 		console.log("gamemode in home:", gameMode);
 		localStorage.setItem("gameMode", gameMode);
-		model.wikiDataApi.indexes = new Set();
-		model.spotifyApi.isActive = false;
-		model.gameLogic.totalScore = null;
-		model.spotifyApi.firstSong = true;
+		model.gameLogic.clearGame();
 		return navigate("/loginandstart");
 
 		/*if(!model.accessToken){

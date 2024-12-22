@@ -63,6 +63,13 @@ export const model = observable({
 		updateTotalScore(score) {
 			this.totalScore = this.totalScore + score;
 		},
+
+		clearGame(){
+			model.wikiDataApi.indexes = new Set();
+			model.spotifyApi.isActive = false;
+			this.totalScore = null;
+			model.spotifyApi.firstSong = true;
+		},
 	},
 
 	googleMapsApi: {
