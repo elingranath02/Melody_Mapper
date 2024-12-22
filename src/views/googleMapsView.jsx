@@ -103,9 +103,6 @@ export function GoogleMapsView({
           onDragEnd={dragEndACB}
         >
           <Pin
-          /*background={'#0f9d58'}
-                borderColor={'#006425'}
-                glyphColor={'#60d98f'}*/
           ></Pin>
         </AdvancedMarker>
       );
