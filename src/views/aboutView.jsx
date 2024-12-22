@@ -22,7 +22,7 @@ export function AboutView({ aboutData }) {
 
   function personLineUpCB(person) {
     return (
-      <div className="mx-12 max-w-96 " key={person.id}>
+      <div className="mx-12 max-w-96" key={person.id}>
         <Popover>
           <PopoverTrigger>
             <img
@@ -33,7 +33,7 @@ export function AboutView({ aboutData }) {
               {person.name}
             </p>
           </PopoverTrigger>
-          <PopoverContent>
+          <PopoverContent className="bg-white">
             <div>
               <div className="flex flex-row ml-0">
                 {/* GitHub icon */}
