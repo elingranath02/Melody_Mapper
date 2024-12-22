@@ -28,7 +28,7 @@ const router = createBrowserRouter(
 		<Route path="/" element={<RootLayout model={reactiveModel} />}>
 			<Route index element={<HomePresenter model={reactiveModel} />} />
 			<Route path="about" element={<AboutPresenter />} />
-			<Route path="signin" element={<SignInPresenter model={reactiveModel}/>} />
+			<Route path="signin" element={<SignInPresenter model={reactiveModel} redirectHome={true} />} />
 			<Route path="signup" element={<SignUpPresenter model={reactiveModel} />} />
 			<Route 
 				path="leaderboard" 

@@ -21,7 +21,7 @@ const formSchema = z.object({
   password: z.string().min(8),
 });
 
-export function SignInView({ onSubmitForm }) {
+export function SignInView({ onSubmitForm, onGoogleAuth }) {
   const form = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
