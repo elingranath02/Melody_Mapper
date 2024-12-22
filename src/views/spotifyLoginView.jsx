@@ -47,7 +47,7 @@ export function SpotifyLoginView({ model, redirectPage }) {
 						className="items-center justify-center "
 					/>
 					<div className="">
-						<button className="px-3 py-1 border border-4 border-[#1DB954] rounded-3xl text-xl  ml-56 text-[#1DB954] flex-coljustify-center ">
+						<button className="px-3 py-1 border-4 border-[#1DB954] rounded-3xl text-xl  ml-56 text-[#1DB954] flex-coljustify-center ">
 							<a
 								href={`${AUTH_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${SPOTIFY_REDIRECT}&response_type=${RESPONSE_TYPE}&scope=${SCOPE}`}
 								className="text-3xl bold"

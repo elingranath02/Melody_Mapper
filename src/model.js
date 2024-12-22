@@ -1,5 +1,6 @@
-import { observable } from "mobx";
+import { observable, reaction } from "mobx";
 import {
+	convertEmailToFirebaseId,
 	googleAuthentication,
 	signInWithEmail,
 	signOutUser,
@@ -12,10 +13,13 @@ import {
 	searchBirthPlaceName,
 	searchLongAndLat,
 } from "./wikiSource";
+import { get, ref, set } from "firebase/database";
+import { db } from "./firebaseConfig";
 
 export const model = observable({
 	email: null,
 	accessToken: null,
+	alias: null,
 	highScores: {
 		swe: null,
 		world: null,
@@ -24,22 +28,25 @@ export const model = observable({
 
 	setCurrentEmail(email) {
 		this.email = email;
+
+		if (this.alias === "") {
+			this.alias = email;
+		}
 	},
 
 	setCurrentAccessToken(accessToken) {
 		this.accessToken = accessToken;
 	},
 
-	setHighScore(highScore, country) {
-		if (country === "swe") {
-			this.highScore.swe = highScore;
-		} else if (country === "usa") {
-			this.highScores.usa = highScore;
-		} else if (country === "world") {
-			this.highScores.world = highScore;
-		}
+	setAlias(alias) {
+		this.alias = alias;
+	},
 
-		console.log("Highscore" + country + " set: " + score);
+	setHighScore(highScore, country) {
+		if (!Number.isInteger(highScore) || highScore < 0) {
+			return;
+		}
+		this.highScores[country] = highScore;
 	},
 
 	logOutUser() {
@@ -50,8 +57,7 @@ export const model = observable({
 			swe: null,
 			usa: null,
 		};
-		this.spotifyApi.isLoggedIn = false,
-		signOutUser();
+		(this.spotifyApi.isLoggedIn = false), signOutUser();
 	},
 
 	gameLogic: {
@@ -64,7 +70,7 @@ export const model = observable({
 			this.totalScore = this.totalScore + score;
 		},
 
-		clearGame(){
+		clearGame() {
 			model.wikiDataApi.indexes = new Set();
 			model.spotifyApi.isActive = false;
 			this.totalScore = null;
@@ -311,6 +317,16 @@ export const model = observable({
 	},
 
 	firebase: {
+		PATH: "users/",
+		DEFAULT_VALUES: (email) => ({
+			userAlias: email,
+			topScores: {
+				swe: 0,
+				world: 0,
+				usa: 0,
+			},
+		}),
+
 		signUpWithEmailAndPassword(email, password) {
 			signUpWithEmail(email, password)
 				.then((promise) => {
@@ -329,6 +345,7 @@ export const model = observable({
 					const user = promise.user;
 					model.setCurrentAccessToken(user.accessToken);
 					model.setCurrentEmail(user.email);
+					model.firebase.connectToFirebase(reaction);
 				})
 				.catch((error) => {
 					console.error("Error during sign-in: ", error);
@@ -340,10 +357,70 @@ export const model = observable({
 				.then(({ email, accessToken }) => {
 					model.setCurrentAccessToken(accessToken);
 					model.setCurrentEmail(email);
+					model.firebase.connectToFirebase(reaction);
 				})
 				.catch((error) => {
 					console.error("Failed to initiate Google authentication:", error);
 				});
+		},
+
+		readUserDataFromFirebase() {
+			const firebaseId = convertEmailToFirebaseId(model.email);
+
+			return get(ref(db, this.PATH + "/" + firebaseId))
+				.then((snapshot) => {
+					if (snapshot.exists()) {
+						return snapshot.val();
+					} else {
+						set(
+							ref(db, this.PATH + "/" + firebaseId),
+							this.DEFAULT_VALUES(model.email)
+						);
+						return this.DEFAULT_VALUES(model.email);
+					}
+				})
+				.catch((error) => {
+					console.error("Error reading from Firebase:", error);
+				});
+		},
+
+		async persistanceToModel() {
+			const data = await this.readUserDataFromFirebase();
+			model.setAlias(data.userAlias);
+			model.setHighScore(data.topScores.swe, "swe");
+			model.setHighScore(data.topScores.usa, "usa");
+			model.setHighScore(data.topScores.world, "world");
+		},
+
+		modelToPersistance() {
+			return {
+				userAlias: model.alias,
+				topScores: model.highScores,
+			};
+		},
+
+		saveToFirebase() {
+			if (model.email && model.accessToken) {
+				const firebaseId = convertEmailToFirebaseId(model.email);
+				set(ref(db, this.PATH + "/" + firebaseId), this.modelToPersistance());
+			}
+		},
+
+		async connectToFirebase() {
+			if (!model.email || !model.accessToken) {
+				return;
+			}
+
+			function getModelStateACB() {
+				return [model.alias, { ...model.highScores }];
+			}
+
+			function onModelChangeACB() {
+				this.saveToFirebase();
+			}
+
+			await this.persistanceToModel();
+			reaction(getModelStateACB, onModelChangeACB.bind(this));
 		},
 	},
 });

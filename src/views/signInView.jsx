@@ -14,7 +14,6 @@ import {
 import { Input } from "@/components/ui/input";
 
 import googleIcon from "@/img/googleIcon.svg";
-import { testWriteToDatabase } from "@/firebaseModel";
 
 const formSchema = z.object({
   emailAddress: z.string().email(),
