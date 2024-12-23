@@ -11,14 +11,14 @@ const SignInPresenter = observer(function SignInPresenterRender({
 	const navigate = useNavigate();
 	const [errorMessage, setErrorMessage] = useState({});
 
-	// if (!model.spotifyApi.isLoggedIn) {
-	// 	return (
-	// 		<SpotifyLoginView
-	// 			model={model}
-	// 			redirectPage={"/signin"}
-	// 		></SpotifyLoginView>
-	// 	);
-	// }
+	if (!model.spotifyApi.isLoggedIn) {
+		return (
+			<SpotifyLoginView
+				model={model}
+				redirectPage={"/signin"}
+			></SpotifyLoginView>
+		);
+	}
 
 	return (
 		<SignInView

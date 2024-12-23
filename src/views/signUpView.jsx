@@ -23,12 +23,12 @@ const formSchema = z
 			.string()
 			.min(8, "Password must be at least 8 characters long."),
 	})
-	.refine(verifyPasswordsACB, {
+	.refine(verifyPasswordsCB, {
 		message: "Passwords do not match",
 		path: ["passwordConfirm"],
 	});
 
-function verifyPasswordsACB(data) {
+function verifyPasswordsCB(data) {
 	return data.password === data.passwordConfirm;
 }
 
@@ -42,11 +42,11 @@ export function SignUpView({ onSubmitForm, onGoogleAuth, errorMessage }) {
 		},
 	});
 
-	function onSubmitFormACB(values) {
+	function onSubmitFormCB(values) {
 		onSubmitForm(values);
 	}
 
-	function onGoogleAuthACB() {
+	function onGoogleAuthCB() {
 		onGoogleAuth();
 	}
 
@@ -58,7 +58,7 @@ export function SignUpView({ onSubmitForm, onGoogleAuth, errorMessage }) {
 			</h2>
 			<Form {...form}>
 				<form
-					onSubmit={form.handleSubmit(onSubmitFormACB)}
+					onSubmit={form.handleSubmit(onSubmitFormCB)}
 					className="space-y-8 gap-4 mt-5 max-w-sm md:max-w-md w-full"
 				>
 					<FormField
@@ -139,7 +139,7 @@ export function SignUpView({ onSubmitForm, onGoogleAuth, errorMessage }) {
 
 			<div className="space-y-8 gap-4 max-w-md w-full">
 				<Button
-					onClick={onGoogleAuthACB}
+					onClick={onGoogleAuthCB}
 					className="w-72 flex items-center gap-2 text-center justify-center px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
 					font-bold mx-auto"
 				>

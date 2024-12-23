@@ -2,6 +2,7 @@ import { NavLink, Outlet } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { observer } from "mobx-react-lite";
+import { ChangeUsernameView } from "@/views/changeUsernameView";
 
 const RootLayout = observer(function RootLayoutRender({ model }) {
 	const [menuOpen, setMenuOpen] = useState(false);
@@ -16,6 +17,11 @@ const RootLayout = observer(function RootLayoutRender({ model }) {
 
 	function signOutClickedACB() {
 		model.logOutUser();
+	}
+
+	function setNewUsernameACB(newAlias) {
+		model.setAlias(newAlias);
+		model.firebase.saveToFirebase();
 	}
 
 	return (
@@ -35,9 +41,15 @@ const RootLayout = observer(function RootLayoutRender({ model }) {
 							</div>
 							<div className="space-x-6 my-1">
 								{model.email && model.accessToken ? (
-									<a href="/" onClick={signOutClickedACB}>
-										Sign Out
-									</a>
+									<>
+										<ChangeUsernameView
+											model={model}
+											onSaveChanges={setNewUsernameACB}
+										/>
+										<a href="/" onClick={signOutClickedACB}>
+											Sign Out
+										</a>
+									</>
 								) : (
 									<>
 										<NavLink to="/signin">Sign In</NavLink>
@@ -91,15 +103,21 @@ const RootLayout = observer(function RootLayoutRender({ model }) {
 										About Us
 									</NavLink>
 									{model.email && model.accessToken ? (
-										<a
-											href="/"
-											onClick={() => {
-												signOutClickedACB;
-												setMenuOpen(false);
-											}}
-										>
-											Sign Out
-										</a>
+										<>
+											<ChangeUsernameView
+												model={model}
+												onSaveChanges={setNewUsernameACB}
+											/>
+											<a
+												href="/"
+												onClick={() => {
+													signOutClickedACB;
+													setMenuOpen(false);
+												}}
+											>
+												Sign Out
+											</a>
+										</>
 									) : (
 										<>
 											<NavLink to="/signin" onClick={() => setMenuOpen(false)}>
