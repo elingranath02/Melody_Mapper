@@ -29,11 +29,11 @@ export function SignInView({ onSubmitForm, onGoogleAuth, errorMessage }) {
 		},
 	});
 
-	function onSubmitFormACB(values) {
+	function onSubmitFormCB(values) {
 		onSubmitForm(values);
 	}
 
-	function onGoogleAuthenticationACB() {
+	function onGoogleAuthenticationCB() {
 		onGoogleAuth();
 	}
 
@@ -44,7 +44,7 @@ export function SignInView({ onSubmitForm, onGoogleAuth, errorMessage }) {
 			</h2>
 			<Form {...form}>
 				<form
-					onSubmit={form.handleSubmit(onSubmitFormACB)}
+					onSubmit={form.handleSubmit(onSubmitFormCB)}
 					r
 					className="space-y-8 gap-4 mt-5 max-w-sm md:max-w-md w-full"
 				>
@@ -104,7 +104,7 @@ export function SignInView({ onSubmitForm, onGoogleAuth, errorMessage }) {
 
 			<div className="space-y-8 gap-4 max-w-md w-full">
 				<Button
-					onClick={onGoogleAuthenticationACB}
+					onClick={onGoogleAuthenticationCB}
 					className="w-72 flex items-center gap-2 text-center justify-center px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
               font-bold mx-auto"
 				>
