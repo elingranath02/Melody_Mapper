@@ -17,9 +17,11 @@ import googleIcon from "@/img/googleIcon.svg";
 
 const formSchema = z
 	.object({
-		emailAddress: z.string().email(),
-		password: z.string().min(8),
-		passwordConfirm: z.string().min(8),
+		emailAddress: z.string().email("Please enter a valid email address."),
+		password: z.string().min(8, "Password must be at least 8 characters long."),
+		passwordConfirm: z
+			.string()
+			.min(8, "Password must be at least 8 characters long."),
 	})
 	.refine(verifyPasswordsACB, {
 		message: "Passwords do not match",
@@ -30,7 +32,7 @@ function verifyPasswordsACB(data) {
 	return data.password === data.passwordConfirm;
 }
 
-export function SignUpView({ onSubmitForm, onGoogleAuth }) {
+export function SignUpView({ onSubmitForm, onGoogleAuth, errorMessage }) {
 	const form = useForm({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
@@ -55,7 +57,7 @@ export function SignUpView({ onSubmitForm, onGoogleAuth }) {
 			</h2>
 			<Form {...form}>
 				<form
-					onSubmit={form.handleSubmit(onSubmitFormACB)} // Use the handler
+					onSubmit={form.handleSubmit(onSubmitFormACB)}
 					className="space-y-8 gap-4 mt-5 max-w-sm md:max-w-md w-full"
 				>
 					<FormField
@@ -72,7 +74,11 @@ export function SignUpView({ onSubmitForm, onGoogleAuth }) {
 										className="bg-[#86B8C7] border-transparent"
 									/>
 								</FormControl>
-								<FormMessage />
+								<FormMessage>
+									{errorMessage.errorCode == "auth/email-already-in-use"
+										? errorMessage.errorPrompt
+										: form.formState.errors.emailAddress?.message}
+								</FormMessage>
 							</FormItem>
 						)}
 					/>
@@ -90,7 +96,7 @@ export function SignUpView({ onSubmitForm, onGoogleAuth }) {
 										className="bg-[#86B8C7] border-transparent"
 									/>
 								</FormControl>
-								<FormMessage />
+								<FormMessage></FormMessage>
 							</FormItem>
 						)}
 					/>
@@ -108,16 +114,22 @@ export function SignUpView({ onSubmitForm, onGoogleAuth }) {
 										className="bg-[#86B8C7] border-transparent"
 									/>
 								</FormControl>
-								<FormMessage />
+								<FormMessage></FormMessage>
 							</FormItem>
 						)}
 					/>
+					{errorMessage.errorCode == "auth/general-error" ? (
+						<p className="font-semibold text-center">
+							{errorMessage.errorPrompt}
+						</p>
+					) : null}
 					<Button
 						type="submit"
+						disabled={!form.formState.isValid || form.formState.isSubmitting}
 						className="flex items-center text-center justify-center mt-4 md:mt-9 px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
 						font-bold mx-auto"
 					>
-						Submit
+						{form.formState.isSubmitting ? "Submitting..." : "Submit"}
 					</Button>
 				</form>
 			</Form>

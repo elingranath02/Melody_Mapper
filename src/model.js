@@ -334,20 +334,19 @@ export const model = observable({
 			},
 		}),
 
-		signUpWithEmailAndPassword(email, password) {
-			signUpWithEmail(email, password)
-				.then((promise) => {
-					this.signInWithEmailAndPassword(email, password);
-				})
-				.catch((error) => {
-					const errorCode = error.code;
-					const errorMessage = error.message;
-					console.log(errorCode, errorMessage);
-				});
+		async signUpWithEmailAndPassword(email, password) {
+			try {
+				const user = await signUpWithEmail(email, password);
+				if (user) {
+					await this.signInWithEmailAndPassword(email, password);
+				}
+			} catch (error) {
+				throw error;
+			}
 		},
 
-		signInWithEmailAndPassword(email, password) {
-			signInWithEmail(email, password)
+		async signInWithEmailAndPassword(email, password) {
+			await signInWithEmail(email, password)
 				.then((promise) => {
 					const user = promise.user;
 					model.setCurrentAccessToken(user.accessToken);

@@ -1,5 +1,6 @@
 import {
 	createUserWithEmailAndPassword,
+	getAuth,
 	GoogleAuthProvider,
 	signInWithEmailAndPassword,
 	signInWithPopup,
@@ -8,11 +9,16 @@ import {
 import { auth } from "./firebaseConfig";
 
 const signUpWithEmail = async (email, password) => {
-	await createUserWithEmailAndPassword(auth, email, password).catch((error) => {
-		const errorCode = error.code;
-		const errorMessage = error.message;
-		console.log(errorCode, errorMessage);
-	});
+	try {
+		const userCredentials = await createUserWithEmailAndPassword(
+			auth,
+			email,
+			password
+		);
+		return userCredentials.user;
+	} catch (error) {
+		throw error;
+	}
 };
 
 const signInWithEmail = async (email, password) => {
@@ -54,6 +60,17 @@ function signOutUser() {
 
 function convertEmailToFirebaseId(email) {
 	return email.replace(/\./g, "_");
+}
+
+function verifyEmail(email) {
+	return getAuth()
+		.getUserByEmail(email)
+		.then((userRecord) => {
+			return true;
+		})
+		.catch((error) => {
+			return false;
+		});
 }
 
 export {
