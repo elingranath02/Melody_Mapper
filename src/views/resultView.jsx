@@ -6,15 +6,6 @@ import {
 } from "@vis.gl/react-google-maps";
 
 export function ResultView({ model, getNewSong, onClose }) {
-  console.log(
-    "in result:",
-    model.gameLogic.currentScore,
-    model.wikiDataApi.currentBirthPlaceName,
-    model.gameLogic.currentDistance,
-    model.gameLogic.totalScore,
-    model.wikiDataApi.currentArtistName
-  );
-
   if (!model.wikiDataApi.searchParams) {
     return (
       <div>
@@ -138,19 +129,7 @@ export function ResultView({ model, getNewSong, onClose }) {
       );
     }
   }
-  function loadedACB() {
-    console.log("Map was loaded");
-  }
-
-  function changedCameraACB(event) {
-    /*console.log(
-			"Camera changed:",
-			event.detail.center,
-			"Zoom:",
-			event.detail.zoom
-		);*/
-  }
-
+  
   function closeACB() {
     return onClose();
   }

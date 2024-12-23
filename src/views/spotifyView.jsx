@@ -7,15 +7,12 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
   const [playSong, setPlaySong] = useState(false);
 
   useEffect(() => {
-    console.log("useEffect triggered");
     setIsPlaying(model.spotifyApi.isPlaying);
     setFirstSong(model.spotifyApi.firstSong);
   }, [model.spotifyApi.isPlaying, model.spotifyApi.firstSong]);
-  console.log("FIRST SONG: ", firstSong, model.spotifyApi.firstSong);
 
   useLayoutEffect(() => {
     if (playSong) {
-      console.log("Triggering play...");
       play();
       setPlaySong(false);
     }
@@ -56,7 +53,6 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
   );
   function getNewSongACB() {
     setIsPlaying(true);
-    console.log("Is it playing: ", isPlaying);
     model.spotifyApi.firstSong = false;
     model.spotifyApi.isPlaying = true;
 

@@ -26,50 +26,46 @@ export function HomeView({ onStartGame }) {
           </div>
         </div>
         <div className="flex flex-col md:flex-row justify-center mt-3 items-center gap-7 md:gap-10">
-      
-        <CountryCard
-        customCardHeight="h-[200px] md:h-80 p-2 md:p-10"
-        country="SWEDEN"
-        customFlagSize="h-16 min-w-24 md:h-20 md:w-35 mt-3"
-        imageSource="https://cdn.pixabay.com/photo/2013/07/13/14/17/sweden-162433_1280.png"
-        onClick={playButtonPressedSweACB}
-        customMarginTop="mt-4"
-        />
+          <CountryCard
+            customCardHeight="h-[200px] md:h-80 p-2 md:p-10"
+            country="SWEDEN"
+            customFlagSize="h-16 min-w-24 md:h-20 md:w-35 mt-3"
+            imageSource="https://cdn.pixabay.com/photo/2013/07/13/14/17/sweden-162433_1280.png"
+            onClick={playButtonPressedSweACB}
+            customMarginTop="mt-4"
+          />
 
-        <CountryCard
-        customCardHeight="h-[210px] md:h-[345px] p-3 md:p-8"
-        country="WORLD"
-        customFlagSize="h-20 w-20 md:h-28 md:w-28 mt-2 md:mt-6"
-        imageSource="https://cdn.pixabay.com/photo/2021/02/08/10/46/world-5994330_1280.png"
-        onClick={playButtonPressedWorldACB}
-        customMarginTop="mt-3"
-        />
+          <CountryCard
+            customCardHeight="h-[210px] md:h-[345px] p-3 md:p-8"
+            country="WORLD"
+            customFlagSize="h-20 w-20 md:h-28 md:w-28 mt-2 md:mt-6"
+            imageSource="https://cdn.pixabay.com/photo/2021/02/08/10/46/world-5994330_1280.png"
+            onClick={playButtonPressedWorldACB}
+            customMarginTop="mt-3"
+          />
 
-        <CountryCard
-        customCardHeight="h-[200px] md:h-80 p-2 md:p-10"
-        country="USA"
-        customFlagSize="h-16 w-24 md:h-20 md:min-w-[120px] mt-3"
-        imageSource="https://cdn.pixabay.com/photo/2017/01/07/16/55/usa-1960922_1280.jpg"
-        onClick={playButtonPressedUsaACB}
-        customMarginTop="mt-4"
-        />
+          <CountryCard
+            customCardHeight="h-[200px] md:h-80 p-2 md:p-10"
+            country="USA"
+            customFlagSize="h-16 w-24 md:h-20 md:min-w-[120px] mt-3"
+            imageSource="https://cdn.pixabay.com/photo/2017/01/07/16/55/usa-1960922_1280.jpg"
+            onClick={playButtonPressedUsaACB}
+            customMarginTop="mt-4"
+          />
         </div>
       </div>
     </div>
   );
 
   function playButtonPressedSweACB() {
-    console.log("start game");
     return onStartGame(1);
   }
 
   function playButtonPressedWorldACB() {
-    console.log("start game");
     return onStartGame(2);
   }
 
   function playButtonPressedUsaACB() {
-    console.log("start game");
     return onStartGame(3);
   }
 }

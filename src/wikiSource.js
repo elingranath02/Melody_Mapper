@@ -5,7 +5,6 @@ export function searchArtistId(searchParam){
 }
 
 function gotResponseACB(response) {
-    console.log("response 1:", response);
     return response.json();
 }
 
@@ -40,7 +39,6 @@ export function searchBirthPlaceId(searchParam){
 }
 
 function gotBirthIdResponseACB(response) {
-    console.log("response 2:",response);
     return response.json();
 }
 
@@ -58,7 +56,6 @@ export function searchBirthPlaceName(searchParam){
 }
 
 function gotBirthPlaceNameResponseACB(response) {
-    console.log("response 3",response);
     return response.json();
 }
 
@@ -72,7 +69,6 @@ export function searchLongAndLat(searchParam){
 }
 
 function gotLongAndLatResponseACB(response) {
-    console.log("response 4:",response);
     return response.json();
 }
 

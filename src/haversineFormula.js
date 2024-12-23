@@ -4,8 +4,6 @@ export function calculateDistanceWithHaversine(longLatPlayer, longLatReal) {
   const longReal = Number(longLatReal.lng);
   const latReal = Number(longLatReal.lat);
 
-  console.log(longPlayer, latPlayer, longReal, latReal);
-
   const earthRadiusInKm = 6371;
 
   const distanceLong = ((longPlayer - longReal) * Math.PI) / 180;

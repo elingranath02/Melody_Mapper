@@ -74,23 +74,11 @@ export function GoogleMapsView({
   }
 
   function loadedACB() {
-    console.log("Map was loaded");
     return onSearchArtist();
   }
 
-  function changedCameraACB(event) {
-    /*console.log(
-			"Camera changed:",
-			event.detail.center,
-			"Zoom:",
-			event.detail.zoom
-		);*/
-  }
-
   function getMarkerACB(event) {
-    console.log(event);
     const newPos = event.detail.latLng;
-    console.log("pos:", newPos);
     setMarkerPosition(newPos);
     setMarkerState(true);
   }
@@ -115,7 +103,6 @@ export function GoogleMapsView({
   }
 
   function logPositionACB(event) {
-    console.log(event);
     paused();
     return onLogPosition(markerPosition);
   }

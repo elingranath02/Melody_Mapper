@@ -1,445 +1,416 @@
 import { observable, reaction } from "mobx";
 import {
-	convertEmailToFirebaseId,
-	googleAuthentication,
-	signInWithEmail,
-	signOutUser,
-	signUpWithEmail,
+  convertEmailToFirebaseId,
+  googleAuthentication,
+  signInWithEmail,
+  signOutUser,
+  signUpWithEmail,
 } from "./firebaseSource";
 import { resolveWikiPromise } from "./wikiResolvePromise";
 import {
-	searchArtistId,
-	searchBirthPlaceId,
-	searchBirthPlaceName,
-	searchLongAndLat,
+  searchArtistId,
+  searchBirthPlaceId,
+  searchBirthPlaceName,
+  searchLongAndLat,
 } from "./wikiSource";
 import { get, ref, set } from "firebase/database";
 import { db } from "./firebaseConfig";
 
 export const model = observable({
-	email: null,
-	accessToken: null,
-	alias: null,
-	highScores: {
-		swe: null,
-		world: null,
-		usa: null,
-	},
+  email: null,
+  accessToken: null,
+  alias: null,
+  highScores: {
+    swe: null,
+    world: null,
+    usa: null,
+  },
 
-	setCurrentEmail(email) {
-		this.email = email;
+  setCurrentEmail(email) {
+    this.email = email;
 
-		if (this.alias === "") {
-			this.alias = email;
-		}
-	},
+    if (this.alias === "") {
+      this.alias = email;
+    }
+  },
 
-	setCurrentAccessToken(accessToken) {
-		this.accessToken = accessToken;
-	},
+  setCurrentAccessToken(accessToken) {
+    this.accessToken = accessToken;
+  },
 
-	setAlias(alias) {
-		this.alias = alias;
-	},
+  setAlias(alias) {
+    this.alias = alias;
+  },
 
-	setHighScore(highScore, country) {
-		if (!Number.isInteger(highScore) || highScore < 0) {
-			return;
-		}
-		this.highScores[country] = highScore;
-	},
+  setHighScore(highScore, country) {
+    if (!Number.isInteger(highScore) || highScore < 0) {
+      return;
+    }
+    this.highScores[country] = highScore;
+  },
 
-	verifyNewHighScore(newScore, country) {
-		if (newScore > this.highScores[country]) {
-			return true;
-		}
-		return false;
-	},
+  verifyNewHighScore(newScore, country) {
+    if (newScore > this.highScores[country]) {
+      return true;
+    }
+    return false;
+  },
 
-	logOutUser() {
-		this.email = null;
-		this.accessToken = null;
-		this.highScore = {
-			world: null,
-			swe: null,
-			usa: null,
-		};
-		(this.spotifyApi.isLoggedIn = false), signOutUser();
-	},
+  logOutUser() {
+    this.email = null;
+    this.accessToken = null;
+    this.highScore = {
+      world: null,
+      swe: null,
+      usa: null,
+    };
+    (this.spotifyApi.isLoggedIn = false), signOutUser();
+  },
 
-	gameLogic: {
-		currentDistance: null,
-		currentScore: null,
-		totalScore: null,
-		currentGameMode: null,
+  gameLogic: {
+    currentDistance: null,
+    currentScore: null,
+    totalScore: null,
+    currentGameMode: null,
 
-		updateTotalScore(score) {
-			this.totalScore = this.totalScore + score;
-		},
+    updateTotalScore(score) {
+      this.totalScore = this.totalScore + score;
+    },
 
-		clearGame() {
-			model.wikiDataApi.indexes = new Set();
-			model.spotifyApi.isActive = false;
-			this.totalScore = null;
-			model.spotifyApi.firstSong = true;
-		},
-	},
+    clearGame() {
+      model.wikiDataApi.indexes = new Set();
+      model.spotifyApi.isActive = false;
+      this.totalScore = null;
+      model.spotifyApi.firstSong = true;
+    },
+  },
 
-	googleMapsApi: {
-		startPosition: {},
-		zoomLevel: null,
-	},
+  googleMapsApi: {
+    startPosition: {},
+    zoomLevel: null,
+  },
 
-	wikiDataApi: {
-		artists: {},
-		searchParams: [],
-		placesNames: [],
-		placesCoordinates: [],
-		startIndexes: new Set(),
-		indexes: new Set(),
-		currentArtistList: [],
-		currentArtistName: null,
-		currentArtistId: null,
-		currentBirthPlaceId: null,
-		currentBirthPlaceName: null,
-		currentBirthPlaceNameId: null,
-		currentLongAndLat: { lat: null, lng: null },
-		currentPlayerLongAndLat: {},
-		searchArtistIdPromiseState: {},
-		searchBirthPlaceIdPromiseState: {},
-		searchBirthPlaceNamePromiseState: {},
-		searchLongAndLatPromiseState: {},
+  wikiDataApi: {
+    artists: {},
+    searchParams: [],
+    placesNames: [],
+    placesCoordinates: [],
+    startIndexes: new Set(),
+    indexes: new Set(),
+    currentArtistList: [],
+    currentArtistName: null,
+    currentArtistId: null,
+    currentBirthPlaceId: null,
+    currentBirthPlaceName: null,
+    currentBirthPlaceNameId: null,
+    currentLongAndLat: { lat: null, lng: null },
+    currentPlayerLongAndLat: {},
+    searchArtistIdPromiseState: {},
+    searchBirthPlaceIdPromiseState: {},
+    searchBirthPlaceNamePromiseState: {},
+    searchLongAndLatPromiseState: {},
 
-		addToPlacesNames(name) {
-			this.placesNames = [...this.placesNames, name];
-		},
+    addToPlacesNames(name) {
+      this.placesNames = [...this.placesNames, name];
+    },
 
-		addToPlacesCoordinates(longAndLat) {
-			this.placesCoordinates = [...this.placesCoordinates, longAndLat];
-		},
+    addToPlacesCoordinates(longAndLat) {
+      this.placesCoordinates = [...this.placesCoordinates, longAndLat];
+    },
 
-		shiftSearchParams() {
-			this.searchParams.shift();
-		},
+    shiftSearchParams() {
+      this.searchParams.shift();
+    },
 
-		shiftIndexes() {
-			this.indexes = new Set([...this.indexes].slice(1));
-		},
+    shiftIndexes() {
+      this.indexes = new Set([...this.indexes].slice(1));
+    },
 
-		generateIndex(number, firstFetch) {
-			if (!firstFetch) {
-				console.log("error, generate new artist");
-			}
-			const numberOfLoops = this.indexes.size + number;
-			let maxI = 0;
+    generateIndex(number, firstFetch) {
+      const numberOfLoops = this.indexes.size + number;
+      let maxI = 0;
 
-			while (this.indexes.size < numberOfLoops || maxI > 20) {
-				const randomIndex = Math.floor(
-					Math.random() * this.currentArtistList.length
-				);
-				console.log("index:", randomIndex);
-				maxI++;
-				if (!this.startIndexes.has(randomIndex)) {
-					this.indexes.add(randomIndex);
-				}
-			}
+      while (this.indexes.size < numberOfLoops || maxI > 20) {
+        const randomIndex = Math.floor(
+          Math.random() * this.currentArtistList.length
+        );
 
-			console.log("set:", this.indexes);
+        maxI++;
+        if (!this.startIndexes.has(randomIndex)) {
+          this.indexes.add(randomIndex);
+        }
+      }
 
-			if (firstFetch) {
-				this.startIndexes = this.indexes;
-			}
+      if (firstFetch) {
+        this.startIndexes = this.indexes;
+      }
 
-			const arrayIndexes = Array.from(this.indexes);
+      const arrayIndexes = Array.from(this.indexes);
 
-			this.artists = arrayIndexes.map(
-				(index) => this.currentArtistList[index].name
-			);
+      this.artists = arrayIndexes.map(
+        (index) => this.currentArtistList[index].name
+      );
 
-			this.searchParams = this.artists;
+      this.searchParams = this.artists;
 
-			model.spotifyApi.spotifyIds = arrayIndexes.map(
-				(index) => this.currentArtistList[index].spotifyId
-			);
+      model.spotifyApi.spotifyIds = arrayIndexes.map(
+        (index) => this.currentArtistList[index].spotifyId
+      );
 
-			if (!firstFetch) {
-				this.nextArtistAndId();
-				this.doSearch();
-				return;
-			} else if (firstFetch) {
-				this.nextArtistAndId();
-				return;
-			}
-		},
+      if (!firstFetch) {
+        this.nextArtistAndId();
+        this.doSearch();
+        return;
+      } else if (firstFetch) {
+        this.nextArtistAndId();
+        return;
+      }
+    },
 
-		nextArtistAndId() {
-			this.currentArtistName = this.searchParams[0];
-			model.spotifyApi.currentSpotifyId = model.spotifyApi.spotifyIds[0];
-			console.log(
-				"new current artist and spotifyId",
-				model.spotifyApi.currentSpotifyId
-			);
-			this.shiftSearchParams();
-			model.spotifyApi.shiftSpotifyIds();
-			this.shiftIndexes();
-			console.log("removed that artist and id from searchparams");
-		},
+    nextArtistAndId() {
+      this.currentArtistName = this.searchParams[0];
+      model.spotifyApi.currentSpotifyId = model.spotifyApi.spotifyIds[0];
+      this.shiftSearchParams();
+      model.spotifyApi.shiftSpotifyIds();
+      this.shiftIndexes();
+    },
 
-		async doSearch() {
-			console.log("Search for artist: ", this.currentArtistName);
-			await resolveWikiPromise(
-				searchArtistId(this.currentArtistName),
-				this.searchArtistIdPromiseState
-			);
-			console.log("first fetch done!", this.searchArtistIdPromiseState.data);
-			if (!this.searchArtistIdPromiseState.data) {
-				this.generateIndex(1, false);
-				return;
-			}
-			this.currentArtistId = this.searchArtistIdPromiseState.data;
+    async doSearch() {
+      await resolveWikiPromise(
+        searchArtistId(this.currentArtistName),
+        this.searchArtistIdPromiseState
+      );
+      if (!this.searchArtistIdPromiseState.data) {
+        this.generateIndex(1, false);
+        return;
+      }
+      this.currentArtistId = this.searchArtistIdPromiseState.data;
 
-			await resolveWikiPromise(
-				searchBirthPlaceId(this.currentArtistId),
-				this.searchBirthPlaceIdPromiseState
-			);
-			console.log(
-				"second fetch done!",
-				this.searchBirthPlaceIdPromiseState.data
-			);
-			if (!this.searchBirthPlaceIdPromiseState.data) {
-				this.generateIndex(1, false);
-				return;
-			}
-			this.currentBirthPlaceId = this.searchBirthPlaceIdPromiseState.data;
+      await resolveWikiPromise(
+        searchBirthPlaceId(this.currentArtistId),
+        this.searchBirthPlaceIdPromiseState
+      );
+      
+      if (!this.searchBirthPlaceIdPromiseState.data) {
+        this.generateIndex(1, false);
+        return;
+      }
+      this.currentBirthPlaceId = this.searchBirthPlaceIdPromiseState.data;
 
-			await resolveWikiPromise(
-				searchBirthPlaceName(this.currentBirthPlaceId),
-				this.searchBirthPlaceNamePromiseState
-			);
-			console.log(
-				"third fetch done!",
-				this.searchBirthPlaceNamePromiseState.data
-			);
-			if (!this.searchBirthPlaceNamePromiseState.data) {
-				this.generateIndex(1, false);
-				return;
-			}
-			this.currentBirthPlaceNameId =
-				this.searchBirthPlaceNamePromiseState.data.id;
-			this.currentBirthPlaceName =
-				this.searchBirthPlaceNamePromiseState.data.name;
-			this.addToPlacesNames(this.currentBirthPlaceName);
-			console.log("added:", this.currentBirthPlaceName, "to places names");
+      await resolveWikiPromise(
+        searchBirthPlaceName(this.currentBirthPlaceId),
+        this.searchBirthPlaceNamePromiseState
+      );
+      
+      if (!this.searchBirthPlaceNamePromiseState.data) {
+        this.generateIndex(1, false);
+        return;
+      }
+      this.currentBirthPlaceNameId =
+        this.searchBirthPlaceNamePromiseState.data.id;
+      this.currentBirthPlaceName =
+        this.searchBirthPlaceNamePromiseState.data.name;
+      this.addToPlacesNames(this.currentBirthPlaceName);
 
-			await resolveWikiPromise(
-				searchLongAndLat(this.currentBirthPlaceNameId),
-				this.searchLongAndLatPromiseState
-			);
-			if (!this.searchLongAndLatPromiseState.data) {
-				this.generateIndex(1, false);
-				return;
-			}
+      await resolveWikiPromise(
+        searchLongAndLat(this.currentBirthPlaceNameId),
+        this.searchLongAndLatPromiseState
+      );
+      if (!this.searchLongAndLatPromiseState.data) {
+        this.generateIndex(1, false);
+        return;
+      }
 
-			console.log("fourth fetch done!", this.searchLongAndLatPromiseState.data);
-			this.currentLongAndLat.lat = this.searchLongAndLatPromiseState.data.lat;
-			this.currentLongAndLat.lng = this.searchLongAndLatPromiseState.data.long;
-			console.log(
-				"current Long and Lat:",
-				this.currentLongAndLat.lng,
-				this.currentLongAndLat.lat
-			);
-			this.addToPlacesCoordinates(this.currentLongAndLat);
-		},
-	},
+      this.currentLongAndLat.lat = this.searchLongAndLatPromiseState.data.lat;
+      this.currentLongAndLat.lng = this.searchLongAndLatPromiseState.data.long;
+      
+      this.addToPlacesCoordinates(this.currentLongAndLat);
+    },
+  },
 
-	spotifyApi: {
-		spotifyToken: "",
-		topTracksUri: {},
-		topTracksJson: {},
-		device_id: null,
-		isLoggedIn: false,
-		spotifyIds: {},
-		currentSpotifyId: null,
-		player: null,
-		playerInstance: null,
-		currentSong: null,
-		newSong: null,
-		isActive: false,
-		isPlaying: false,
-		firstSong: true,
+  spotifyApi: {
+    spotifyToken: "",
+    topTracksUri: {},
+    topTracksJson: {},
+    device_id: null,
+    isLoggedIn: false,
+    spotifyIds: {},
+    currentSpotifyId: null,
+    player: null,
+    playerInstance: null,
+    currentSong: null,
+    newSong: null,
+    isActive: false,
+    isPlaying: false,
+    firstSong: true,
 
-		updateCurrentSpotifyId(id) {
-			this.currentSpotifyId = id;
-			if (!id || id === this.currentSpotifyId) {
-				console.log("nuvarande currentSpotifyId:", this.currentSpotifyId);
-				return;
-			}
-			this.currentSpotifyId = id;
-			console.log("nuvarande currentSpotifyId:", this.currentSpotifyId);
-		},
+    updateCurrentSpotifyId(id) {
+      this.currentSpotifyId = id;
+      if (!id || id === this.currentSpotifyId) {
+        return;
+      }
+      this.currentSpotifyId = id;
+    },
 
-		updateSpotifyToken(token) {
-			this.spotifyToken = token;
-		},
+    updateSpotifyToken(token) {
+      this.spotifyToken = token;
+    },
 
-		updateIsLoggedIn(state) {
-			this.isLoggedIn = state;
-		},
+    updateIsLoggedIn(state) {
+      this.isLoggedIn = state;
+    },
 
-		updateSpotifyIds(ids) {
-			this.spotifyIds = ids;
-		},
+    updateSpotifyIds(ids) {
+      this.spotifyIds = ids;
+    },
 
-		updatePlayer(player) {
-			this.player = player;
-		},
+    updatePlayer(player) {
+      this.player = player;
+    },
 
-		updatePlayerInstance(playerInstance) {
-			this.playerInstance = playerInstance;
-		},
+    updatePlayerInstance(playerInstance) {
+      this.playerInstance = playerInstance;
+    },
 
-		updateIsPlaying(playing) {
-			this.isPlaying = playing;
-		},
+    updateIsPlaying(playing) {
+      this.isPlaying = playing;
+    },
 
-		updateDeviceId(deviceId) {
-			this.device_id = deviceId;
-		},
+    updateDeviceId(deviceId) {
+      this.device_id = deviceId;
+    },
 
-		updateTopTracksUri(uri) {
-			this.topTracksUri = uri;
-		},
+    updateTopTracksUri(uri) {
+      this.topTracksUri = uri;
+    },
 
-		updateTopTracksJson(json) {
-			this.topTracksJson = json;
-		},
+    updateTopTracksJson(json) {
+      this.topTracksJson = json;
+    },
 
-		updateNewSong(song) {
-			this.newSong = song;
-		},
+    updateNewSong(song) {
+      this.newSong = song;
+    },
 
-		shiftSpotifyIds() {
-			this.spotifyIds.shift();
-		},
-	},
+    shiftSpotifyIds() {
+      this.spotifyIds.shift();
+    },
+  },
 
-	firebase: {
-		PATH: "users/",
-		DEFAULT_VALUES: (email) => ({
-			userAlias: email,
-			topScores: {
-				swe: 0,
-				world: 0,
-				usa: 0,
-			},
-		}),
+  firebase: {
+    PATH: "users/",
+    DEFAULT_VALUES: (email) => ({
+      userAlias: email,
+      topScores: {
+        swe: 0,
+        world: 0,
+        usa: 0,
+      },
+    }),
 
-		async signUpWithEmailAndPassword(email, password) {
-			try {
-				const user = await signUpWithEmail(email, password);
-				if (user) {
-					await this.signInWithEmailAndPassword(email, password);
-				}
-			} catch (error) {
-				throw error;
-			}
-		},
+    async signUpWithEmailAndPassword(email, password) {
+      try {
+        const user = await signUpWithEmail(email, password);
+        if (user) {
+          await this.signInWithEmailAndPassword(email, password);
+        }
+      } catch (error) {
+        throw error;
+      }
+    },
 
-		async signInWithEmailAndPassword(email, password) {
-			try {
-					const promise = await signInWithEmail(email, password);
-					const user = promise.user;
-					if (user) {
-						model.setCurrentAccessToken(user.accessToken);
-						model.setCurrentEmail(user.email);
-						model.firebase.connectToFirebase(reaction);
-					}
-			} catch (error) {
-					throw error;
-			}
-	},
+    async signInWithEmailAndPassword(email, password) {
+      try {
+        const promise = await signInWithEmail(email, password);
+        const user = promise.user;
+        if (user) {
+          model.setCurrentAccessToken(user.accessToken);
+          model.setCurrentEmail(user.email);
+          model.firebase.connectToFirebase(reaction);
+        }
+      } catch (error) {
+        throw error;
+      }
+    },
 
-		async initiateGoogleAuthentication() {
-			try {
-				const { email, accessToken } = await googleAuthentication();
+    async initiateGoogleAuthentication() {
+      try {
+        const { email, accessToken } = await googleAuthentication();
 
-				if (email && accessToken) {
-					model.setCurrentAccessToken(accessToken);
-					model.setCurrentEmail(email);
-					model.firebase.connectToFirebase(reaction);
-				}
-			} catch (error) {
-				throw error;
-			}
-		},
+        if (email && accessToken) {
+          model.setCurrentAccessToken(accessToken);
+          model.setCurrentEmail(email);
+          model.firebase.connectToFirebase(reaction);
+        }
+      } catch (error) {
+        throw error;
+      }
+    },
 
-		readUserDataFromFirebase() {
-			const firebaseId = convertEmailToFirebaseId(model.email);
+    readUserDataFromFirebase() {
+      const firebaseId = convertEmailToFirebaseId(model.email);
 
-			return get(ref(db, this.PATH + "/" + firebaseId))
-				.then((snapshot) => {
-					if (snapshot.exists()) {
-						return snapshot.val();
-					} else {
-						set(
-							ref(db, this.PATH + "/" + firebaseId),
-							this.DEFAULT_VALUES(model.email)
-						);
-						return this.DEFAULT_VALUES(model.email);
-					}
-				})
-				.catch((error) => {
-					console.error("Error reading from Firebase:", error);
-				});
-		},
+      return get(ref(db, this.PATH + "/" + firebaseId))
+        .then((snapshot) => {
+          if (snapshot.exists()) {
+            return snapshot.val();
+          } else {
+            set(
+              ref(db, this.PATH + "/" + firebaseId),
+              this.DEFAULT_VALUES(model.email)
+            );
+            return this.DEFAULT_VALUES(model.email);
+          }
+        })
+    },
 
-		readAllUsersFromFirebase() {
-			return get(ref(db, this.PATH)).then((snapshot) => {
-				if (snapshot.exists()) {
-					return snapshot.val();
-				} else {
-					return null;
-				}
-			});
-		},
+    readAllUsersFromFirebase() {
+      return get(ref(db, this.PATH)).then((snapshot) => {
+        if (snapshot.exists()) {
+          return snapshot.val();
+        } else {
+          return null;
+        }
+      });
+    },
 
-		async persistanceToModel() {
-			const data = await this.readUserDataFromFirebase();
-			model.setAlias(data.userAlias);
-			model.setHighScore(data.topScores.swe, "swe");
-			model.setHighScore(data.topScores.usa, "usa");
-			model.setHighScore(data.topScores.world, "world");
-		},
+    async persistanceToModel() {
+      const data = await this.readUserDataFromFirebase();
+      model.setAlias(data.userAlias);
+      model.setHighScore(data.topScores.swe, "swe");
+      model.setHighScore(data.topScores.usa, "usa");
+      model.setHighScore(data.topScores.world, "world");
+    },
 
-		modelToPersistance() {
-			return {
-				userAlias: model.alias,
-				topScores: model.highScores,
-			};
-		},
+    modelToPersistance() {
+      return {
+        userAlias: model.alias,
+        topScores: model.highScores,
+      };
+    },
 
-		saveToFirebase() {
-			if (model.email && model.accessToken) {
-				const firebaseId = convertEmailToFirebaseId(model.email);
-				set(ref(db, this.PATH + "/" + firebaseId), this.modelToPersistance());
-			}
-		},
+    saveToFirebase() {
+      if (model.email && model.accessToken) {
+        const firebaseId = convertEmailToFirebaseId(model.email);
+        set(ref(db, this.PATH + "/" + firebaseId), this.modelToPersistance());
+      }
+    },
 
-		async connectToFirebase() {
-			if (!model.email || !model.accessToken) {
-				return;
-			}
+    async connectToFirebase() {
+      if (!model.email || !model.accessToken) {
+        return;
+      }
 
-			function getModelStateACB() {
-				return [model.alias, { ...model.highScores }];
-			}
+      function getModelStateACB() {
+        return [model.alias, { ...model.highScores }];
+      }
 
-			function onModelChangeACB() {
-				this.saveToFirebase();
-			}
+      function onModelChangeACB() {
+        this.saveToFirebase();
+      }
 
-			await this.persistanceToModel();
-			reaction(getModelStateACB, onModelChangeACB.bind(this));
-		},
-	},
+      await this.persistanceToModel();
+      reaction(getModelStateACB, onModelChangeACB.bind(this));
+    },
+  },
 });

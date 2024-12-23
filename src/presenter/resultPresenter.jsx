@@ -46,7 +46,6 @@ const ResultPresenter = observer(function ResultPresenterRender({ model }) {
 		model.wikiDataApi.nextArtistAndId();
 
 		if (!model.spotifyApi.currentSpotifyId) {
-			console.log("game is over");
 			setFinalResult(true);
 			model.spotifyApi.isActive = false;
 		} else {
