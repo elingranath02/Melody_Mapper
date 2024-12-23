@@ -68,7 +68,7 @@ const GamePresenter = observer(({ model }) => {
       if (model.spotifyApi.currentSpotifyId && model.spotifyApi.isActive) {
         return (
           <div className="flex flex-col items-center">
-            <div className="w-full flex justify-between mt-4 px-8">
+            <div className="w-full flex justify-between">
               <SpotifyView
                 model={model}
                 //isPlaying={model.spotifyApi.isPlaying}

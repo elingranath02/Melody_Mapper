@@ -1,7 +1,7 @@
 export function StartGameView({ onStartClicked }) {
   return (
     <div className="flex flex-wrap md:whitespace-nowrap items-center justify-center px-4 overflow-x-hidden">
-      <div className="space-y-8 text-white mb-48 mt-56 font-bold text-xs md:text-xl text-center">
+      <div className="space-y-8 text-white mb-48 mt-40 md:mt-56 font-bold text-xs md:text-xl text-center">
         <div className="typewriter">
           <h1>
             Don't forget to double click to place the pin.
@@ -29,7 +29,7 @@ export function StartGameView({ onStartClicked }) {
         </div>
       </div>
 
-      <div className="absolute inset-0 flex items-center justify-center mt-72">
+      <div className="absolute inset-0 flex items-center justify-center mt-96">
         <button
           onClick={startACB}
           className="px-3 py-1 border-4 border-white rounded-3xl text-4xl text-white"

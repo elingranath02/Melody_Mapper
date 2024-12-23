@@ -22,7 +22,7 @@ export function GoogleMapsView({
       <div className="fixed top-1 mt-4 right-0 w-full pointer-events-none">
         <div className="relative flex justify-top p-4 pointer-events-auto">
           <button
-            className="border border-white rounded-full px-4 py-2 text-white fixed-top-2 z-10"
+            className="border border-white rounded-full px-4 py-2 text-white fixed top-3 left-3 z-10"
             onClick={closeACB}
           >
             X
@@ -33,7 +33,7 @@ export function GoogleMapsView({
         apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"
         onLoad={loadedACB}
       >
-        <div className="h-3/4 md:w-3/4 mx-auto mt-24 md:mt-7">
+        <div className="md:h-3/4 w-[90%] h-[75%] md:w-3/4 mx-auto mt-[20%] md:mt-[5%]">
           <Map
             defaultZoom={model.googleMapsApi.zoomLevel}
             defaultCenter={model.googleMapsApi.startPosition}
@@ -49,12 +49,12 @@ export function GoogleMapsView({
             {showMarker(markerState)}
           </Map>
         </div>
-        <div className="fixed -bottom-1 right-0 w-full pointer-events-none">
+        <div className="fixed -bottom-2 -right-2 w-full pointer-events-none">
           <div className="relative flex justify-end p-4 pointer-events-auto">
             <button
               disabled={!markerState}
               onClick={logPositionACB}
-              className="px-3 py-3 md:py-1 border border-white rounded-3xl text-white text-sm mr-8 md:text-4xl mb-1 md:mb-0"
+              className="p-3 md:p-2 border border-white rounded-3xl text-white text-sm md:text-4xl"
             >
               Submit
             </button>
