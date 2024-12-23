@@ -10,6 +10,7 @@
     - [Overview of Directories](#overview-of-directories)
     - [Key Files](#key-files)
 5. [Technologies Used](#technologies-used)
+6. [Third-Party Components](#third-party-components)
 
 ---
 
@@ -77,6 +78,16 @@ The following features are planned for future implementation:
 - **Backend/Authentication**: Firebase
 - **Third-Party Libraries**: shadcn/ui
 - **APIs**: Google Maps API, Spotify API, Wikidata API
+
+---
+
+## **Third-Party Components**
+- **Carousel**: Used in `howToPlayView.jsx` to show three cards at once on big screen and one card on small screens. When pressing the arrows the cards slide like a carousel to fit more in the same row
+- **Card**: Used together with the carousel in `howToPlayView.jsx` to create the containers in the carousel.
+- **Button**: Used together with the carousel to create the previous and next buttons in `carousel.jsx`  
+- **Popover**: Used in `aboutView` to create a rectangle pop up when pressing one of the images or names of the project members. The popovers are used to display the links to each members GitHub and LinkedIn.
+- **Data-Table**: Used in `leaderboardView.jsx` to create all three leaderboards. This table makes integration of UI and scoring functionality seamless. This components includes `table.jsx` and `columns.jsx` where table is the foundation component that builds the data table adjusted to our needs.
+- **Form**: Used in ??????????????
 
 ---
 
