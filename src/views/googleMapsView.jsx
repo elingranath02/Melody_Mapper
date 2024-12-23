@@ -33,7 +33,7 @@ export function GoogleMapsView({
         apiKey="AIzaSyDpBGBlT3a62Wv-5P5aWbLjHXVj3mEMLi8"
         onLoad={loadedACB}
       >
-        <div className="md:h-3/4 w-[90%] h-[75%] md:w-3/4 mx-auto mt-[20%]">
+        <div className="md:h-3/4 w-[90%] h-[75%] md:w-3/4 mx-auto mt-[20%] md:mt-[5%]">
           <Map
             defaultZoom={model.googleMapsApi.zoomLevel}
             defaultCenter={model.googleMapsApi.startPosition}
