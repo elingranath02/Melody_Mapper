@@ -3,6 +3,7 @@ import {
 	Route,
 	createRoutesFromElements,
 	RouterProvider,
+	Navigate,
 } from "react-router-dom";
 import { observer } from "mobx-react-lite";
 
@@ -56,6 +57,8 @@ const App = observer(({ reactiveModel }) => {
 					path="loginandstart"
 					element={<LogInAndStartGamePresenter model={reactiveModel} />}
 				/>
+				{/* Redirect to "/" on 404 */}
+				<Route path="*" element={<Navigate to="/" replace />} />
 			</Route>
 		)
 	);
