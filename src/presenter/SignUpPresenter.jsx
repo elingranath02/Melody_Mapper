@@ -15,13 +15,23 @@ const SignUpPresenter = observer(function SignUpPresenter({ model }) {
 		/>
 	);
 
-	function navigateToHomeACB() {
+	function navigateToHome() {
 		navigate("/");
 	}
 
-	function authenticateWithGoogleACB() {
-		model.firebase.initiateGoogleAuthentication();
-		navigateToHomeACB();
+	async function authenticateWithGoogleACB() {
+		try {
+			await model.firebase.initiateGoogleAuthentication();
+		}
+		catch (error) {
+			if (error.code === "auth/popup-closed-by-user") {
+				setErrorMessage({
+					errorCode: error.code,
+					errorPrompt: "Sign in with Google pop-up was closed. Try again."
+				})
+			}
+		}
+		navigateToHome()
 	}
 
 	async function createUserACB(values) {

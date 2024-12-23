@@ -50,6 +50,7 @@ export function SignUpView({ onSubmitForm, onGoogleAuth, errorMessage }) {
 		onGoogleAuth();
 	}
 
+	console.log(errorMessage)
 	return (
 		<main className="flex flex-col items-center text-white font-semibold">
 			<h2 className="text-center text-[75px] text-white baloo-2 mt-10">
@@ -149,6 +150,11 @@ export function SignUpView({ onSubmitForm, onGoogleAuth, errorMessage }) {
 					/>
 					Sign Up with Google
 				</Button>
+				{errorMessage.errorCode == "auth/popup-closed-by-user" ? (
+					<p className="font-semibold text-center">
+						{errorMessage.errorPrompt}
+					</p>
+				) : null}
 			</div>
 		</main>
 	);

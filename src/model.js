@@ -358,16 +358,18 @@ export const model = observable({
 				});
 		},
 
-		initiateGoogleAuthentication() {
-			googleAuthentication()
-				.then(({ email, accessToken }) => {
+		async initiateGoogleAuthentication() {
+			try {
+				const { email, accessToken } = await googleAuthentication(); // Await the promise
+
+				if (email && accessToken) {
 					model.setCurrentAccessToken(accessToken);
 					model.setCurrentEmail(email);
 					model.firebase.connectToFirebase(reaction);
-				})
-				.catch((error) => {
-					console.error("Failed to initiate Google authentication:", error);
-				});
+				}
+			} catch (error) {
+				throw error;
+			}
 		},
 
 		readUserDataFromFirebase() {

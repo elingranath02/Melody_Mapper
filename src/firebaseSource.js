@@ -47,8 +47,9 @@ const googleAuthentication = async () => {
 
 		return { email, accessToken };
 	} catch (error) {
-		console.error("Authentication error:", error);
-		throw new Error(`Failed to authenticate: ${error.message}`);
+		console.error("AUTH error:", error);
+		console.error("AUTH CODE:", error.code);
+		throw error;
 	}
 };
 
