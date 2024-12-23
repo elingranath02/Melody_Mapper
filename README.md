@@ -87,7 +87,11 @@ The following features are planned for future implementation:
 - **Button**: Used together with the carousel to create the previous and next buttons in `carousel.jsx`  
 - **Popover**: Used in `aboutView` to create a rectangle pop up when pressing one of the images or names of the project members. The popovers are used to display the links to each members GitHub and LinkedIn.
 - **Data-Table**: Used in `leaderboardView.jsx` to create all three leaderboards. This table makes integration of UI and scoring functionality seamless. This components includes `table.jsx` and `columns.jsx` where table is the foundation component that builds the data table adjusted to our needs.
-- **Form**: Used in ??????????????
+- **Columns**: Used together with data-table with our custom names of the columns. 
+- **Form**: Used in `signUpView.jsx` and `signInView.jsx` to create all boxes for the user to fill out. 
+- **Input**: Used together with form to recieve the information written in the form.
+- **Label**: Used together with dialog to create a label for the textbox. 
+- **Dialog**: Used in `changeUsernameView.jsx` that creates a navigation in navbar in rootlayout to be able to change your username when logged in. 
 
 ---
 
