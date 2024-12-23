@@ -12,7 +12,11 @@
 
 ## **Project Overview**
 
-Melody Mapper is a game where players guess an artist's origin by listening to one of their top songs on Spotify. As the song plays, a world map is displayed for the player to move a pin on the guessed location. Scores are calculated based on the distance between the guessed pin and the actual origin.
+**Melody Mapper** is a game where players guess an artist's origin by listening to one of their top songs on Spotify. As the song plays, a world map is displayed for the player to move a pin on the guessed location. Scores are calculated based on the distance between the guessed pin and the actual origin.
+
+The final result can be viewed here:  
+[https://melodymapper-236fb.web.app](https://melodymapper-236fb.web.app)
+
 
 ---
 
