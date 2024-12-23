@@ -6,7 +6,6 @@ import {
 } from "react-router-dom";
 import { observer } from "mobx-react-lite";
 
-// Presenters
 import HomePresenter from "./presenter/HomePresenter";
 import AboutPresenter from "./presenter/AboutPresenter";
 import SignInPresenter from "./presenter/SignInPresenter";
@@ -17,7 +16,6 @@ import GamePresenter from "./presenter/gamePresenter";
 import ResultPresenter from "./presenter/resultPresenter";
 import LogInAndStartGamePresenter from "./presenter/logInAndStartGamePresenter";
 
-// Layout
 import RootLayout from "./layouts/RootLayout";
 
 const App = observer(({ reactiveModel }) => {

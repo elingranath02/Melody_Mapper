@@ -61,7 +61,6 @@ const GamePresenter = observer(({ model }) => {
             <div className="w-full flex justify-between">
               <SpotifyView
                 model={model}
-                //isPlaying={model.spotifyApi.isPlaying}
                 onNewSong={getTopTracksACB}
                 play={playACB}
                 paused={pauseACB}
@@ -84,8 +83,6 @@ const GamePresenter = observer(({ model }) => {
             paused={pauseACB}
             model={model}
             onClose={navToHomeACB}
-            //startPosition={model.googleMapsApi.startPosition}
-            //zoomLevel={model.googleMapsApi.zoomLevel}
           />
         );
       }

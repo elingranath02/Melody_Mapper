@@ -18,5 +18,5 @@ export function calculateDistanceWithHaversine(longLatPlayer, longLatReal) {
 
   const c = 2 * Math.atan2(Math.sqrt(alpha), Math.sqrt(1 - alpha));
   const dist = earthRadiusInKm * c;
-  return dist.toFixed(3); //Km
+  return dist.toFixed(3); 
 }
