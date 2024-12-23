@@ -49,7 +49,7 @@ export function ResultView({ model, getNewSong, onClose }) {
         <div className="relative w-full h-screen overflow-hidden">
           {showMap()}
         </div>
-        <div className="fixed mb-14 md:mb-0 bottom-1 left-0 z-20 w-full pointer-events-none ml-8 p-4 text-white text-lg">
+        <div className="fixed mb-14 md:mb-0 bottom-1 left-0 z-20 w-full pointer-events-none ml-8 p-4 text-white text-lg center justify-center">
           <div className="text-white">
             Artist:{" "}
             <a className="font-semibold">
