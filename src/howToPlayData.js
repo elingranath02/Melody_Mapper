@@ -32,7 +32,7 @@ export const howToPlayData = [
     id: 5,
     img: step5,
     description:
-      "You can press play again to play a new song from the same artist",
+      "You can press new song to play a new song from the same artist",
   },
   {
     id: 6,
