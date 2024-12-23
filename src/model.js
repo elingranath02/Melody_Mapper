@@ -346,21 +346,22 @@ export const model = observable({
 		},
 
 		async signInWithEmailAndPassword(email, password) {
-			await signInWithEmail(email, password)
-				.then((promise) => {
+			try {
+					const promise = await signInWithEmail(email, password);
 					const user = promise.user;
-					model.setCurrentAccessToken(user.accessToken);
-					model.setCurrentEmail(user.email);
-					model.firebase.connectToFirebase(reaction);
-				})
-				.catch((error) => {
-					console.error("Error during sign-in: ", error);
-				});
-		},
+					if (user) {
+						model.setCurrentAccessToken(user.accessToken);
+						model.setCurrentEmail(user.email);
+						model.firebase.connectToFirebase(reaction);
+					}
+			} catch (error) {
+					throw error;
+			}
+	},
 
 		async initiateGoogleAuthentication() {
 			try {
-				const { email, accessToken } = await googleAuthentication(); // Await the promise
+				const { email, accessToken } = await googleAuthentication();
 
 				if (email && accessToken) {
 					model.setCurrentAccessToken(accessToken);

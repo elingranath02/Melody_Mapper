@@ -22,16 +22,16 @@ const signUpWithEmail = async (email, password) => {
 };
 
 const signInWithEmail = async (email, password) => {
-	const userCredentials = await signInWithEmailAndPassword(
-		auth,
-		email,
-		password
-	).catch((error) => {
-		const errorCode = error.code;
-		const errorMessage = error.message;
-		console.log(errorCode, errorMessage);
-	});
-	return userCredentials;
+	try {
+		const userCredentials = await signInWithEmailAndPassword(
+			auth,
+			email,
+			password
+		);
+		return userCredentials;
+	} catch (error) {
+		throw error;
+	}
 };
 
 const googleAuthentication = async () => {

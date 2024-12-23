@@ -16,11 +16,11 @@ import { Input } from "@/components/ui/input";
 import googleIcon from "@/img/googleIcon.svg";
 
 const formSchema = z.object({
-	emailAddress: z.string().email(),
-	password: z.string().min(8),
+	emailAddress: z.string().email("Please enter a valid email address."),
+	password: z.string().min(8, "Password must be at least 8 characters long."),
 });
 
-export function SignInView({ onSubmitForm, onGoogleAuth }) {
+export function SignInView({ onSubmitForm, onGoogleAuth, errorMessage }) {
 	const form = useForm({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
@@ -84,12 +84,18 @@ export function SignInView({ onSubmitForm, onGoogleAuth }) {
 							</FormItem>
 						)}
 					/>
+					{errorMessage.errorCode ? (
+						<p className="font-semibold text-center">
+							{errorMessage.errorPrompt}
+						</p>
+					) : null}
 					<Button
 						type="submit"
+						disabled={!form.formState.isValid || form.formState.isSubmitting}
 						className="flex items-center text-center justify-center mt-4 md:mt-9 px-7 py-3 hover:scale-125 transition-transform rounded-3xl text-lg opacity-90 bg-[#053544] 
               font-bold mx-auto"
 					>
-						Submit
+						{form.formState.isSubmitting ? "Submitting..." : "Submit"}
 					</Button>
 				</form>
 			</Form>
@@ -109,6 +115,11 @@ export function SignInView({ onSubmitForm, onGoogleAuth }) {
 					/>
 					Sign in with Google
 				</Button>
+				{errorMessage.errorCode == "auth/popup-closed-by-user" ? (
+					<p className="font-semibold text-center">
+						{errorMessage.errorPrompt}
+					</p>
+				) : null}
 			</div>
 		</main>
 	);
