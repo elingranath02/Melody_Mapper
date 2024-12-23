@@ -18,8 +18,28 @@ Melody Mapper is a game where players guess an artist's origin by listening to o
 
 ## **How to setup project**
 
-- **Installation**: Clone the repository to your own machine.
-- **  **: In 
+### **1. Clone the Repository**
+Clone the repository to your own machine using the following command:  
+```bash
+git clone https://gits-15.sys.kth.se/iprog-students/egrana-ekali-floral-sicar-HT24-Project
+```
+
+### **2. Installation**
+Navigate to the repository's root folder and run the following command:  
+```bash
+npm install && npm run dev
+```
+
+#### **Backend Setup**
+To ensure everything works when self-hosting:  
+- Set up a **Firebase app** with authentication and real-time database.  
+- Connect the configuration files to your newly created Firebase app.  
+- Use your own **API keys**.
+
+### **3. Go to the Webpage**
+Open a browser and navigate to:  
+[http://localhost:8080](http://localhost:8080)  
+(Default port is 8080; it may vary on your machine.)
 
 ---
 
