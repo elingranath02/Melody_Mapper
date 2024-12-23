@@ -117,11 +117,7 @@ export function ResultView({ model, getNewSong, onClose }) {
               <AdvancedMarker
                 position={model.wikiDataApi.currentPlayerLongAndLat}
               >
-                <Pin
-                /*background={'#0f9d58'}
-                borderColor={'#006425'}
-                glyphColor={'#60d98f'}*/
-                ></Pin>
+                <Pin></Pin>
               </AdvancedMarker>
             </Map>
           </div>
@@ -129,7 +125,7 @@ export function ResultView({ model, getNewSong, onClose }) {
       );
     }
   }
-  
+
   function closeACB() {
     return onClose();
   }

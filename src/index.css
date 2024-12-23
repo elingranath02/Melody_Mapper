@@ -6,12 +6,10 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 0 0% 3.9%;
-    /* ... DINA ANDRA VARIABLER ... */
   }
   .dark {
     --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
-    /* ... DINA ANDRA MÖRKT LÄGE VARIABLER ... */
   }
 }
 
@@ -28,7 +26,7 @@
 .typewriter h1,
 .typewriter2 h1,
 .typewriter3 h1,
-.typewriter4 h1, 
+.typewriter4 h1,
 .typewriter5 h1 {
   overflow: hidden;
   border-right: 0.15em solid white;
@@ -55,7 +53,6 @@
   animation-delay: 6.5s;
 }
 
-/* Typwriter-effekt */
 @keyframes typing {
   0% {
     width: 0;

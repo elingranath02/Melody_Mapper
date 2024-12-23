@@ -64,10 +64,6 @@ export function GoogleMapsView({
     </div>
   );
 
-  /*export function GoogleMapsView() {
-	return <div>Maps commented out</div>;
-}*/
-
   function closeACB() {
     paused();
     return onClose();
