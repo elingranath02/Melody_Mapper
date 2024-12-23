@@ -5,13 +5,13 @@ import { CountryCard } from "../countryCard";
 export function HomeView({ onStartGame }) {
   return (
     <div className="relative overflow-hidden">
-      <div className="md:flex md:flex-row flex flex-col md:items-center md:justify-center md:gap-72 gap-20 md:mr-40 mt-20 md:mt-8">
+      <div className="md:flex md:flex-row flex flex-col md:items-center md:justify-center md:gap-72 gap-16 md:mr-40 mt-20 md:mt-8">
         <img
-          className="w-[800px] md:w-[800px] opacity-100"
+          className="w-[800px] md:w-[800px] opacity-100 -ml-[85px] md:ml-0"
           src={backgroundImage}
         />
         <img
-          className="w-[200px] md:w-[300px] h-full opacity-100"
+          className="w-[200px] md:w-[300px] h-full opacity-100 ml-[220px] md:ml-0"
           src={backgroundImage2}
         ></img>
       </div>
