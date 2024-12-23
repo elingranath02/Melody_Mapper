@@ -1,4 +1,3 @@
-
 import { useState, useLayoutEffect, useEffect } from "react";
 import playImage from "../img/play.png";
 import pauseImage from "../img/pause.png";
@@ -18,7 +17,7 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
     if (playSong) {
       console.log("Triggering play...");
       play();
-      setPlaySong(false); 
+      setPlaySong(false);
     }
   }, [playSong]);
 
@@ -47,7 +46,7 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
         {!firstSong && (
           <button
             onClick={getNewSongACB}
-            className="px-3 py-1 border border-white rounded-3xl text-4xl text-white"
+            className="px-3 md:py-1 border border-white rounded-3xl text-sm text-white md:text-4xl "
           >
             New song
           </button>

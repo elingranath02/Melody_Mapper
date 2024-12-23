@@ -10,7 +10,8 @@ export function GoogleMapsView({
   model,
   onSearchArtist,
   onLogPosition,
-  paused,onClose
+  paused,
+  onClose,
 }) {
   const startState = false;
   const [markerPosition, setMarkerPosition] = useState(null);
@@ -53,7 +54,7 @@ export function GoogleMapsView({
             <button
               disabled={!markerState}
               onClick={logPositionACB}
-              className="px-3 py-1 border border-white rounded-3xl text-white text-4xl mr-8"
+              className="px-3 py-3 md:py-1 border border-white rounded-3xl text-white text-sm mr-8 md:text-4xl mb-1 md:mb-0"
             >
               Submit
             </button>
@@ -102,8 +103,7 @@ export function GoogleMapsView({
           draggable={true}
           onDragEnd={dragEndACB}
         >
-          <Pin
-          ></Pin>
+          <Pin></Pin>
         </AdvancedMarker>
       );
     }
