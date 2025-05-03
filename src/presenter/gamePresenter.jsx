@@ -49,18 +49,9 @@ const GamePresenter = observer(({ model }) => {
     };
   }, [model.spotifyApi.spotifyToken]);
 
-  return <GamePresenterRender />;
-
-
-
-
-
   //TODO: ALLT OVANFÖR SKA FLYTTAS OCH STRUKTURERAS OM TILL INDEX.JSX
 
-
-
-
-  
+  return <GamePresenterRender />;
 
   function GamePresenterRender() {
     return <div className="bg-[#226A81]">{showSpotifyAndMap()}</div>;
@@ -71,6 +62,7 @@ const GamePresenter = observer(({ model }) => {
           <div className="flex flex-col items-center">
             <div className="w-full flex justify-between">
               <SpotifyView
+              model={model}
                 onNewSong={getTopTracksACB}
                 play={playACB}
                 paused={pauseACB}
@@ -99,42 +91,11 @@ const GamePresenter = observer(({ model }) => {
     }
 
     function playACB() {
-      model.spotifyApi.player.resume().then(() => {
-        model.spotifyApi.isPlaying = true;
-      });
-    }
-
-
-    /* 
-    
-    DESSA TVÅ OVAN OCH UNDER BÖR KALLA PÅ METODER I MODELLEN ISTÄLLET FÖR ATT DIREKT ÄNDRA VÄRDEN
-    ex. 
-    function playACB() {
-    model.spotifyApi.resumePlayback();
+      model.spotifyApi.resumePlayback();
     }
 
     function pauseACB() {
-    model.spotifyApi.pausePlayback();
-    }
-
-    */
-
-
-    function pauseACB() {
-      fetch(
-        `https://api.spotify.com/v1/me/player/pause?device_id=${model.spotifyApi.device_id}`,
-        {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            device_ids: [model.spotifyApi.device_id],
-            play: false,
-          }),
-        }
-      );
+      model.spotifyApi.pausePlayback();
     }
 
     function calculateScoreACB(position) {
@@ -166,7 +127,6 @@ const GamePresenter = observer(({ model }) => {
       return navigate("/");
     }
 
-
     /* 
     NEDAN BÖR ERSÄTTAS MED 
 
@@ -176,7 +136,6 @@ const GamePresenter = observer(({ model }) => {
 
     OCH UFTÖRA LOGIK I MODEL ISTÄLLET
     */
-
 
     function getTopTracksACB() {
       return fetch(

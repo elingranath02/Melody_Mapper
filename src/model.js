@@ -190,7 +190,7 @@ export const model = observable({
         searchBirthPlaceId(this.currentArtistId),
         this.searchBirthPlaceIdPromiseState
       );
-      
+
       if (!this.searchBirthPlaceIdPromiseState.data) {
         this.generateIndex(1, false);
         return;
@@ -201,7 +201,7 @@ export const model = observable({
         searchBirthPlaceName(this.currentBirthPlaceId),
         this.searchBirthPlaceNamePromiseState
       );
-      
+
       if (!this.searchBirthPlaceNamePromiseState.data) {
         this.generateIndex(1, false);
         return;
@@ -223,7 +223,7 @@ export const model = observable({
 
       this.currentLongAndLat.lat = this.searchLongAndLatPromiseState.data.lat;
       this.currentLongAndLat.lng = this.searchLongAndLatPromiseState.data.long;
-      
+
       this.addToPlacesCoordinates(this.currentLongAndLat);
     },
   },
@@ -295,6 +295,18 @@ export const model = observable({
     shiftSpotifyIds() {
       this.spotifyIds.shift();
     },
+
+    resumePlayback() {
+      this.player.resume().then(() => {
+        this.isPlaying = true;
+      });
+    },
+
+    pausePlayback() {
+      this.player.pause().then(() => {
+        this.isPlaying = false;
+      });
+    }
   },
 
   firebase: {
@@ -350,18 +362,17 @@ export const model = observable({
     readUserDataFromFirebase() {
       const firebaseId = convertEmailToFirebaseId(model.email);
 
-      return get(ref(db, this.PATH + "/" + firebaseId))
-        .then((snapshot) => {
-          if (snapshot.exists()) {
-            return snapshot.val();
-          } else {
-            set(
-              ref(db, this.PATH + "/" + firebaseId),
-              this.DEFAULT_VALUES(model.email)
-            );
-            return this.DEFAULT_VALUES(model.email);
-          }
-        })
+      return get(ref(db, this.PATH + "/" + firebaseId)).then((snapshot) => {
+        if (snapshot.exists()) {
+          return snapshot.val();
+        } else {
+          set(
+            ref(db, this.PATH + "/" + firebaseId),
+            this.DEFAULT_VALUES(model.email)
+          );
+          return this.DEFAULT_VALUES(model.email);
+        }
+      });
     },
 
     readAllUsersFromFirebase() {
