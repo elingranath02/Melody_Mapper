@@ -49,6 +49,8 @@ const GamePresenter = observer(({ model }) => {
     };
   }, [model.spotifyApi.spotifyToken]);
 
+  //TODO: ALLT OVANFÖR SKA FLYTTAS OCH STRUKTURERAS OM TILL INDEX.JSX
+
   return <GamePresenterRender />;
 
   function GamePresenterRender() {
@@ -60,7 +62,7 @@ const GamePresenter = observer(({ model }) => {
           <div className="flex flex-col items-center">
             <div className="w-full flex justify-between">
               <SpotifyView
-                model={model}
+              model={model}
                 onNewSong={getTopTracksACB}
                 play={playACB}
                 paused={pauseACB}
@@ -89,26 +91,11 @@ const GamePresenter = observer(({ model }) => {
     }
 
     function playACB() {
-      model.spotifyApi.player.resume().then(() => {
-        model.spotifyApi.isPlaying = true;
-      });
+      model.spotifyApi.resumePlayback();
     }
 
     function pauseACB() {
-      fetch(
-        `https://api.spotify.com/v1/me/player/pause?device_id=${model.spotifyApi.device_id}`,
-        {
-          method: "PUT",
-          headers: {
-            Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            device_ids: [model.spotifyApi.device_id],
-            play: false,
-          }),
-        }
-      );
+      model.spotifyApi.pausePlayback();
     }
 
     function calculateScoreACB(position) {
@@ -139,6 +126,17 @@ const GamePresenter = observer(({ model }) => {
     function navToHomeACB() {
       return navigate("/");
     }
+
+    /* 
+    NEDAN BÖR ERSÄTTAS MED 
+
+    function getTopTracksACB() {
+    model.spotifyApi.getAndPlayTopTracks();
+    }
+
+    OCH UFTÖRA LOGIK I MODEL ISTÄLLET
+    */
+
     function getTopTracksACB() {
       return fetch(
         `https://api.spotify.com/v1/artists/${model.spotifyApi.currentSpotifyId}/top-tracks`,

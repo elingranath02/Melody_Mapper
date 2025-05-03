@@ -15,7 +15,6 @@ const LogInAndStartGamePresenter = observer(
       if (!model.spotifyApi.isLoggedIn) {
         return (
           <SpotifyLoginView
-            model={model}
             redirectPage={"/loginandstart"}
           ></SpotifyLoginView>
         );

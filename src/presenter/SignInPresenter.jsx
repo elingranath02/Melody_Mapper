@@ -14,7 +14,6 @@ const SignInPresenter = observer(function SignInPresenterRender({
 	if (!model.spotifyApi.isLoggedIn) {
 		return (
 			<SpotifyLoginView
-				model={model}
 				redirectPage={"/signin"}
 			></SpotifyLoginView>
 		);

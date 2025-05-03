@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import {
   AUTH_ENDPOINT,
   CLIENT_ID,
@@ -7,28 +6,7 @@ import {
   SCOPE,
 } from "@/spotifyConfig";
 
-export function SpotifyLoginView({ model, redirectPage }) {
-  const getTokenFromUrl = () => {
-    return window.location.hash
-      .substring(1)
-      .split("&")
-      .reduce((initial, item) => {
-        let parts = item.split("=");
-        initial[parts[0]] = decodeURIComponent(parts[1]);
-        return initial;
-      }, {});
-  };
-
-  useEffect(() => {
-    const spotifyT = getTokenFromUrl().access_token;
-    window.location.hash = "";
-
-    if (spotifyT) {
-      model.spotifyApi.updateSpotifyToken(spotifyT);
-      model.spotifyApi.updateIsLoggedIn(true);
-    }
-  }, []);
-
+export function SpotifyLoginView({ redirectPage }) {
   const SPOTIFY_REDIRECT = REDIRECT_URI + redirectPage;
 
   return (
