@@ -6,14 +6,25 @@ import { observable, reaction } from "mobx";
 import { getSpotifyTokenFromUrl } from "./spotifyUtils";
 
 const reactiveModel = observable(model);
-reactiveModel.firebase.connectToFirebase(reaction);
+reactiveModel.firebase.initAuthListener();
 
 const { access_token } = getSpotifyTokenFromUrl();
 if (access_token) {
   window.location.hash = "";
-  model.spotifyApi.updateSpotifyToken(access_token);
-  model.spotifyApi.updateIsLoggedIn(true);
-  model.spotifyApi.initializePlayer();
+  reactiveModel.spotifyApi.updateSpotifyToken(access_token);
+  reactiveModel.spotifyApi.updateIsLoggedIn(true);
+  reactiveModel.spotifyApi.initializePlayer();
+
+  localStorage.setItem("spotifyToken", access_token);
+}
+
+const email = localStorage.getItem("email");
+const accessToken = localStorage.getItem("accessToken");
+const savedSpotifyToken = localStorage.getItem("spotifyToken");
+
+if (email && accessToken) {
+  reactiveModel.setCurrentEmail(email);
+  reactiveModel.setCurrentAccessToken(accessToken);
 }
 
 createRoot(document.getElementById("root")).render(

@@ -53,8 +53,8 @@ const googleAuthentication = async () => {
   }
 };
 
-function signOutUser() {
-  signOut(auth);
+async function signOutUser() {
+  await signOut(auth);
 }
 
 function convertEmailToFirebaseId(email) {

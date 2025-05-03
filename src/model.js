@@ -14,7 +14,9 @@ import {
   searchLongAndLat,
 } from "./wikiSource";
 import { get, ref, set } from "firebase/database";
-import { db } from "./firebaseConfig";
+import { db, auth } from "./firebaseConfig";
+import { onAuthStateChanged } from "firebase/auth";
+
 
 export const model = observable({
   email: null,
@@ -54,17 +56,6 @@ export const model = observable({
       return true;
     }
     return false;
-  },
-
-  logOutUser() {
-    this.email = null;
-    this.accessToken = null;
-    this.highScore = {
-      world: null,
-      swe: null,
-      usa: null,
-    };
-    (this.spotifyApi.isLoggedIn = false), signOutUser();
   },
 
   gameLogic: {
@@ -245,15 +236,31 @@ export const model = observable({
     firstSong: true,
 
     initializePlayer() {
+      // Check if we have a token before initializing
+      if (!this.spotifyToken) {
+        const savedToken = localStorage.getItem("spotifyToken");
+        if (savedToken) {
+          this.updateSpotifyToken(savedToken);
+          this.updateIsLoggedIn(true);
+        } else {
+          console.log("No Spotify token available");
+          return;
+        }
+      }
+    
       if (window.Spotify) {
         this.setupPlayer();
       } else {
         window.onSpotifyWebPlaybackSDKReady = () => this.setupPlayer();
-
-        const script = document.createElement("script");
-        script.src = "https://sdk.scdn.co/spotify-player.js";
-        script.async = true;
-        document.body.appendChild(script);
+        
+        // Check if script is already loaded to avoid duplicates
+        if (!document.getElementById("spotify-player-script")) {
+          const script = document.createElement("script");
+          script.id = "spotify-player-script";
+          script.src = "https://sdk.scdn.co/spotify-player.js";
+          script.async = true;
+          document.body.appendChild(script);
+        }
       }
     },
 
@@ -394,6 +401,20 @@ export const model = observable({
       },
     }),
 
+    initAuthListener() {
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          const token = await user.getIdToken();
+          model.setCurrentEmail(user.email);
+          model.setCurrentAccessToken(token);
+          model.firebase.connectToFirebase();
+        } else {
+          model.firebase.logOutUser();
+        }
+      });
+    },
+
+
     async signUpWithEmailAndPassword(email, password) {
       try {
         const user = await signUpWithEmail(email, password);
@@ -403,6 +424,45 @@ export const model = observable({
       } catch (error) {
         throw error;
       }
+
+      model.setCurrentAccessToken(user.accessToken);
+      model.setCurrentEmail(user.email);
+
+      localStorage.setItem("email", user.email);
+      localStorage.setItem("accessToken", user.accessToken);
+    },
+
+  checkPersistentLogin() {
+    const savedEmail = localStorage.getItem("email");
+    const savedToken = localStorage.getItem("accessToken");
+    
+    if (savedEmail && savedToken) {
+      this.setCurrentEmail(savedEmail);
+      this.setCurrentAccessToken(savedToken);
+      this.firebase.connectToFirebase();
+      return true;
+    }
+    return false;
+  },
+
+  // Update logOutUser to also clear localStorage
+  async logOutUser() {
+    // Clear model state
+    this.email = null;
+    this.accessToken = null;
+    this.highScores = {
+      world: null,
+      swe: null,
+      usa: null,
+    };
+  
+    // Clear localStorage
+    localStorage.removeItem("email");
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("spotifyToken");
+
+    // Firebase sign out
+    await signOutUser();
     },
 
     async signInWithEmailAndPassword(email, password) {

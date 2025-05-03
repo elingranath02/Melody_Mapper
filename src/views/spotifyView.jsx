@@ -1,37 +1,11 @@
-import { useState, useLayoutEffect, useEffect } from "react";
 import playImage from "../img/play.png";
 import pauseImage from "../img/pause.png";
 import { observer } from "mobx-react-lite";
 
 export const SpotifyView = observer(function SpotifyView({ model, onNewSong, play, paused }) {
-  const [isPlaying, setIsPlaying] = useState(model.spotifyApi.isPlaying);
-  const [firstSong, setFirstSong] = useState(model.spotifyApi.firstSong);
-  const [playSong, setPlaySong] = useState(false);
 
-
-  /*
-  OM INTE DET SOM REDAN FINNS BARA KAN SKICKAS TILL PRESENTERN OCH HANTERAS DÄR?
-
-  const { isPlaying, firstSong } = model.spotifyApi;
-
-                claude: All actions delegated to model, ISTÄLLET FÖR USESTATES OVANFÖR
-
-   const handleNewSong = () => model.getNewSong();
-   const handlePlay = () => model.play();
-   const handlePause = () => model.pause();
-   */
-
-  useEffect(() => {
-    setIsPlaying(model.spotifyApi.isPlaying);
-    setFirstSong(model.spotifyApi.firstSong);
-  }, [model.spotifyApi.isPlaying, model.spotifyApi.firstSong]);
-
-  useLayoutEffect(() => {
-    if (playSong) {
-      play();
-      setPlaySong(false);
-    }
-  }, [playSong]);
+  const isPlaying = model.spotifyApi.isPlaying;
+  const firstSong = model.spotifyApi.firstSong;
 
   return (
     <div className="fixed bottom-2 -left-1 w-4/6 z-20">
