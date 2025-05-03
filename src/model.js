@@ -17,7 +17,6 @@ import { get, ref, set } from "firebase/database";
 import { db, auth } from "./firebaseConfig";
 import { onAuthStateChanged } from "firebase/auth";
 
-
 export const model = observable({
   email: null,
   accessToken: null,
@@ -236,7 +235,6 @@ export const model = observable({
     firstSong: true,
 
     initializePlayer() {
-      // Check if we have a token before initializing
       if (!this.spotifyToken) {
         const savedToken = localStorage.getItem("spotifyToken");
         if (savedToken) {
@@ -247,13 +245,12 @@ export const model = observable({
           return;
         }
       }
-    
+
       if (window.Spotify) {
         this.setupPlayer();
       } else {
         window.onSpotifyWebPlaybackSDKReady = () => this.setupPlayer();
-        
-        // Check if script is already loaded to avoid duplicates
+
         if (!document.getElementById("spotify-player-script")) {
           const script = document.createElement("script");
           script.id = "spotify-player-script";
@@ -414,7 +411,6 @@ export const model = observable({
       });
     },
 
-
     async signUpWithEmailAndPassword(email, password) {
       try {
         const user = await signUpWithEmail(email, password);
@@ -432,37 +428,33 @@ export const model = observable({
       localStorage.setItem("accessToken", user.accessToken);
     },
 
-  checkPersistentLogin() {
-    const savedEmail = localStorage.getItem("email");
-    const savedToken = localStorage.getItem("accessToken");
-    
-    if (savedEmail && savedToken) {
-      this.setCurrentEmail(savedEmail);
-      this.setCurrentAccessToken(savedToken);
-      this.firebase.connectToFirebase();
-      return true;
-    }
-    return false;
-  },
+    checkPersistentLogin() {
+      const savedEmail = localStorage.getItem("email");
+      const savedToken = localStorage.getItem("accessToken");
 
-  // Update logOutUser to also clear localStorage
-  async logOutUser() {
-    // Clear model state
-    this.email = null;
-    this.accessToken = null;
-    this.highScores = {
-      world: null,
-      swe: null,
-      usa: null,
-    };
-  
-    // Clear localStorage
-    localStorage.removeItem("email");
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("spotifyToken");
+      if (savedEmail && savedToken) {
+        this.setCurrentEmail(savedEmail);
+        this.setCurrentAccessToken(savedToken);
+        this.firebase.connectToFirebase();
+        return true;
+      }
+      return false;
+    },
 
-    // Firebase sign out
-    await signOutUser();
+    async logOutUser() {
+      this.email = null;
+      this.accessToken = null;
+      this.highScores = {
+        world: null,
+        swe: null,
+        usa: null,
+      };
+
+      localStorage.removeItem("email");
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("spotifyToken");
+
+      await signOutUser();
     },
 
     async signInWithEmailAndPassword(email, password) {
