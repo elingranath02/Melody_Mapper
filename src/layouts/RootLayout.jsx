@@ -15,8 +15,8 @@ const RootLayout = observer(function RootLayoutRender({ model }) {
 		[location.pathname]
 	);
 
-	function signOutClickedACB() {
-		model.logOutUser();
+	async function signOutClickedACB(e) {
+		await model.firebase.logOutUser();
 	}
 
 	function setNewUsernameACB(newAlias) {
