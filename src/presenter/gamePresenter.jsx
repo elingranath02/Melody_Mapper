@@ -51,6 +51,17 @@ const GamePresenter = observer(({ model }) => {
 
   return <GamePresenterRender />;
 
+
+
+
+
+  //TODO: ALLT OVANFÖR SKA FLYTTAS OCH STRUKTURERAS OM TILL INDEX.JSX
+
+
+
+
+  
+
   function GamePresenterRender() {
     return <div className="bg-[#226A81]">{showSpotifyAndMap()}</div>;
 
@@ -60,7 +71,6 @@ const GamePresenter = observer(({ model }) => {
           <div className="flex flex-col items-center">
             <div className="w-full flex justify-between">
               <SpotifyView
-                model={model}
                 onNewSong={getTopTracksACB}
                 play={playACB}
                 paused={pauseACB}
@@ -93,6 +103,22 @@ const GamePresenter = observer(({ model }) => {
         model.spotifyApi.isPlaying = true;
       });
     }
+
+
+    /* 
+    
+    DESSA TVÅ OVAN OCH UNDER BÖR KALLA PÅ METODER I MODELLEN ISTÄLLET FÖR ATT DIREKT ÄNDRA VÄRDEN
+    ex. 
+    function playACB() {
+    model.spotifyApi.resumePlayback();
+    }
+
+    function pauseACB() {
+    model.spotifyApi.pausePlayback();
+    }
+
+    */
+
 
     function pauseACB() {
       fetch(
@@ -139,6 +165,19 @@ const GamePresenter = observer(({ model }) => {
     function navToHomeACB() {
       return navigate("/");
     }
+
+
+    /* 
+    NEDAN BÖR ERSÄTTAS MED 
+
+    function getTopTracksACB() {
+    model.spotifyApi.getAndPlayTopTracks();
+    }
+
+    OCH UFTÖRA LOGIK I MODEL ISTÄLLET
+    */
+
+
     function getTopTracksACB() {
       return fetch(
         `https://api.spotify.com/v1/artists/${model.spotifyApi.currentSpotifyId}/top-tracks`,

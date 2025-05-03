@@ -1,10 +1,26 @@
 import { useState, useLayoutEffect, useEffect } from "react";
 import playImage from "../img/play.png";
 import pauseImage from "../img/pause.png";
+
+
 export function SpotifyView({ model, onNewSong, play, paused }) {
   const [isPlaying, setIsPlaying] = useState(model.spotifyApi.isPlaying);
   const [firstSong, setFirstSong] = useState(model.spotifyApi.firstSong);
   const [playSong, setPlaySong] = useState(false);
+
+
+  /*
+  OM INTE DET SOM REDAN FINNS BARA KAN SKICKAS TILL PRESENTERN OCH HANTERAS DÄR?
+
+  const { isPlaying, firstSong } = model.spotifyApi;
+
+                claude: All actions delegated to model, ISTÄLLET FÖR USESTATES OVANFÖR
+
+   const handleNewSong = () => model.getNewSong();
+   const handlePlay = () => model.play();
+   const handlePause = () => model.pause();
+   */
+
 
   useEffect(() => {
     setIsPlaying(model.spotifyApi.isPlaying);
@@ -60,10 +76,16 @@ export function SpotifyView({ model, onNewSong, play, paused }) {
   }
 
   function playACB() {
+
+    /* FLYTTA LOGIK TILL PRESENTER */
+
     setIsPlaying(true);
     return play();
   }
   function pauseACB() {
+
+    /* FLYTTA LOGIK TILL MODEL via PResenter */
+
     setIsPlaying(false);
     return paused();
   }
