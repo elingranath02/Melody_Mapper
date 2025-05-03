@@ -8,6 +8,7 @@ export const SpotifyView = observer(function SpotifyView({ model, onNewSong, pla
   const [firstSong, setFirstSong] = useState(model.spotifyApi.firstSong);
   const [playSong, setPlaySong] = useState(false);
 
+
   /*
   OM INTE DET SOM REDAN FINNS BARA KAN SKICKAS TILL PRESENTERN OCH HANTERAS DÄR?
 
@@ -35,7 +36,7 @@ export const SpotifyView = observer(function SpotifyView({ model, onNewSong, pla
   return (
     <div className="fixed bottom-2 -left-1 w-4/6 z-20">
       <div className="relative z-0 flex justify-left">
-        {firstSong && (
+        {firstSong &&  (
           <button onClick={getNewSongACB}>
             <img
               src={playImage}
@@ -67,11 +68,7 @@ export const SpotifyView = observer(function SpotifyView({ model, onNewSong, pla
   );
   
   function getNewSongACB() {
-    setIsPlaying(true);
-    model.spotifyApi.firstSong = false;
-    model.spotifyApi.isPlaying = true;
-
-    return onNewSong().then(playACB);
+    onNewSong();
   }
 
   function playACB() {

@@ -13,6 +13,7 @@ if (access_token) {
   window.location.hash = "";
   model.spotifyApi.updateSpotifyToken(access_token);
   model.spotifyApi.updateIsLoggedIn(true);
+  model.spotifyApi.initializePlayer();
 }
 
 createRoot(document.getElementById("root")).render(

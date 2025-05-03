@@ -244,6 +244,80 @@ export const model = observable({
     isPlaying: false,
     firstSong: true,
 
+    initializePlayer() {
+      if (window.Spotify) {
+        this.setupPlayer();
+      } else {
+        window.onSpotifyWebPlaybackSDKReady = () => this.setupPlayer();
+
+        const script = document.createElement("script");
+        script.src = "https://sdk.scdn.co/spotify-player.js";
+        script.async = true;
+        document.body.appendChild(script);
+      }
+    },
+
+    setupPlayer() {
+      const playerInstance = new Spotify.Player({
+        getOAuthToken: (cb) => {
+          cb(this.spotifyToken);
+        },
+        volume: 0.5,
+      });
+
+      this.playerInstance = playerInstance;
+      this.player = playerInstance;
+
+      playerInstance.addListener("ready", ({ device_id }) => {
+        this.device_id = device_id;
+      });
+
+      playerInstance.addListener("player_state_changed", (state) => {
+        if (state) {
+          this.isPlaying = !state.paused;
+        }
+      });
+
+      playerInstance.connect();
+    },
+
+    async playNewSong() {
+      this.firstSong = false;
+      const artistId = this.currentSpotifyId;
+      const token = this.spotifyToken;
+      const deviceId = this.device_id;
+
+      const res = await fetch(
+        `https://api.spotify.com/v1/artists/${artistId}/top-tracks?market=SE`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      const { tracks } = await res.json();
+
+      const uris = tracks.map((t) => t.uri);
+      const index =
+        parseInt(localStorage.getItem("lastPlayedIndex") || "0", 10) %
+        uris.length;
+      const nextUri = uris[index];
+      localStorage.setItem("lastPlayedIndex", (index + 1).toString());
+
+      await fetch(
+        `https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ uris: [nextUri] }),
+        }
+      );
+
+      this.isPlaying = true;
+      this.newSong = nextUri;
+    },
+
     updateCurrentSpotifyId(id) {
       this.currentSpotifyId = id;
       if (!id || id === this.currentSpotifyId) {
@@ -306,7 +380,7 @@ export const model = observable({
       this.player.pause().then(() => {
         this.isPlaying = false;
       });
-    }
+    },
   },
 
   firebase: {

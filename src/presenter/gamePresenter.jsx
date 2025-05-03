@@ -9,48 +9,6 @@ import { GoogleMapsView } from "../views/googleMapsView";
 const GamePresenter = observer(({ model }) => {
   const navigate = useNavigate();
 
-  useEffect(() => {
-    window.onSpotifyWebPlaybackSDKReady = () => {
-      const playerInstance = new Spotify.Player({
-        name: "Web Playback SDK Quick Start Player",
-        getOAuthToken: (cb) => {
-          cb(model.spotifyApi.spotifyToken);
-        },
-        volume: 0.5,
-      });
-
-      model.spotifyApi.playerInstance = playerInstance;
-
-      model.spotifyApi.player = model.spotifyApi.playerInstance;
-
-      model.spotifyApi.playerInstance.addListener("ready", ({ device_id }) => {
-        model.spotifyApi.device_id = device_id;
-      });
-
-      model.spotifyApi.playerInstance.addListener(
-        "player_state_changed",
-        (state) => {
-          if (state) {
-            model.spotifyApi.isPlaying = !state.paused;
-          }
-        }
-      );
-
-      model.spotifyApi.playerInstance.connect();
-    };
-
-    const script = document.createElement("script");
-    script.src = "https://sdk.scdn.co/spotify-player.js";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, [model.spotifyApi.spotifyToken]);
-
-  //TODO: ALLT OVANFÖR SKA FLYTTAS OCH STRUKTURERAS OM TILL INDEX.JSX
-
   return <GamePresenterRender />;
 
   function GamePresenterRender() {
@@ -127,82 +85,8 @@ const GamePresenter = observer(({ model }) => {
       return navigate("/");
     }
 
-    /* 
-    NEDAN BÖR ERSÄTTAS MED 
-
     function getTopTracksACB() {
-    model.spotifyApi.getAndPlayTopTracks();
-    }
-
-    OCH UFTÖRA LOGIK I MODEL ISTÄLLET
-    */
-
-    function getTopTracksACB() {
-      return fetch(
-        `https://api.spotify.com/v1/artists/${model.spotifyApi.currentSpotifyId}/top-tracks`,
-        {
-          method: "GET",
-          headers: {
-            Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-            "Content-Type": "application/json",
-          },
-        }
-      )
-        .then((response) => response.json())
-        .then((data) => {
-          model.spotifyApi.topTracksUri = data.tracks.map((track) => track.uri);
-          model.spotifyApi.topTracksJson = JSON.stringify(
-            model.spotifyApi.topTracksUri
-          );
-          localStorage.setItem("topTracks", model.spotifyApi.topTracksJson);
-
-          return fetch(
-            `https://api.spotify.com/v1/me/player/shuffle?state=true&device_id=${model.spotifyApi.device_id}`,
-            {
-              method: "PUT",
-              headers: {
-                Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-                "Content-Type": "application/json",
-              },
-            }
-          ).then(() => model.spotifyApi.topTracksUri);
-        })
-        .then((topTracksUri) => {
-          return fetch(
-            `https://api.spotify.com/v1/me/player/play?device_id=${model.spotifyApi.device_id}`,
-            {
-              method: "PUT",
-              headers: {
-                Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                uris: topTracksUri,
-              }),
-            }
-          );
-        })
-        .then((response) => {
-          if (!response.ok) throw new Error("Failed to start playback");
-          model.spotifyApi.isPlaying = true;
-
-          return fetch(
-            "https://api.spotify.com/v1/me/player/currently-playing",
-            {
-              method: "GET",
-              headers: {
-                Authorization: `Bearer ${model.spotifyApi.spotifyToken}`,
-                "Content-Type": "application/json",
-              },
-            }
-          );
-        })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data && data.item && data.item.uri) {
-            model.spotifyApi.newSong = data.item.uri;
-          }
-        });
+      model.spotifyApi.playNewSong();
     }
   }
 });
