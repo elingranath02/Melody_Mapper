@@ -274,6 +274,10 @@ export const model = observable({
 
       playerInstance.addListener("ready", ({ device_id }) => {
         this.device_id = device_id;
+
+        if (this.spotifyToken) {
+          localStorage.setItem("spotifyToken", this.spotifyToken);
+        }
       });
 
       playerInstance.addListener("player_state_changed", (state) => {
@@ -283,6 +287,16 @@ export const model = observable({
       });
 
       playerInstance.connect();
+    },
+
+    handleExpiredToken() {
+      localStorage.removeItem("spotifyToken");
+      this.spotifyToken = "";
+      this.isLoggedIn = false;
+      this.device_id = null;
+      this.player = null;
+      this.playerInstance = null;
+      this.isPlaying = false;
     },
 
     async playNewSong() {
@@ -297,6 +311,12 @@ export const model = observable({
           headers: { Authorization: `Bearer ${token}` },
         }
       );
+
+      if (res.status === 401) {
+        this.handleExpiredToken();
+        return;
+      }
+
       const { tracks } = await res.json();
 
       const uris = tracks.map((t) => t.uri);
@@ -306,7 +326,7 @@ export const model = observable({
       const nextUri = uris[index];
       localStorage.setItem("lastPlayedIndex", (index + 1).toString());
 
-      await fetch(
+      const playRes = await fetch(
         `https://api.spotify.com/v1/me/player/play?device_id=${deviceId}`,
         {
           method: "PUT",
@@ -317,6 +337,11 @@ export const model = observable({
           body: JSON.stringify({ uris: [nextUri] }),
         }
       );
+
+      if (playRes.status === 401) {
+        this.handleExpiredToken();
+        return;
+      }
 
       this.isPlaying = true;
       this.newSong = nextUri;
