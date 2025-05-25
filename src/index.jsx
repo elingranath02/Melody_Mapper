@@ -27,6 +27,12 @@ if (email && accessToken) {
   reactiveModel.setCurrentAccessToken(accessToken);
 }
 
+if (savedSpotifyToken && !access_token) { 
+  reactiveModel.spotifyApi.updateSpotifyToken(savedSpotifyToken);
+  reactiveModel.spotifyApi.updateIsLoggedIn(true);
+  reactiveModel.spotifyApi.initializePlayer(); 
+}
+
 createRoot(document.getElementById("root")).render(
   <App reactiveModel={reactiveModel} />
 );
